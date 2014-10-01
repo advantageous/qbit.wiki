@@ -130,6 +130,16 @@ Client interface
                 "myService");
 
 
+        bundle.addService(myService);
+
+
+```
+
+Since you will no longer be polling the response queue, but using handlers, then you need to tell 
+the service bundle to poll the response queue for you and call you handler for you.
+```java
+
+        bundle.startReturnHandlerProcessor();
 ```
 
 Then when you invoke the method, you pass the Handler.
