@@ -1,3 +1,5 @@
+(A WORK IN PROGRESS)
+
 Let's create a simple QBit example.
 
 We will create a TODO example. 
@@ -81,7 +83,7 @@ idea {
 
 Todo item
 
-```
+```java
 package io.advantageous.qbit.examples;
 
 import java.util.Date;
@@ -118,7 +120,7 @@ public class TodoItem {
 
 Main method
 
-```
+```java
 package io.advantageous.qbit.examples;
 
 import io.advantageous.qbit.server.ServiceServer;
@@ -138,7 +140,7 @@ public class TodoMain {
 
 Todo service
 
-```
+```java
 package io.advantageous.qbit.examples;
 
 
@@ -176,4 +178,23 @@ public class TodoService {
 
 }
 
+```
+
+Gradle commands you might care about:
+
+```
+gradle idea
+```
+
+Generates an idea project.
+
+
+```
+gradle run
+```
+
+Runs the example. 
+
+```
+gradle distZip
 ```
