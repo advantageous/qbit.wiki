@@ -1,15 +1,16 @@
+### Overview
 QBit is a micro service framework. 
 Let's create a simple QBit example. 
 We will create a TODO example with QBit and gradle. 
+Later examples will show how to do this with maven and QBit.
 
-(Later examples will show how to do this with maven and QBit.)
+QBit is very fast. The programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more details in future tutorials. This tutorial is to break the ice. 
 
 The example we create will be available via REST/JSON.
-
 We will make it a standalone application using Gradle.
-
-
 The example will be CURLable. You can access it from the command line utility called curl.
+
+### CURLable example
 
 To query the size of the todo list:
 
@@ -28,11 +29,12 @@ To get a list of TODO items
 curl http://localhost:8080/services/todo-service/todo/
 ```
 
+### Gradle build file
+
 To run the sample app easily and to generate executable artifacts we will use gradle.
 
 Here is the gradle build file.
 
-Gradle build file
 
 ```groovy
 group = 'io.advantageous.qbit.examples'
@@ -92,6 +94,7 @@ idea {
 There are plugins for IntelliJ and for Eclipse for gradle. You will need to install gradle.
 [Go here for instructions for installing gradle. ](http://www.gradle.org/installation)
 
+### Java POJO for TODO
 
 QBit is simple, and easy to use framework for building REST services. You might be surprised just how easy. QBit can turn most Java POJOs into JSON with no annotations.
 
@@ -133,6 +136,7 @@ public class TodoItem {
 }
 
 ```
+### Java Service for TODO
 
 The TODO service is defined as follows:
 
@@ -176,6 +180,8 @@ public class TodoService {
 
 ```
 
+### Main method to run service
+
 Notice the use of **RequestMapping**, it works in much the same way as the Spring MVC REST annotations. 
 It provides a subset of what Spring MVC provides. 
 
@@ -183,7 +189,9 @@ The **add** method gets called when someone POSTs to the URI /todo.
 
 
 To run this service, you need to start it up. You do this with a **ServiceServer**.
-Starting up a ServiceServer is easier than you might think.
+Starting up a ServiceServer is easier than you might think. A service bundle can specify different threading models so that all services in the bundle run in the same thread or run in different threads.
+
+QBit uses apartment model threading for Services. It uses a very efficient queuing mechanism to limit the amount of handoff between the IO threads and the service threads. 
 
 
 Main method
@@ -237,4 +245,4 @@ qbit-example-0.1-SNAPSHOT/bin/qt-example
 
 Since we are using gradle we can easily distribute a zip file (or tar file) with all of the jar files we need to execute our service. 
 
-This concludes our first getting started tutorial. 
+This concludes our first getting started tutorial. QBit is very fast. But although the programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more in future tutorials. Stay tuned. 
