@@ -246,3 +246,5 @@ qbit-example-0.1-SNAPSHOT/bin/qt-example
 Since we are using gradle we can easily distribute a zip file (or tar file) with all of the jar files we need to execute our service. 
 
 This concludes our first getting started tutorial. QBit is very fast. But although the programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more in future tutorials. Stay tuned. 
+
+If you are in a hurry and want more information, see [More examples of using QBit](https://github.com/advantageous/qbit/wiki/QBit-Docs).
