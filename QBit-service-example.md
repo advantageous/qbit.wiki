@@ -1,32 +1,40 @@
-(A WORK IN PROGRESS)
+QBit is a micro service framework. 
+Let's create a simple QBit example. 
+We will create a TODO example with QBit and gradle. 
 
-Let's create a simple QBit example.
+(Later examples will show how to do this with maven and QBit.)
 
-We will create a TODO example. 
+The example we create will be available via REST/JSON.
 
-Let's make this available via REST/JSON.
+We will make it a standalone application using Gradle.
 
-We will make it a standalone application.
 
-Query the size of the todo list:
-```
+The example will be CURLable. You can access it from the command line utility called curl.
+
+To query the size of the todo list:
+
+```bash
 curl localhost:8080/services/todo-service/todo/count
 ```
 
-Add a new TODO item.
-```
+To add a new TODO item.
+
+```bash
 curl -X POST -H "Content-Type: application/json" -d '{"name":"xyz","decription":"xyz"}' http://localhost:8080/services/todo-service/todo 
 ```
 
-Get a list of TODO items
-```
+To get a list of TODO items
+```bash
 curl http://localhost:8080/services/todo-service/todo/
 ```
 
+To run the sample app easily and to generate executable artifacts we will use gradle.
+
+Here is the gradle build file.
 
 Gradle build file
 
-```
+```groovy
 group = 'io.advantageous.qbit.examples'
 
 apply plugin: 'idea'
@@ -81,7 +89,16 @@ idea {
 
 ```
 
-Todo item
+There are plugins for IntelliJ and for Eclipse for gradle. You will need to install gradle.
+[Go here for instructions for installing gradle. ](http://www.gradle.org/installation)
+
+
+QBit is simple, and easy to use framework for building REST services. You might be surprised just how easy. QBit can turn most Java POJOs into JSON with no annotations.
+
+The gradle file will be more complicated than our Java code. :)
+
+Here is the the TODO item for our example:
+
 
 ```java
 package io.advantageous.qbit.examples;
@@ -117,28 +134,7 @@ public class TodoItem {
 
 ```
 
-
-Main method
-
-```java
-package io.advantageous.qbit.examples;
-
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
-
-public class TodoMain {
-
-    public static void main(String... args) {
-        ServiceServer server = new ServiceServerBuilder().build();
-        server.initServices(new TodoService());
-        server.start();
-    }
-
-}
-
-```
-
-Todo service
+The TODO service is defined as follows:
 
 ```java
 package io.advantageous.qbit.examples;
@@ -180,21 +176,65 @@ public class TodoService {
 
 ```
 
-Gradle commands you might care about:
+Notice the use of **RequestMapping**, it works in much the same way as the Spring MVC REST annotations. 
+It provides a subset of what Spring MVC provides. 
+
+The **add** method gets called when someone POSTs to the URI /todo. 
+
+
+To run this service, you need to start it up. You do this with a **ServiceServer**.
+Starting up a ServiceServer is easier than you might think.
+
+
+Main method
+
+```java
+package io.advantageous.qbit.examples;
+
+import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceServerBuilder;
+
+public class TodoMain {
+
+    public static void main(String... args) {
+        ServiceServer server = new ServiceServerBuilder().build();
+        server.initServices(new TodoService());
+        server.start();
+    }
+
+}
 
 ```
+
+**ServiceServerBuilder** allows you to setup properties like PORT and NIC interface that you are binding your service to. It also has tweak-able settings for performance, which will make more sense to cover in and advanced tutorial. 
+
+Services are available over REST and WebSocket. 
+
+To run this service, you need gradle. 
+
+Gradle commands you might care about:
+
+```bash
 gradle idea
 ```
 
-Generates an idea project.
+The above generates an idea project. There is also a gradle plugin for Eclipse.
 
 
-```
+```bash
 gradle run
 ```
 
-Runs the example. 
+The above runs the example from gradle.
+
+
+```bash
+gradle distZip
+unzip ./build/distributions/qbit-example-0.1-SNAPSHOT.zip 
+qbit-example-0.1-SNAPSHOT/bin/qt-example
 
 ```
-gradle distZip
-```
+
+Since we are using gradle we can easily distribute a zip file (or tar file) with all of the jar files we need to execute our service. 
+
+This concludes our first getting started tutorial. 
