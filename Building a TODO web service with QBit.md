@@ -10,7 +10,7 @@ curl http://localhost:8080/services/todo-service/todo/
 ```
 Post a TODO item "Hello World" in this case using your terminal.
 
-and respond with a jSON representation of a greeting or whatever you post:
+and respond with a JSON representation of a greeting or whatever you post:
 ```bash
 {"description":"Hello","name":"World"}
 ```
