@@ -121,13 +121,13 @@ public class TodoService {
 }
 ```
 
-After doing all this, open up your terminal and change to this project's directory, then type:
+After doing all this, open up your terminal and change to this project's directory, then run this command:
 ```bash 
 gradle idea
 ``` 
 This will generate the necessary IDEA project files (IML, IPR, IWS). There is also a gradle plugin for Eclipse.
 
-After you have done all this your project layout shout look like the following:
+After you have done all this your project layout should look like the following:
 
 
 
