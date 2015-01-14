@@ -18,7 +18,11 @@ and respond with a JSON representation of a greeting or whatever you post:
 
 ## How to complete this guide
 In order to complete this example successfully you will need the following installed on your machine:
--Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html)
+
+- Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html).
+- Your favorite IDE or text editor (we recommend Intellig IDEA latest version).
+- JDK 1.6 or later.
+
 
 ## Test the service 
 
