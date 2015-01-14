@@ -8,7 +8,7 @@ You will build a service that will accept HTTP GET/POST requests at:
 ```bash
 curl http://localhost:8080/services/todo-service/todo/
 ```
-Post a TODO item "Hello World" in this case using your terminal.
+Post a TODO item "Hello World" in this case using your terminal,
 
 and respond with a JSON representation of a greeting or whatever you post:
 ```bash
@@ -23,6 +23,118 @@ In order to complete this example successfully you will need the following insta
 - Your favorite IDE or text editor (we recommend Intellig IDEA latest version).
 - JDK 1.6 or later.
 
+Now that your machine is all ready let's get started:
+Create a new Gradle project name it **todo-service**, under the project add a folder called __src__, under __src__ add a folder called __main__, under __main__ add a folder called __java__, under __java__ add a folder or a package called __io.advantageous.qbit.examples__, under this package create the following classes:
+- __TodoItem__
+- __TodoMain__
+- __TodoService__
+
+For the class __TodoItem__ copy and paste the following code:
+```bash 
+package io.advantageous.qbit.examples;
+
+import java.util.Date;
+
+
+public class TodoItem {
+
+
+    private final String description;
+    private final String name;
+    private final Date due;
+
+    public TodoItem(final String description, final String name, final Date due) {
+        this.description = description;
+        this.name = name;
+        this.due = due;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Date getDue() {
+        return due;
+    }
+}
+```
+
+For the class __TodoMain__ copy and paste the following code:
+```bash
+package io.advantageous.qbit.examples;
+
+import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceServerBuilder;
+
+public class TodoMain {
+
+    public static void main(String... args) {
+        ServiceServer server = new ServiceServerBuilder().build();
+        server.initServices(new TodoService());
+        server.start();
+    }
+
+}
+```
+
+For the class __TodoService__ copy and paste the following code:
+```bash
+package io.advantageous.qbit.examples;
+
+
+import io.advantageous.qbit.annotation.RequestMapping;
+import io.advantageous.qbit.annotation.RequestMethod;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+@RequestMapping("/todo-service")
+public class TodoService {
+
+
+    private List<TodoItem> todoItemList = new ArrayList<>();
+
+
+    @RequestMapping("/todo/count")
+    public int size() {
+
+        return todoItemList.size();
+    }
+
+    @RequestMapping("/todo/")
+    public List<TodoItem> list() {
+
+        return todoItemList;
+    }
+
+    @RequestMapping(value = "/todo", method = RequestMethod.POST)
+    public void add(TodoItem item) {
+
+        todoItemList.add(item);
+    }
+
+}
+```
+
+After doing all this, open up your terminal and change to this project's directory, then type:
+```bash 
+gradle idea
+``` 
+This will generate the necessary IDEA project files (IML, IPR, IWS). There is also a gradle plugin for Eclipse.
+
+After you have done all this your project layout shout look like the following:
+
+
+
+
+
+
+If you like to skip all the above instructions just Download and unzip the project here   
 
 ## Test the service 
 
