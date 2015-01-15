@@ -128,14 +128,41 @@ gradle idea
 This will generate the necessary IDEA project files (IML, IPR, IWS). There is also a gradle plugin for Eclipse.
 
 After you have done all this your project layout should look like the following:
+?????
 
 
 
 
 
 
-If you like to skip all the above instructions just Download and unzip the project here   
+If you like to skip all the above instructions just Download and unzip the project here
+?????   
 
 ## Test the service 
+Now that your service is up, run JavaMain program, then using your favorite browser visit __http://localhost:8080/services/todo-service/todo/__ or open up your terminal and run the following command:
+```bash
+curl http://localhost:8080/services/todo-service/todo/
+```
+you should get the following:
+```bash
+[]
+```
+because you haven't posted anything yet.
+Now we are ready to post "Hello World", in your terminal run the following command:
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello","decription":"World"}' http://localhost:8080/services/todo-service/todo 
+```
+then visit __http://localhost:8080/services/todo-service/todo__ or curl it with your terminal you should get the following:
+```bash
+[{"description":"World","name":"Hello"}]
+```
+you can post as many todo items as you want.
+
+To query the size of the todo list run the following command:
+```bash
+curl localhost:8080/services/todo-service/todo/count
+``` 
+  
 
 ##Summary 
+You have just built and tested a TODO web service with QBit. See you in the next tutorial.
