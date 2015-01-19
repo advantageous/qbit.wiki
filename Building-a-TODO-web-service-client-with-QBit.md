@@ -5,6 +5,12 @@ This picks up where the last left off.
 ## What you will build
  TODO
 
+## Source code
+
+You can find the source code here
+
+https://github.com/advantageous/qbit/tree/master/qbit-examples/tutorial/todo-service-websocket-client
+
 ## How to complete this guide
 In order to complete this example successfully you will need the following installed on your machine:
 
