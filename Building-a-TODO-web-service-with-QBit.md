@@ -21,7 +21,7 @@ In order to complete this example successfully you will need the following insta
 
 - Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html).
 - Your favorite IDE or text editor (we recommend Intellig IDEA latest version).
-- JDK 1.6 or later.
+- JDK 1.8 or later.
 
 Now that your machine is all ready let's get started:
 Create a new Gradle project name it **todo-service**, under the project add a folder called __src__, under __src__ add a folder called __main__, under __main__ add a folder called __java__, under __java__ add a folder or a package called __io.advantageous.qbit.examples__, under this package create the following classes:
