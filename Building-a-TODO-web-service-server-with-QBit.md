@@ -157,20 +157,10 @@ you should get the following:
 ```
 because you haven't posted anything yet, now post a greeting:
 ```bash
- 
-Now that your service is up, run JavaMain program, then using your favorite browser visit __http://localhost:8080/services/todo-service/todo/__ or open up your terminal and run the following command:
-```bash
-curl http://localhost:8080/services/todo-service/todo/
-```
-you should get the following:
-```bash
-[]
-```
-because you haven't posted anything yet. Now we are ready to post the greeting "Hello World", in your terminal run the following command:
-```bash
 curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello World","description":"greeting"}' http://localhost:8080/services/todo-service/todo 
 ```
-then visit __http://localhost:8080/services/todo-service/todo__ or:
+
+then visit __http://localhost:8080/services/todo-service/todo__ with your browser or:
 ```bash 
 curl localhost:8080/services/todo-service/todo
 ```
