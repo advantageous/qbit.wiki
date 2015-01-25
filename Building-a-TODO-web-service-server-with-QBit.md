@@ -3,10 +3,6 @@
 This wiki will walk you through the process for building a Hello World TODO web service with QBit.
 
 
-## Source code for example
-You can find the source code for this example here:
-
-https://github.com/advantageous/qbit/tree/master/qbit-examples/tutorial/todo-service
 
 ## What you will build
 You will build a service that will accept HTTP GET/POST requests at:
@@ -17,7 +13,7 @@ Post a TODO item "Hello World" in this case using your terminal,
 
 and respond with a JSON representation of a greeting or whatever you post:
 ```bash
-{"description":"Hello","name":"World"}
+[{"name":"Hello World"} 
 ```
 
 
@@ -29,13 +25,27 @@ In order to complete this example successfully you will need the following insta
 - JDK 1.8 or later.
 
 Now that your machine is all ready let's get started:
-Create a new Gradle project name it **todo-service**, under the project add a folder called __src__, under __src__ add a folder called __main__, under __main__ add a folder called __java__, under __java__ add a folder or a package called __io.advantageous.qbit.examples__, under this package create the following classes:
-- __TodoItem__
-- __TodoMain__
-- __TodoService__
+- [Download ] (https://github.com/fadihub/todo-service/archive/master.zip) and unzip the source repository for this guide, or clone it using Git:
+```bash
+git clone https://github.com/fadihub/todo-service.git
+```
 
-For the class __TodoItem__ copy and paste the following code:
+Once this is done you can test the service, let's first explain the process:
+
+This service will handle GET/POST requests for `/TodoService`. The POST request 
+```Bash
+curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello World","description":"Greeting"}' http://localhost:8080/services/todo-service/todo 
+```
+The GET request will return the following:
 ```bash 
+{"description":"greeting","name":"Hello World"}
+```
+The `description` field is a unique identifier for the greeting in this case, and `name` is the textual content representation of the greeting.
+
+To model the greeting representation, provide a plain old java object with fields, constructors, and accessors for the `description` and `name` data:
+
+`/src/main/java/io.advantageous.qbit.examples/TodoItem.java`
+```bash
 package io.advantageous.qbit.examples;
 
 import java.util.Date;
@@ -67,26 +77,9 @@ public class TodoItem {
     }
 }
 ```
+The `/TodoService` will handle GET/POST requests for `/TodoItem`:
 
-For the class __TodoMain__ copy and paste the following code:
-```bash
-package io.advantageous.qbit.examples;
-
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
-
-public class TodoMain {
-
-    public static void main(String... args) {
-        ServiceServer server = new ServiceServerBuilder().build();
-        server.initServices(new TodoService());
-        server.start();
-    }
-
-}
-```
-
-For the class __TodoService__ copy and paste the following code:
+`/src/main/java/io.advantageous.qbit.examples/TodoService.java`
 ```bash
 package io.advantageous.qbit.examples;
 
@@ -97,81 +90,74 @@ import io.advantageous.qbit.annotation.RequestMethod;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Created by rhightower on 1/19/15.
+ */
 
 @RequestMapping("/todo-service")
 public class TodoService {
 
-
-    private List<TodoItem> todoItemList = new ArrayList<>();
+    List<TodoItem> items = new ArrayList<>();
 
 
     @RequestMapping("/todo/count")
     public int size() {
 
-        return todoItemList.size();
+        return items.size();
     }
+
+
 
     @RequestMapping("/todo/")
     public List<TodoItem> list() {
-
-        return todoItemList;
+        return items;
     }
 
-    @RequestMapping(value = "/todo", method = RequestMethod.POST)
-    public void add(TodoItem item) {
 
-        todoItemList.add(item);
+    @RequestMapping(value = "/todo", method = RequestMethod.POST)
+    public void add(TodoItem todoItem) {
+        items.add(todoItem);
     }
 
 }
 ```
 
-After doing all this, open up your terminal and change to this project's directory, then run this command:
-```bash 
-gradle idea
-``` 
-This will generate the necessary IDEA project files (IML, IPR, IWS). There is also a gradle plugin for Eclipse.
+To make and run your localhost server:
 
-After you have done all this your project layout should look like the following:
+`/src/main/java/io.advantageous.qbit.examples/TodoMain.java`
 ```bash
-.
-├── build
-│   ├── classes
-│   │   └── main
-│   │       └── io
-│   │           └── advantageous
-│   │               └── qbit
-│   │                   └── examples
-│   │                       ├── TodoItem.class
-│   │                       ├── TodoMain.class
-│   │                       └── TodoService.class
-│   └── resources
-│       └── main
-├── build.gradle
-├── settings.gradle
-├── src
-│   └── main
-│       └── java
-│           └── io
-│               └── advantageous
-│                   └── qbit
-│                       └── examples
-│                           ├── TodoItem.java
-│                           ├── TodoMain.java
-│                           └── TodoService.java
-├── todo-service.iml
-├── todo-service.ipr
-└── todo-service.iws
+package io.advantageous.qbit.examples;
+
+import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceServerBuilder;
+
+public class TodoMain {
+
+    public static void main(String... args) {
+        ServiceServer server = new ServiceServerBuilder().setHost("localhost").setPort(8080).build();
+        server.initServices(new TodoService());
+        server.start();
+    }
+
+}
 ```
+now we are ready to test the service.
 
+## Test the service
+With your terminal cd into `/todo-service`
 
-
-
-
-
-If you like to skip all the above instructions, you can get the code from [here. ](https://github.com/advantageous/qbit/tree/master/qbit-examples/tutorial/todo-service)
-
-## Test the service 
+run `gradle clean` then `gradle run`
+open up another terminal, then 
+```bash 
+curl http://localhost:8080/services/todo-service/todo/
+```
+you should get the following:
+```bash
+[]
+```
+because you haven't posted anything yet, now post a greeting:
+```bash
+ 
 Now that your service is up, run JavaMain program, then using your favorite browser visit __http://localhost:8080/services/todo-service/todo/__ or open up your terminal and run the following command:
 ```bash
 curl http://localhost:8080/services/todo-service/todo/
@@ -180,16 +166,20 @@ you should get the following:
 ```bash
 []
 ```
-because you haven't posted anything yet.
-Now we are ready to post "Hello World", in your terminal run the following command:
+because you haven't posted anything yet. Now we are ready to post the greeting "Hello World", in your terminal run the following command:
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello","decription":"World"}' http://localhost:8080/services/todo-service/todo 
+curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello World","description":"greeting"}' http://localhost:8080/services/todo-service/todo 
 ```
-then visit __http://localhost:8080/services/todo-service/todo__ or curl it with your terminal you should get the following:
+then visit __http://localhost:8080/services/todo-service/todo__ or:
+```bash 
+curl localhost:8080/services/todo-service/todo
+```
+you should get the following:
 ```bash
-[{"description":"World","name":"Hello"}]
+[{"description":"greeting","name":"Hello World"}]
 ```
-you can post as many todo items as you want.
+
+You can post as many todo items as you want.
 
 To query the size of the todo list run the following command:
 ```bash
