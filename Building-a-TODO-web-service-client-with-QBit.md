@@ -1,31 +1,35 @@
 ## Building a TODO web service client with QBit
 
-This picks up where the last left off.
+This wiki will walk you through the process for building a websocket client for the Todo web service we built in [the first wiki. ] 
+(https://github.com/advantageous/qbit/wiki/Building-a-TODO-web-service-server-with-QBit)
 
 ## What you will build
- TODO
-
-## Source code
-
-You can find the source code here
-
-https://github.com/advantageous/qbit/tree/master/qbit-examples/tutorial/todo-service-websocket-client
+ You will build a websocket client service that will POST/GET the following:
+```bash
+Greeting Hello World Sun Jan 25 13:10:47 PST 2015
+Tutorial I hope you got this to work Sun Jan 25 13:10:47 PST 2015
+```
+to the the `todo-service` you have built in the [first tutorial. ] (https://github.com/advantageous/qbit/wiki/Building-a-TODO-web-service-server-with-QBit)
 
 ## How to complete this guide
 In order to complete this example successfully you will need the following installed on your machine:
 
-- Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html).
+- Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html)
 - Your favorite IDE or text editor (we recommend Intellig IDEA latest version).
 - JDK 1.8 or later.
 
 Now that your machine is all ready let's get started:
-Create a new Gradle project name it **todo-service**, under the project add a folder called __src__, under __src__ add a folder called __main__, under __main__ add a folder called __java__, under __java__ add a folder or a package called __io.advantageous.qbit.examples__, under this package create the following classes:
-- __TodoItem__
-- __TodoClientMain__
-- __TodoServiceClientInterface__
 
-For the class __TodoItem__ copy and paste the following code:
-```java 
+-[Download] (https://github.com/fadihub/todo-service-websocket-client/archive/master.zip) and unzip the source repository for this guide, or clone it using Git:
+```bash
+git clone https://github.com/fadihub/todo-service-websocket-client.git
+```
+Once this is done you can __test the service__, let's first explain the process:
+
+This is the `/TodoItem` that the client is GETTING/POSTING, provides a plain old java object with fields, constructors, and accessors for the `description`, `name`, and date data:
+
+`src/main/java/io.advantageous.qbit.examples.client/TodoItem.java`
+```bash
 package io.advantageous.qbit.examples.client;
 
 import java.util.Date;
@@ -44,10 +48,10 @@ public class TodoItem {
         this.due = due;
     }
 
-    public TodoItem(String description) {
+    public TodoItem(String description, String name) {
 
         this.description = description;
-        name = description;
+        this.name = name;
         due = new Date();
     }
 
@@ -78,9 +82,29 @@ public class TodoItem {
 }
 ```
 
-For the class __TodoClientMain__ copy and paste the following code:
-```java
+This is the `/TodoServiceClientInterface`:
 
+`src/main/java/io.advantageous.qbit.examples.client/TodoServiceClientInterface`
+```bash
+package io.advantageous.qbit.examples.client;
+
+import io.advantageous.qbit.service.Callback;
+
+import java.util.List;
+
+public interface TodoServiceClientInterface {
+
+    void list(Callback<List<TodoItem>> handler);
+
+    void add(TodoItem todoItem);
+
+
+}
+```
+To run the client and POST the items `Greeting` and `Tutorial`:
+
+`src/main/java/io.advantageous.qbit.examples.client/TodoClientMain.java`
+```bash
 package io.advantageous.qbit.examples.client;
 
 
@@ -110,8 +134,8 @@ public class TodoClientMain {
         client.start();
 
 
-        todoService.add(new TodoItem("Buy Milk"));
-        todoService.add(new TodoItem("Buy Hot dogs"));
+        todoService.add(new TodoItem("Greeting", "Hello World"));
+        todoService.add(new TodoItem("Tutorial","I hope you got this to work"));
 
         client.flush();
 
@@ -131,49 +155,28 @@ public class TodoClientMain {
 
     }
 }
-
-
 ```
-
-For the class __TodoServiceClientInterface__ copy and paste the following code:
-```java
-package io.advantageous.qbit.examples.client;
-
-import io.advantageous.qbit.service.Callback;
-
-import java.util.List;
-
-public interface TodoServiceClientInterface {
-
-    void list(Callback<List<TodoItem>> handler);
-
-    void add(TodoItem todoItem);
+Now we are ready to test this client service.
 
 
-}
-```
-
-After doing all this, open up your terminal and change to this project's directory, then run this command:
-```bash 
-gradle idea
-``` 
-This will generate the necessary IDEA project files (IML, IPR, IWS). There is also a gradle plugin for Eclipse.
-
-After you have done all this your project layout should look like the following:
-?????
-
-
-
-
-
-
-If you like to skip all the above instructions just Download and unzip the project here
-?????   
-
-TODO
 
 ## Test the client
-TODOD  
+In order for this client to work you need to have [todo-service] (https://github.com/advantageous/qbit/wiki/Building-a-TODO-web-service-server-with-QBit) running then cd into `~/todo-service-websocket-client` and run `gradle clean` then `gradle run`
+you will get the following:
+```bash  
+Greeting Hello World Sun Jan 25 13:10:47 PST 2015
+Tutorial I hope you got this to work Sun Jan 25 13:10:47 PST 2015
+```
+`Greeting` and `Tutorial` represent the descriptions for the two `TodoItem`s we are POSTING, `Hello World` and `I hope you got this to work` represent the `name` for the two `TodoItem`s, also `Sun Jan 25 13:10:47 PST 2015` will be different in your case, it will represent your current time on your machine.
 
+If you:
+```bash
+curl http://localhost:8080/services/todo-service/todo/
+```
+you will get:
+```bash
+[{"description":"Greeting","name":"Hello World"},{"description":"Tutorial","name":"I hope you got this to work"}] 
+```
+which reflects what we mentioned before.
 ##Summary 
-You have just built and tested a TODO web service with QBit. See you in the next tutorial.
+You have just built and tested a TODO web service client with QBit. See you in the next tutorial.
