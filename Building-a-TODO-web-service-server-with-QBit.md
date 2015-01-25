@@ -30,7 +30,7 @@ Now that your machine is all ready let's get started:
 git clone https://github.com/fadihub/todo-service.git
 ```
 
-Once this is done you can test the service, let's first explain the process:
+Once this is done you can __test the service__, let's first explain the process:
 
 This service will handle GET/POST requests for `/TodoService`. The POST request 
 ```Bash
