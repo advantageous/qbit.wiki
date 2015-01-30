@@ -34,7 +34,9 @@ Once this is done you can __test the service__, let's first explain the process:
 
 This service will handle GET/POST requests for `/TodoService`. The POST request 
 ```Bash
-curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello World","description":"Greeting"}' http://localhost:8080/services/todo-service/todo 
+curl -X POST -H "Content-Type: application/json" \
+-d '{"name":"Hello World","description":"Greeting"}' \
+http://localhost:8080/services/todo-service/todo 
 ```
 The GET request will return the following:
 ```bash 
