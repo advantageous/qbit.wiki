@@ -29,7 +29,7 @@ Once this is done you can __test the service__, let's first explain the process:
 This is the `/TodoItem` that the client is GETTING/POSTING, provides a plain old java object with fields, constructors, and accessors for the `description`, `name`, and date data:
 
 `src/main/java/io.advantageous.qbit.examples.client/TodoItem.java`
-```bash
+```java
 package io.advantageous.qbit.examples.client;
 
 import java.util.Date;
