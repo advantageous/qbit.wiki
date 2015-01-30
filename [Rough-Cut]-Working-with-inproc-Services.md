@@ -1,3 +1,5 @@
+This example shows how to create in-process services.
+
 ```java
 package io.advantageous.qbit.example.inproc;
 
