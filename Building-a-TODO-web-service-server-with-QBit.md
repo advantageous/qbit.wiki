@@ -1,6 +1,6 @@
 ## Building a TODO web service with QBit
 
-This wiki will walk you through the process for building a Hello World TODO web service with QBit.
+This wiki will walk you through the process for building a Hello World TODO web microservice with QBit.
 
 
 
@@ -33,21 +33,23 @@ git clone https://github.com/fadihub/todo-service.git
 Once this is done you can __test the service__, let's first explain the process:
 
 This service will handle GET/POST requests for `/TodoService`. The POST request 
-```Bash
+```bash
 curl -X POST -H "Content-Type: application/json" \
 -d '{"name":"Hello World","description":"Greeting"}' \
 http://localhost:8080/services/todo-service/todo 
 ```
 The GET request will return the following:
-```bash 
+```javascript 
 {"description":"greeting","name":"Hello World"}
 ```
 The `description` field is a unique identifier for the greeting in this case, and `name` is the textual content representation of the greeting.
 
 To model the greeting representation, provide a plain old java object with fields, constructors, and accessors for the `description` and `name` data:
 
+#### TodoItem Listing
 `/src/main/java/io.advantageous.qbit.examples/TodoItem.java`
-```bash
+
+```java
 package io.advantageous.qbit.examples;
 
 import java.util.Date;
@@ -79,10 +81,14 @@ public class TodoItem {
     }
 }
 ```
+
+#### TodoService
+
 The `/TodoService` will handle GET/POST requests for `/TodoItem`:
 
 `/src/main/java/io.advantageous.qbit.examples/TodoService.java`
-```bash
+
+```java
 package io.advantageous.qbit.examples;
 
 
@@ -91,10 +97,6 @@ import io.advantageous.qbit.annotation.RequestMethod;
 
 import java.util.ArrayList;
 import java.util.List;
-
-/**
- * Created by rhightower on 1/19/15.
- */
 
 @RequestMapping("/todo-service")
 public class TodoService {
@@ -108,13 +110,10 @@ public class TodoService {
         return items.size();
     }
 
-
-
     @RequestMapping("/todo/")
     public List<TodoItem> list() {
         return items;
     }
-
 
     @RequestMapping(value = "/todo", method = RequestMethod.POST)
     public void add(TodoItem todoItem) {
@@ -124,10 +123,15 @@ public class TodoService {
 }
 ```
 
+## Running your local server
+
 To make and run your localhost server:
 
+#### TodoMain listing
+
 `/src/main/java/io.advantageous.qbit.examples/TodoMain.java`
-```bash
+
+```java
 package io.advantageous.qbit.examples;
 
 import io.advantageous.qbit.server.ServiceServer;
@@ -146,27 +150,35 @@ public class TodoMain {
 now we are ready to test the service.
 
 ## Test the service
+
 With your terminal cd into `/todo-service`
 
 run `gradle clean` then `gradle run`
 open up another terminal, then 
+
 ```bash 
 curl http://localhost:8080/services/todo-service/todo/
 ```
 you should get the following:
-```bash
+
+```javascript
 []
 ```
 because you haven't posted anything yet, now post a greeting:
+
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"name":"Hello World","description":"greeting"}' http://localhost:8080/services/todo-service/todo 
+curl -X POST -H "Content-Type: application/json" \
+-d '{"name":"Hello World","description":"greeting"}' \
+http://localhost:8080/services/todo-service/todo 
 ```
 
 then visit __http://localhost:8080/services/todo-service/todo__ with your browser or:
+
 ```bash 
 curl localhost:8080/services/todo-service/todo
 ```
 you should get the following:
+
 ```bash
 [{"description":"greeting","name":"Hello World"}]
 ```
@@ -174,6 +186,7 @@ you should get the following:
 You can post as many todo items as you want.
 
 To query the size of the todo list run the following command:
+
 ```bash
 curl localhost:8080/services/todo-service/todo/count
 ``` 
@@ -181,3 +194,4 @@ curl localhost:8080/services/todo-service/todo/count
 
 ##Summary 
 You have just built and tested a TODO web service with QBit. See you in the next tutorial.
+
