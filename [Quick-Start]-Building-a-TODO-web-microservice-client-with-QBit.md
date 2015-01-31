@@ -5,7 +5,7 @@ This wiki will walk you through the process for building a websocket client for 
 
 ## What you will build
  You will build a websocket client service that will POST/GET the following:
-```bash
+```javascript
 Greeting Hello World Sun Jan 25 13:10:47 PST 2015
 Tutorial I hope you got this to work Sun Jan 25 13:10:47 PST 2015
 ```
@@ -28,6 +28,7 @@ Once this is done you can __test the service__, let's first explain the process:
 
 This is the `/TodoItem` that the client is GETTING/POSTING, provides a plain old java object with fields, constructors, and accessors for the `description`, `name`, and date data:
 
+#### TodoItem Listing
 `src/main/java/io.advantageous.qbit.examples.client/TodoItem.java`
 ```java
 package io.advantageous.qbit.examples.client;
@@ -82,10 +83,11 @@ public class TodoItem {
 }
 ```
 
+#### TodoServiceClientInterface Listing
 This is the `/TodoServiceClientInterface`:
 
 `src/main/java/io.advantageous.qbit.examples.client/TodoServiceClientInterface`
-```bash
+```java
 package io.advantageous.qbit.examples.client;
 
 import io.advantageous.qbit.service.Callback;
@@ -101,10 +103,12 @@ public interface TodoServiceClientInterface {
 
 }
 ```
+
+#### TodoClientMain listing
 To run the client and POST the items `Greeting` and `Tutorial`:
 
 `src/main/java/io.advantageous.qbit.examples.client/TodoClientMain.java`
-```bash
+```java
 package io.advantageous.qbit.examples.client;
 
 
@@ -163,7 +167,7 @@ Now we are ready to test this client service.
 ## Test the client
 In order for this client to work you need to have [todo-service] (https://github.com/advantageous/qbit/wiki/Building-a-TODO-web-service-server-with-QBit) running then cd into `~/todo-service-websocket-client` and run `gradle clean` then `gradle run`
 you will get the following:
-```bash  
+```javascript 
 Greeting Hello World Sun Jan 25 13:10:47 PST 2015
 Tutorial I hope you got this to work Sun Jan 25 13:10:47 PST 2015
 ```
@@ -174,7 +178,7 @@ If you:
 curl http://localhost:8080/services/todo-service/todo/
 ```
 you will get:
-```bash
+```javascript
 [{"description":"Greeting","name":"Hello World"},{"description":"Tutorial","name":"I hope you got this to work"}] 
 ```
 which reflects what we mentioned before.
