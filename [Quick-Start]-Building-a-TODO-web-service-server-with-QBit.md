@@ -82,7 +82,7 @@ public class TodoItem {
 }
 ```
 
-#### TodoService
+#### TodoService Listing
 
 The `/TodoService` will handle GET/POST requests for `/TodoItem`:
 
@@ -127,7 +127,7 @@ public class TodoService {
 
 To make and run your localhost server:
 
-#### TodoMain listing
+#### TodoMain Listing
 
 `/src/main/java/io.advantageous.qbit.examples/TodoMain.java`
 
