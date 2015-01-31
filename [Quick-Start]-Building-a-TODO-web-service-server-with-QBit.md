@@ -12,7 +12,7 @@ curl http://localhost:8080/services/todo-service/todo/
 Post a TODO item "Hello World" in this case using your terminal,
 
 and respond with a JSON representation of a greeting or whatever you post:
-```bash
+```javascript
 [{"name":"Hello World"} 
 ```
 
@@ -179,7 +179,7 @@ curl localhost:8080/services/todo-service/todo
 ```
 you should get the following:
 
-```bash
+```javascript
 [{"description":"greeting","name":"Hello World"}]
 ```
 
