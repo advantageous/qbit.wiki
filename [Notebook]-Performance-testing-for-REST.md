@@ -203,3 +203,9 @@ $ gradle runRestClient
 The rest client sends 500K requests. 
 
 
+#Step 11 Installing wrk
+
+Follow the instructions here
+
+https://github.com/wg/wrk/wiki/Installing-Wrk-on-Linux/_history
+
