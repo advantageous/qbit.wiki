@@ -38,7 +38,7 @@ Congrats now you have QBit installed on your machine, some of its microservices:
 
 -Rest client
 
--In process services
+-Working with In process services
 
 
 
