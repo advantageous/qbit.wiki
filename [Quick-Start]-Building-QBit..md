@@ -31,9 +31,7 @@ This will take a few minutes especially if you are using gradle for the first ti
 ####build.gradle Listing
 
 `~/qbit/build.gradle/`
-```java
-
-
+```gradle
 allprojects {
 
     group = 'io.advantageous.qbit'
