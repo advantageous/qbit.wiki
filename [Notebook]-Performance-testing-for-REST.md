@@ -238,3 +238,49 @@ $ ./wrk -c 3000 -d 10s http://localhost:8080/services/myservice/ping -H "X_USER_
 Running 10s test @ http://localhost:8080/services/myservice/ping
 ```
 
+#Step 13
+Install wrk on another instance.
+Run it against port 8080 and port 6060.
+
+
+```
+very preliminary results
+
+rick.hightower [4:14 AM]
+I have not optimized the TCP stacks yet.
+
+rick.hightower [4:15 AM]
+From one EC2 instance to another
+
+rick.hightower [4:15 AM]
+Spring Boot
+
+
+```
+$ ./wrk -c 1000 -d 30s http://10.37.1.103:8080/services/myservice/ping -H "X_USER_ID: RICK"   --timeout 100000s -t 8
+Running 30s test @ http://10.37.1.103:8080/services/myservice/ping
+ 8 threads and 1000 connections
+ Thread Stats   Avg      Stdev     Max   +/- Stdev
+   Latency    19.97ms   35.74ms   1.88s    97.43%
+   Req/Sec     7.01k     1.86k   10.27k    65.19%
+ 1659865 requests in 30.00s, 300.81MB read
+Requests/sec:  55332.94
+Transfer/sec:     10.03MB
+```
+
+QBit
+
+```
+ ./wrk -c 1000 -d 30s http://10.37.1.103:6060/services/myservice/ping -H "X_USER_ID: RICK"   --timeout 100000s -t 8
+Running 30s test @ http://10.37.1.103:6060/services/myservice/ping
+ 8 threads and 1000 connections
+ Thread Stats   Avg      Stdev     Max   +/- Stdev
+   Latency    14.59ms   15.81ms   1.74s    99.67%
+   Req/Sec     9.13k     1.61k   12.52k    76.18%
+ 2138507 requests in 30.00s, 177.43MB read
+Requests/sec:  71289.16
+Transfer/sec:      5.91MB
+
+```
+
+This is not a real test. This is a test that qbit should lose. It wins but not by much. More tests are coming.
