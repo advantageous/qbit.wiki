@@ -536,7 +536,12 @@ class Dockerfile extends DefaultTask {
 ```
 This is where all the plugins and dependencies are located.
 
-Congrats now you have QBit installed on your machine, some of its microservices are: 
+Congrats now you have QBit installed on your machine.
+
+##Microservices examples using QBit
+
+Here are some microservices examples using QBit: 
+
 
 -[TODO web microservice server ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-a-TODO-web-service-server-with-QBit)
  
