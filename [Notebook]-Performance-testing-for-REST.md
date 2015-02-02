@@ -213,7 +213,28 @@ https://github.com/wg/wrk/wiki/Installing-Wrk-on-Linux/_history
 sudo  yum groupinstall -y 'Development Tools'
 sudo yum install  -y openssl-devel
 sudo yum install -y git
+sudo yum install -y lua-devel
 git clone https://github.com/wg/wrk.git
 cd wrk
 make
 ```
+
+#Step 12 Use wrk to test spring boot example
+
+```
+$ pwd
+/home/ec2-user/qbit
+
+$ cd qbit-examples/spring/spring-boot/
+
+$ gradle run
+
+```
+
+In another terminal.
+
+```
+$ ./wrk -c 3000 -d 10s http://localhost:8080/services/myservice/ping -H "X_USER_ID: RICK"   --timeout 100000s -t 8
+Running 10s test @ http://localhost:8080/services/myservice/ping
+```
+
