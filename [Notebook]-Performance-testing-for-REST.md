@@ -209,3 +209,11 @@ Follow the instructions here
 
 https://github.com/wg/wrk/wiki/Installing-Wrk-on-Linux/_history
 
+```
+sudo  yum groupinstall 'Development Tools'
+sudo yum install  openssl-devel
+sudo yum install  git
+git clone https://github.com/wg/wrk.git
+cd wrk
+make
+```
