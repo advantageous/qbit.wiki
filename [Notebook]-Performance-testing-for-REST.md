@@ -243,16 +243,12 @@ Install wrk on another instance.
 Run it against port 8080 and port 6060.
 
 
-```
-very preliminary results
+Very preliminary results.
 
-rick.hightower [4:14 AM]
 I have not optimized the TCP stacks yet.
 
-rick.hightower [4:15 AM]
 From one EC2 instance to another
 
-rick.hightower [4:15 AM]
 Spring Boot
 
 
