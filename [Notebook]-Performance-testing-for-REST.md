@@ -93,3 +93,78 @@ OS name: "linux", version: "3.14.27-25.47.amzn1.x86_64", arch: "amd64", family: 
 If you have done everything correctly, maven should be pointing to JDK 1.8.
 
 
+### Step 7: Build boon
+
+QBit relies on Boon. Both QBit and Boon are in the maven public repo, but currently the latest versions for this perf test are snapshots. 
+
+```
+$ git clone https://github.com/boonproject/boon.git
+$ cd boon
+$ mvn clean install
+```
+
+Since this is the first time we are using maven on this box, it has to download the world. 
+Welcome to Sparta. 
+
+With success you will see:
+
+```
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] Boon and subprojects ............................... SUCCESS [  9.871 s]
+[INFO] boon ............................................... SUCCESS [ 22.579 s]
+[INFO] bnsf-core .......................................... SUCCESS [  0.484 s]
+[INFO] etcd-bundle ........................................ SUCCESS [  0.006 s]
+[INFO] ETCD Client ........................................ SUCCESS [ 44.705 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 01:18 min
+[INFO] Finished at: 2015-02-02T09:34:37+00:00
+[INFO] Final Memory: 33M/592M
+
+```
+If there are build failures, try running with -DskipTests and then email me a nasty gram.
+
+## Step 8 Download and install gradle
+
+```
+$ cd ~
+$ wget https://services.gradle.org/distributions/gradle-2.2.1-all.zip
+$ unzip gradle-2.2.1-all.zip 
+$ sudo mv gradle-2.2.1 /usr/local/
+$ sudo ln -s /usr/local/gradle-2.2.1/ /usr/local/gradle
+```
+
+Next add the env variables to your ~/.bashrc file
+
+```
+export GRADLE_HOME=/usr/local/gradle
+export GRADLE=$GRADLE_HOME/bin 
+export PATH=$GRADLE:$PATH
+```
+
+Then
+```
+source ~/.bashrc
+```
+
+Lastly
+
+```
+$ gradle -version
+
+------------------------------------------------------------
+Gradle 2.2.1
+------------------------------------------------------------
+
+Build time:   2014-11-24 09:45:35 UTC
+Build number: none
+Revision:     6fcb59c06f43a4e6b1bcb401f7686a8601a1fb4a
+
+Groovy:       2.3.6
+Ant:          Apache Ant(TM) version 1.9.3 compiled on December 23 2013
+JVM:          1.8.0_31 (Oracle Corporation 25.31-b07)
+OS:           Linux 3.14.27-25.47.amzn1.x86_64 amd64
+```
