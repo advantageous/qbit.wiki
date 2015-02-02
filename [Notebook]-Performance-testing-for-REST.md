@@ -183,4 +183,21 @@ $ gradle clean build install -Dskip.tests=true
 There are quite a few integration tests so it is best to skip them.
 
 
+## Test the client and server are working
+
+```
+$ cd qbit-examples/qbit-examples-standalone/
+$ gradle runRestServer
+```
+
+In another terminal 
+
+```
+$ ssh -i loadtestingqbit.pem ec2-user@ec2-54-189-122-32.us-west-2.compute.amazonaws.com
+$ cd qbit/qbit-examples/qbit-examples-standalone/
+$ gradle runRestClient
+```
+
+The rest client sends 500K requests. 
+
 
