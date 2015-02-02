@@ -210,9 +210,9 @@ Follow the instructions here
 https://github.com/wg/wrk/wiki/Installing-Wrk-on-Linux/_history
 
 ```
-sudo  yum groupinstall 'Development Tools'
-sudo yum install  openssl-devel
-sudo yum install  git
+sudo  yum groupinstall -y 'Development Tools'
+sudo yum install  -y openssl-devel
+sudo yum install -y git
 git clone https://github.com/wg/wrk.git
 cd wrk
 make
