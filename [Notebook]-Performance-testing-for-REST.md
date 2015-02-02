@@ -127,6 +127,8 @@ With success you will see:
 ```
 If there are build failures, try running with -DskipTests and then email me a nasty gram.
 
+Now the boon snapshot jar will be in the local maven repo.
+
 ## Step 8 Download and install gradle
 
 ```
@@ -168,3 +170,17 @@ Ant:          Apache Ant(TM) version 1.9.3 compiled on December 23 2013
 JVM:          1.8.0_31 (Oracle Corporation 25.31-b07)
 OS:           Linux 3.14.27-25.47.amzn1.x86_64 amd64
 ```
+
+
+## Step 9 Build qbit
+
+```
+$ git clone https://github.com/advantageous/qbit.git
+$ cd qbit
+$ gradle clean build install -Dskip.tests=true
+```
+
+There are quite a few integration tests so it is best to skip them.
+
+
+
