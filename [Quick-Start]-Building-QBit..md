@@ -38,7 +38,12 @@ Congrats now you have QBit installed on your machine, some of its microservices:
 
 -Rest client
 
--Working with In process services
+?????
+
+
+
+##Related articles
+[High speed microservices ] (http://rick-hightower.blogspot.com/2015/01/high-speed-soa.html)
 
 
 
