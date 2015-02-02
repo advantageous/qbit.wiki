@@ -15,7 +15,9 @@ For this test, we are using a c3.8xlarge, which is an Amazon EC2 instance with 3
 
 ## Steps to reproduce this test
 
-### Step 1: Create a server instance in Amazon EC2 and download the pem file for the server. For this experiment use Amazon Linux which is a CentOS fork.
+### Step 1: Create a server instance in Amazon EC2 
+
+Download the pem file for the server. For this experiment use Amazon Linux which is a CentOS fork.
 
 ### Step 2: Change the file permissions on your pem file
 
