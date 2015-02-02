@@ -42,6 +42,12 @@ Edit .bashrc and set Java home to Java 8
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
 ```
 
+
+Then
+```
+source ~/.bashrc
+```
+
 ### Step 5: Install git
 
 ```
@@ -74,12 +80,16 @@ source ~/.bashrc
 Lastly
 
 ```
-$ mvn --version
+$ mvn -version
 Apache Maven 3.2.5 (12a6b3acb947671f09b81f49094c53f426d8cea1; 2014-12-14T17:29:23+00:00)
 Maven home: /usr/local/maven
-Java version: 1.7.0_75, vendor: Oracle Corporation
-Java home: /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.75.x86_64/jre
+Java version: 1.8.0_31, vendor: Oracle Corporation
+Java home: /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.31-2.b13.5.amzn1.x86_64/jre
 Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "3.14.27-25.47.amzn1.x86_64", arch: "amd64", family: "unix"
 
 ```
+
+If you have done everything correctly, maven should be pointing to JDK 1.8.
+
+
