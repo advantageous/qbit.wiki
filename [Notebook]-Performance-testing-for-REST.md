@@ -280,3 +280,75 @@ Transfer/sec:      5.91MB
 ```
 
 This is not a real test. This is a test that qbit should lose. It wins but not by much. More tests are coming.
+
+
+## Code
+
+To run the examples and see the code go here:
+
+```
+https://github.com/advantageous/qbit/tree/master/qbit-examples/spring/spring-and-qbit-cpu-bench
+https://github.com/advantageous/qbit/tree/master/qbit-examples/qbit-examples-standalone
+
+```
+
+Follow the instructions for running a Java app from gradle. There are extra tasks to run Qbit clients, servers, etc. 
+
+To run HTTP pipeline tests see:
+
+To run a 5x pipeline you need this Lua script.
+
+```java
+
+init = function(args)
+   wrk.init(args)
+
+   local r = {}
+   r[1] = wrk.format(nil, "/services/myservice/ping")
+   r[2] = wrk.format(nil, "/services/myservice/ping")
+   r[3] = wrk.format(nil, "/services/myservice/ping")
+   r[4] = wrk.format(nil, "/services/myservice/ping")
+   r[5] = wrk.format(nil, "/services/myservice/ping")
+
+   req = table.concat(r)
+end
+
+request = function()
+   return req
+end
+
+```
+
+Scripts to lua are passed with -s option
+
+```
+ ./wrk -d 60s -c 1000 -s pipleine2.lua  "http://54.184.83.95:8080" --timeout 100s -t 8 --timeout 10s
+```
+
+To run the CPU intensive test use the following pipeline file
+
+```lua
+init = function(args)
+   wrk.init(args)
+
+   local r = {}
+
+   r[1] = wrk.format("GET", "/services/myservice/addkey/?key=1&value=mom")
+   r[2] = wrk.format("GET", "/services/myservice/addkey/?key=2&value=mom")
+   r[3] = wrk.format("GET", "/services/myservice/addkey/?key=3&value=mom")
+   r[4] = wrk.format("GET", "/services/myservice/addkey/?key=4&value=mom")
+   r[5] = wrk.format("GET", "/services/myservice/addkey/?key=5&value=mom")
+   r[6] = wrk.format("GET", "/services/myservice/addkey/?key=6&value=mom")
+   r[7] = wrk.format("GET", "/services/myservice/addkey/?key=7&value=mom")
+   r[8] = wrk.format("GET", "/services/myservice/addkey/?key=8&value=mom")
+   r[9] = wrk.format("GET", "/services/myservice/addkey/?key=9&value=mom")
+   r[10] = wrk.format("GET", "/services/myservice/addkey/?key=0&value=mom")
+
+   req = table.concat(r)
+end
+
+request = function()
+   return req
+end
+
+```
