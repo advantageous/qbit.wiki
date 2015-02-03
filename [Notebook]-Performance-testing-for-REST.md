@@ -352,3 +352,31 @@ request = function()
 end
 
 ```
+
+##Notes on perf testing
+
+Testing is tier to tier  between two EC2 c3.8xlarge 10 GBE (1.7 GBE effective) running Amazon EC2. 
+
+
+###Summary:
+QBit HTTP is 2x faster than Spring Boot / Jetty for the CPU intensive benchmark.
+
+QBit WebSocket is 10x faster than Spring Boot / Jetty for the CPU intensive benchmark.
+
+
+#Test description PING:
+The non CPU intensive test with/without HTTP pipeline and HTTP Websocket. The code is a simple REST ping implemented with Spring REST style annotations in both Spring Boot and QBit.  QBit servers all requests from one service thread. Spring Boot is using a thread pool to handle requests managed by Jetty, Tomcat or Undertow.  We used Undertow, Jetty, and Tomcat plugins for Spring Boot. Since this is not CPU intensive test and there is no thread sync, Spring Boot should win easily, but does not. All implementations were warmed up before the test.
+
+
+
+#Test description CPU Intensive:
+This is for a CPU intensive test that simulates a periodic I/O operation.
+
+QBit was twice as fast for this test due to the queue programming model (similar to Rust channels, Go channels, Akka messaging, etc.) versus multi-thread for apple to apples test communication, and 10x faster for WebSocket communication.
+
+From earlier tests, one could tell that Jetty has a faster HTTP pipeline implementation than Vertx, which was negated by this test due to the CPU intensive nature and the periodic IO simulation. QBit will continue to enqueue requests in batches, and do protocol parsing while it is doing IO and CPU operations in other threads.
+
+The IO simulation was every five requests, we check to see if a five second time period has past every five alls and if it has we sleep for a period of 200 ms. The QBit version does the check on queue limit and queue empty. A more fair test to QBit would have been to set a timer to call the IO operation every five seconds in addition to the check every 5 which is what QBit is doing. But the overhead of thread contention on a five second timer, would be so small that I left it out. 
+
+
+
