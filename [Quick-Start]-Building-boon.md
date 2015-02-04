@@ -1,10 +1,17 @@
 ##Overview
 Boon is not only a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. Boon is probably the fastest way to serialize and parse JSON in Java so far for your project. This parser was forked/merged into Groovy 2.3. The Boon and Groovy 2.3 JSON parsers are a lot faster than mainstream JSON parsers. Boon JSON is FAST! In addition it has a very easy to use, convention-based API. some of the things you can do with Boon:
+
+
 -comes with helper methods that allow you to easily create lists, sets, maps, concurrent maps, sorted maps, sorted sets, etc. ( safeList, list, set, sortedSet, safeSet, safeSortedSet, etc...)
+
 -methods to create maps and sorted maps called map, sortedMap, safeMap (concurrent) and sortedSafeMap (concurrent).
+
 -You can index maps, lists, arrays, etc. using the idx operator.
+
 -Boon has the concept of universal operators similar to Python like len.
+
 -Boon can read in an entire file in one line of code.
+
 -And much more for more details please visit the articles located at the end of this wiki.
 
 
