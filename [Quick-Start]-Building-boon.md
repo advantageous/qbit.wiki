@@ -352,12 +352,11 @@ Boon lets Java be Java, but adds the missing productive APIs from Python, Ruby, 
 
 
 ##Related Articles
+* [Boon Home](https://github.com/RichardHightower/boon/wiki)
 * [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
 * [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
 * [Java Boon Slice's work with TreeSets](https://github.com/RichardHightower/boon/wiki/Sets-and-Slice-Notation-for-Java-Boon!)
 * [Java Boon Description](https://github.com/RichardHightower/boon/wiki)
-* [More...](https://github.com/RichardHightower/boon/wiki/_pages)
-* [Boon Home](https://github.com/RichardHightower/boon/wiki)
 * [Boon Source](https://github.com/RichardHightower/boon/wiki)
 * [Introducing Boon October 2013](http://rick-hightower.blogspot.com/2013/10/introducing-boon-for-java.html)
 * [Java Slice Notation](http://rick-hightower.blogspot.com/2013/10/java-slice-notation-to-split-up-strings.html)
