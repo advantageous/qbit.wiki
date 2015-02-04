@@ -2,11 +2,9 @@
 Boon is not only a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. Boon is probably the fastest way to serialize and parse JSON in Java so far for your project. This parser was forked/merged into Groovy 2.3. The Boon and Groovy 2.3 JSON parsers are a lot faster than mainstream JSON parsers. Boon JSON is FAST! In addition it has a very easy to use, convention-based API. some of the things you can do with Boon:
 
 
--comes with helper methods that allow you to easily create lists, sets, maps, concurrent maps, sorted maps, sorted sets, etc. ( safeList, list, set, sortedSet, safeSet, safeSortedSet, etc...)
+-Boon comes with helper methods that allow you to easily create lists, sets, maps, concurrent maps, sorted maps, sorted sets, etc. ( safeList, list, set, sortedSet, safeSet, safeSortedSet, etc...)
 
--methods to create maps and sorted maps called map, sortedMap, safeMap (concurrent) and sortedSafeMap (concurrent).
-
--You can index maps, lists, arrays, etc. using the idx operator.
+-With boon You can index maps, lists, arrays, etc. using the idx operator.
 
 -Boon has the concept of universal operators similar to Python like len.
 
@@ -20,7 +18,7 @@ Boon is not only a JSON parsing project. It is more than that, but JSON parsing 
 This wiki will walk you through the process of building this very powerful java tool `Boon`
 
 ##what you will Build
-You will build Boon a very powerful java tool using [maven. ] (http://maven.apache.org/)
+You will build Boon on your machine using [maven. ] (http://maven.apache.org/)
 
 ##How to complete this guide
 In order to complete this guide successfully you will need the following installed on your machine:
@@ -50,7 +48,6 @@ The pom.xml file is the core of a project's configuration in Maven. It is a sing
 `~/boon/pom.xml/`
 
 ```xml
-
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -343,7 +340,7 @@ The pom.xml file is the core of a project's configuration in Maven. It is a sing
 </project>
 ```
 
-Congrats now you have `Boon` instaled on your machine.
+Congrats now you have `Boon` installed on your machine.
 
 ##Why use Boon?
 Easily read in files into lines or a giant string with one method call.
