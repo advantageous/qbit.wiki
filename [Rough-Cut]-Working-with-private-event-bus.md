@@ -1,4 +1,4 @@
-This is the second part of this [Rough Cut](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus). 
+This is the second part of this [Rough Cut on event bus for microservices](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus). 
 
 
 So I said this before and I will say this again.
