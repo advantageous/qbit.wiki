@@ -452,6 +452,21 @@ public static class BenefitsService {
 
 ```
 
+```java
+    public static class PayrollService {
+
+        @OnEvent(PAYROLL_ADJUSTMENT_CHANNEL)
+        public void addEmployeeToPayroll(final Employee employee, int salary) {
+
+            System.out.printf("Employee added to payroll  %s %d %d\n",
+                    employee.getFirstName(), employee.getEmployeeId(), salary);
+
+        }
+
+    }
+
+```
+
 The employee is the employee object from the EmployeeHiringService.
 
 so you can get your benefits...
