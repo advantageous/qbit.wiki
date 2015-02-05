@@ -55,7 +55,7 @@ To use a CallBack instead of a EventListener, you would do this:
             if (subscribeMessageCount < 1000) puts(event);
             subscribeMessageCount++;
         }));
-``
+```
 
 You can also register class instance as listeners. To do this you use the @Listen annotation.
 
