@@ -8,7 +8,7 @@ It does not want to take over your world.
 
 QBit services and busses were designed to be composable. You can wire in QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else. 
 
-But if you look at the last example, with the system event bus, it is starting to look a lot like EJB. WHICH IS NOT A GOOD THING FOR QBIT. Well, you don't have to use the system event bus. 
+But if you look at the last example, with the system event bus, it is starting to look a lot like EJB. WHICH IS NOT A GOOD THING FOR QBIT. Well, you don't have to use the system event bus. QBit aint EJB.
 
 So if you want to use the system event bus, we make it easy. But you can use **a QBit event bus** and still have no compile time dependencies to QBit. You would do this by using a **private event bus**.
 
