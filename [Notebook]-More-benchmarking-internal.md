@@ -1,5 +1,5 @@
 
-#ArrayBlockingQueue Batch Size 1 -  Size 10,000
+#ArrayBlockingQueue Batch Size 1 -  Size 10,000 - 1 reader - writers 1 through 20
 
 ##Raw output
 
