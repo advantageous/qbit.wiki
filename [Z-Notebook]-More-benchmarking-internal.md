@@ -6,7 +6,10 @@
         final LongList times = new LongList();
 
         for (int writers = 0; writers < 20; writers++) {
-            final QueueBuilder qb = queueBuilder().setBatchSize(10).setSize(10_000_000).setArrayBlockingQueue();
+            final QueueBuilder qb = queueBuilder()
+                                    .setBatchSize(10)
+                                    .setSize(10_000_000)
+                                    .setArrayBlockingQueue();
 
             puts("NUM WRITER THREADS", writers+1);
             perfTest(qb, 1, writers+1, 100_000_000, 5_000, times, 10_000);
