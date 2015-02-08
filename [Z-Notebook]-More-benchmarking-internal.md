@@ -83,10 +83,22 @@ Let's increase the minimum writer to 2, and drop the 100 batch size so we can se
 
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1020241544&format=image)
 
+```java
+
+        final QueueBuilder queueBuilder = queueBuilder()
+                .setBatchSize(batchSize)
+                .setLinkTransferQueue().setCheckEvery(checkEvery);
+```
+
+You have the option for CPU intensive readers, to check to see if the reader (or readers) are busy.
+If they reader is not busy, then you can send him what you have before you reach the full batch size. 
+
+In this perf test, this feature is a wash since the reader is more or less a no-op.
 
 
+##Code for test before cleanup and LinkedTransferQueue work
 
-##Code for test
+
 
 I hand edited the different params in the main method of this class.
 ```java
