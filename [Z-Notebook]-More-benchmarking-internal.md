@@ -81,6 +81,9 @@ Let's increase the minimum writer to 2, and drop the 100 batch size so we can se
 229 M messages a second using QBit LinkedTransferQueue.
 
 
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1020241544&format=image)
+
+
 
 
 ##Code for test
