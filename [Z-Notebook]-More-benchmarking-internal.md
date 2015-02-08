@@ -24,6 +24,9 @@
 
 Not that the above is log for ms. 500 ms is doable for 100M messages with a batch size of 1,000.
 
+A batch size of 10,000 comes out to a rate of 280M messages a second.
+
+
 Looking at in non-log for time:
 
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=204731000&format=image)
