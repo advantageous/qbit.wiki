@@ -57,6 +57,12 @@ The thread handoff cost savings, seems to be canceled out the buffer creation ti
 Two ways to get around this, is adopt a full ring buffer approach and/or adopt a buffer recycling approach to return spent buffers during idle periods.
 
 
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=2100200731&format=image)
+
+Adding a 10 ms pause in the writer threads every 10,000,000 sends seems to smooth out the chart. 
+Not sure why. But it makes the difference between 1,000, 10,000, and 100,000 mostly go away. 
+
+
 
 
 ##Raw output of first run 
