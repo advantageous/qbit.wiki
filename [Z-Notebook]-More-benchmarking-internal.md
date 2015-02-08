@@ -73,6 +73,15 @@ Also tried this test with the LinkedTransferQueue as an option.
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1907390554&format=image)
 
 
+One writer does very poorly as does a batch size of 100.
+Let's increase the minimum writer to 2, and drop the 100 batch size so we can see the numbers a little better.
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1883463900&format=image)
+
+229 M messages a second using QBit LinkedTransferQueue.
+
+
+
 
 ##Code for test
 
