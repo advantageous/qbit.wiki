@@ -1,5 +1,10 @@
+Doing some perf benchmarks so I know when refactors make performance better or worse.
 
-#ArrayBlockingQueue Batch Size 1 -  Size 10,000 - 1 reader - writers 1 through 20
+This first test is a no op. Just sending a message and counting the messages sent.
+
+
+
+# QBit with ArrayBlockingQueue various batches and writer thread counts
 
 
 ```java
