@@ -1,3 +1,13 @@
+
+#QBit Queue speed 200M messages
+
+![Graph](https://docs.google.com/spreadsheets/d/1kd3gjyyz1MyTJvNLJ-BC0YIkzIU-8YYLLrxpjUl0TBQ/pubchart?oid=781959089&format=image)
+
+
+
+
+
+
 Doing some perf benchmarks so I know when refactors make performance better or worse.
 
 This first test is a no op. Just sending a message and counting the messages sent.
