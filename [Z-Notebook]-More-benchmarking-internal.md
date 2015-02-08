@@ -50,7 +50,12 @@ At this point we are running into garbage collector overhead (I think). You can 
 
 
 
-After running the profiler....
+After running the profiler, there really does not appear to be that much garbage collection.
+It could be an issue of buffer creation time. One could create a feedback system to return spent buffers. 
+The thread handoff cost savings, seems to be canceled out the buffer creation time at a certain level.
+
+Two ways to get around this, is adopt a full ring buffer approach and/or adopt a buffer recycling approach to return spent buffers during idle periods.
+
 
 
 
