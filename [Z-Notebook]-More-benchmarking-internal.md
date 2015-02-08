@@ -31,6 +31,15 @@ Looking at in non-log for time:
 
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=204731000&format=image)
 
+Here is what 200M messages look like.
+
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1118333426&format=interactive)
+
+At a batch size of 100 it does ok.
+1,000 it does quite well. 
+The larger the batch size, the better job it does no giving up the thread so the 1 reader thread can work.
+
 ##Raw output of first run 
 
 ```output
