@@ -42,6 +42,14 @@ The larger the batch size, the better job it does no giving up the thread so the
 
 We can see the rate for the larger batch sizes (1,000, 10,000 and 100,000) achieve a rate of 400 M messages a second. 
 
+Now pushing it to 400 M messaging, we get
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=166095079&format=image)
+
+At this point we are running into garbage collector overhead (I think). You can see the effective rate has slipped. It went down to around 200 M messages a second.
+
+
+
 ##Raw output of first run 
 
 ```output
