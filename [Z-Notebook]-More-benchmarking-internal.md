@@ -4,7 +4,7 @@
 
 
 
-![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=247282998&amp;format=interactive)
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=247282998&format=interactive)
 
 ##Raw output
 
