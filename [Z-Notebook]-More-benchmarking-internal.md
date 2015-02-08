@@ -34,7 +34,7 @@ Looking at in non-log for time:
 Here is what 200M messages look like.
 
 
-![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1118333426&format=interactive)
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1118333426&format=image)
 
 At a batch size of 100 it does ok.
 1,000 it does quite well. 
