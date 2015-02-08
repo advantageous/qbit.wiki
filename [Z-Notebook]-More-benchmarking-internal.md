@@ -153,6 +153,104 @@ Next, we do 1,000,000 operations for each of the 400 M messages.
 
 ```
 
+Add more intensive CPU operation (added a loop around last one).
+
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=2145361357&format=image)
+
+
+```java
+
+        final int batchSize = 10_000;
+        final int totalSends = 100_000_000;
+        final int timeout = 5_000;
+        final int fudgeFactor = 100;
+        final int sleepAmount = 10;
+        final int sleepEvery = 10_000_000;
+        final int checkEvery = 1000;
+        final boolean cpuIntensive = true;
+        final int times = 2_000_000_000;
+
+
+    //        final QueueBuilder queueBuilder = queueBuilder()
+    //                .setBatchSize(batchSize)
+    //                .setLinkTransferQueue()
+    //                .setCheckEvery(checkEvery);//.setTryTransfer(true);
+
+
+//        final QueueBuilder queueBuilder = queueBuilder()
+//                .setBatchSize(batchSize)
+//                .setLinkTransferQueue();
+
+
+        final QueueBuilder queueBuilder = queueBuilder()
+                .setBatchSize(batchSize)
+                .setSize(10_000_000).setArrayBlockingQueue();
+
+        perfTest(queueBuilder, 1, 10, totalSends, 50_000, new LongList(), fudgeFactor, sleepAmount, sleepEvery, cpuIntensive, times);
+        System.gc();
+        Sys.sleep(10_000);
+
+
+        final LongList timeMeasurements = new LongList();
+
+        for (int writers = 0; writers < 25; writers+=5) {
+            int numThreads = writers == 0 ? writers+2 : writers;
+            perfTest(queueBuilder, 1, numThreads, totalSends, timeout, timeMeasurements, fudgeFactor, sleepAmount, sleepEvery, cpuIntensive, times);
+            Sys.sleep(500);
+            System.gc();
+            Sys.sleep(3_000);
+        }
+
+```
+
+
+Loop for CPU intensive
+
+```java
+
+  public void read() {
+
+            Integer value = receiveQueue.poll();
+
+            while (true) {
+
+                while (value != null) {
+                    total += value;
+
+                    if (total % 10 == 0) {
+                        totalOut = total;
+                    }
+                    if (cpuIntensive && total % 13 == 0) {
+                        doSomething(value);
+                    }
+                    value = receiveQueue.poll();
+                }
+
+                totalOut = total;
+                value = receiveQueue.pollWait();
+                if (stop.get()) {
+                    return;
+                }
+            }
+        }
+
+
+
+        private void doSomething(Integer value) {
+
+            long lv = 0;
+            for (int j = 0; j < 10; j++) {
+                for (int index = 0; index < times; index++) {
+                    lv = value * index % 13 + index;
+                    lv = lv * 47;
+                    lv = lv * 1000;
+                    lv = lv * 13 + lv % 31;
+                }
+                this.answer.set(this.answer.get() + lv);
+            }
+        }
+```
 
 ##Code for test before cleanup and LinkedTransferQueue work
 
