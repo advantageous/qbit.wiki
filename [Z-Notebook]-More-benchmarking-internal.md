@@ -40,6 +40,8 @@ At a batch size of 100 it does ok.
 1,000 it does quite well. 
 The larger the batch size, the better job it does no giving up the thread so the 1 reader thread can work.
 
+We can see the rate for the larger batch sizes (1,000, 10,000 and 100,000) achieve a rate of 400 M messages a second. 
+
 ##Raw output of first run 
 
 ```output
