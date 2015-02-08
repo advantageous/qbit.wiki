@@ -68,6 +68,11 @@ Adding a 10 ms pause in the writer threads every 10,000,000 sends seems to smoot
 Not sure why. But it makes the difference between 1,000, 10,000, and 100,000 mostly go away. 
 
 
+Also tried this test with the LinkedTransferQueue as an option.
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1907390554&format=image)
+
+
 
 ##Code for test
 
@@ -826,3 +831,8 @@ mean   	 3779
 median 	 3898 
 stddev 	 450 
 ```
+
+## LinkedTransfer Queue
+
+
+https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1907390554&format=image
