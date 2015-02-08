@@ -50,6 +50,10 @@ At this point we are running into garbage collector overhead (I think). You can 
 
 
 
+After running the profiler....
+
+
+
 ##Raw output of first run 
 
 ```output
