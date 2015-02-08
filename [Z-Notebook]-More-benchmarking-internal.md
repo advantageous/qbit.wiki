@@ -95,6 +95,58 @@ If they reader is not busy, then you can send him what you have before you reach
 
 In this perf test, this feature is a wash since the reader is more or less a no-op.
 
+Next, we do 1,000,000 operations for each of the 400 M messages.
+
+![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=1342213155&format=image)
+
+```java
+
+        final int batchSize = 10_000;
+        final int totalSends = 400_000_000;
+        final int timeout = 5_000;
+        final int fudgeFactor = 100;
+        final int sleepAmount = 10;
+        final int sleepEvery = 10_000_000;
+        final int checkEvery = batchSize/10;
+        final boolean cpuIntensive = true;
+        final int times = 1_000_000;
+
+
+        //Check every
+        final QueueBuilder queueBuilder = queueBuilder()
+                .setBatchSize(batchSize)
+                .setLinkTransferQueue()
+                .setCheckEvery(checkEvery);
+
+          //LTQ
+//        final QueueBuilder queueBuilder = queueBuilder()
+//                .setBatchSize(batchSize)
+//                .setLinkTransferQueue();
+
+           //LBQ
+//        final QueueBuilder queueBuilder = queueBuilder()
+//                .setBatchSize(batchSize)
+//                .setSize(10_000_000).setArrayBlockingQueue();
+
+       //warmup
+        perfTest(queueBuilder, 1, 10, totalSends, 50_000, new LongList(), fudgeFactor, sleepAmount, sleepEvery, cpuIntensive, times);
+        System.gc();
+        Sys.sleep(10_000);
+
+
+        final LongList timeMeasurements = new LongList();
+
+        for (int writers = 0; writers < 25; writers+=5) {
+            int numThreads = writers == 0 ? writers+2 : writers;
+            perfTest(queueBuilder, 1, numThreads, totalSends, timeout, timeMeasurements, fudgeFactor, sleepAmount, sleepEvery, cpuIntensive, times);
+            Sys.sleep(500);
+            System.gc();
+            Sys.sleep(10_000);
+        }
+
+
+```
+
 
 ##Code for test before cleanup and LinkedTransferQueue work
 
