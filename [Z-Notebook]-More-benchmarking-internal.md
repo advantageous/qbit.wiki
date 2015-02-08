@@ -2,6 +2,21 @@
 #ArrayBlockingQueue Batch Size 1 -  Size 10,000 - 1 reader - writers 1 through 20
 
 
+```java
+
+        final LongList times = new LongList();
+
+        for (int writers = 0; writers < 20; writers++) {
+            final QueueBuilder qb = queueBuilder().setBatchSize(100).setSize(10_000).setArrayBlockingQueue();
+
+            puts("NUM WRITER THREADS", writers+1);
+            perfTest(queueBuilder, 1, writers+1, 500_000_000, 5_000, times, 10_000);
+            System.gc();
+            Sys.sleep(1000);
+
+        }
+
+```
 
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=247282998&format=image)
 
