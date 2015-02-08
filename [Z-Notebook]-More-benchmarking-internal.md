@@ -22,7 +22,9 @@
 
 ![Graph](https://docs.google.com/spreadsheets/d/17otvI_ztUkMybv-dzKQldl1S16he0ted7KZBgINW7yI/pubchart?oid=247282998&format=image)
 
-##Raw output
+Not that the above is log for ms. 500 ms is doable for 100M messages with a batch size of 1,000.
+
+##Raw output of first run 
 
 ```output
 --------------------------------------------------------- 
