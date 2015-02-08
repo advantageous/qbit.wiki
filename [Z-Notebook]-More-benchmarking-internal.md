@@ -111,6 +111,12 @@ Next, we do 1,000,000 operations for each of the 400 M messages.
         final boolean cpuIntensive = true;
         final int times = 1_000_000;
 
+//         LTQ check every & try transfer
+//        final QueueBuilder queueBuilder = queueBuilder()
+//                .setBatchSize(batchSize)
+//                .setLinkTransferQueue()
+//                .setCheckEvery(checkEvery).setTryTransfer(true);
+
 
         //Check every
         final QueueBuilder queueBuilder = queueBuilder()
