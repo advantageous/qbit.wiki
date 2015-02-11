@@ -562,14 +562,15 @@ Simple enough, we just add another service to listen to the new hire event chann
 First we define our POJO:
 
 ```java
-    public static class VolunteerService {
+    public class VolunteerService {
 
         @OnEvent(NEW_HIRE_CHANNEL)
         public void invite(final Employee employee) {
 
             System.out.printf(
-             "Employee will be invited to the community outreach program %s %d\n",
-                    employee.getFirstName(), employee.getEmployeeId());
+             "Employee will be invited to the community " + 
+                "outreach program %s %d\n",
+                 employee.getFirstName(), employee.getEmployeeId());
 
         }
 
