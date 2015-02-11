@@ -364,7 +364,9 @@ public class EmployeeEventExample {
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
-        EmployeeHiringServiceClient employeeHiringServiceClientProxy = employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+        EmployeeHiringServiceClient employeeHiringServiceClientProxy = 
+
+                   employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
 
         employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 
@@ -482,7 +484,9 @@ so you can get your benefits...
 To start things off, you need to get a client proxy to the EmployeeHiringService using the employeeHiringService.
 
 ```java
-EmployeeHiringServiceClient employeeHiringServiceClientProxy = employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+EmployeeHiringServiceClient employeeHiringServiceClientProxy = 
+         employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+
 employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 ```
 
@@ -563,7 +567,8 @@ First we define our POJO:
         @OnEvent(NEW_HIRE_CHANNEL)
         public void invite(final Employee employee) {
 
-            System.out.printf("Employee will be invited to the community outreach program %s %d\n",
+            System.out.printf(
+             "Employee will be invited to the community outreach program %s %d\n",
                     employee.getFirstName(), employee.getEmployeeId());
 
         }
@@ -674,7 +679,8 @@ Here is the full wiring. Since we use Java properties and builders, it would be 
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
-        EmployeeHiringServiceClient employeeHiringServiceClientProxy = employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+        EmployeeHiringServiceClient employeeHiringServiceClientProxy = 
+                 employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
 
         employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 
