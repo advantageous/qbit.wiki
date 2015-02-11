@@ -624,7 +624,8 @@ Let's wire it in!
 
         //Now send our message!
         EmployeeHiringServiceClient employeeHiringServiceClientProxy = 
-               employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+               employeeHiringService
+                  .createProxy(EmployeeHiringServiceClient.class);
 
         employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 
