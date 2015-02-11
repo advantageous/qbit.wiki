@@ -237,7 +237,7 @@ public class EmployeeEventExample {
 
     public static final String PAYROLL_ADJUSTMENT_CHANNEL = "com.mycompnay.employee.payroll";
 
-    public static class Employee {
+    public class Employee {
         final String firstName;
         final int employeeId;
 
@@ -268,7 +268,7 @@ public class EmployeeEventExample {
 
     }
 
-    public static class EmployeeHiringService {
+    public class EmployeeHiringService {
 
 
 
@@ -295,7 +295,7 @@ public class EmployeeEventExample {
 
 
 
-    public static class BenefitsService {
+    public class BenefitsService {
 
         @OnEvent(NEW_HIRE_CHANNEL)
         public void enroll(final Employee employee) {
@@ -307,7 +307,7 @@ public class EmployeeEventExample {
 
     }
 
-    public static class VolunteerService {
+    public class VolunteerService {
 
         @OnEvent(NEW_HIRE_CHANNEL)
         public void invite(final Employee employee) {
@@ -321,7 +321,7 @@ public class EmployeeEventExample {
 
 
 
-    public static class PayrollService {
+    public class PayrollService {
 
         @OnEvent(PAYROLL_ADJUSTMENT_CHANNEL)
         public void addEmployeeToPayroll(final Employee employee, int salary) {
