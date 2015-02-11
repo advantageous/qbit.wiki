@@ -1,3 +1,13 @@
+### Tutorials on QBit Java Microservice lib
+
+
+Tutorials are classified:
+* Rough Cut - little instruction assumes you know QBit basics are pick on the uptake
+* Quick Start - Code centric tutorial focusing more on code then explanation
+* Detailed Tutorial - A lot of theory, explanation and background with some hand holding.
+
+Rough cuts will one day be a Quick Start or even a Detailed Tutorial, but right now. It is documentation. 
+
 ### What is QBit again?
 
 QBit is a queuing library for microservices. It is similar to many other projects like Akka, Spring Reactor, etc. QBit is just a library not a platform. QBit has libraries to put a service behind a queue. You can use QBit queues directly or you can create a service. QBit services can be exposed by WebSocket, HTTP, HTTP pipeline, and other types of remoting. A service in QBit is a Java class whose methods are executed behind service queues. QBit implements apartment model threading and is similar to the Actor model or a better description would be Active Objects. QBit does not use a disruptor. It uses regular Java Queues. QBit can do north of 100 million ping pong calls per second which is an amazing speed (seen as high as 200M). QBit also supports calling services via REST, and WebSocket. QBit is microservices in the pure Web sense: JSON, HTTP, WebSocket, etc. 
