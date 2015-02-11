@@ -39,7 +39,8 @@ Now we are sending out events with methods that abstract our use of an event man
         final EmployeeEventManager eventManager;// <----------- Notice we use 
                                                 // EmployeeEventManager which is strongly typed
 
-        public EmployeeHiringService (final EmployeeEventManager employeeEventManager) {// <-----------
+        public EmployeeHiringService (
+                       final EmployeeEventManager employeeEventManager) {// <-----------
             this.eventManager = employeeEventManager;
         }
 
@@ -112,3 +113,24 @@ Now we are sending out events with methods that abstract our use of an event man
         employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 
 ```
+
+
+I also included strongly typed (no magic method) queue listener callbacks. 
+
+```java
+        @QueueCallback(QueueCallbackType.EMPTY)
+        private void noMoreRequests() {
+            flushServiceProxy(eventManager);
+        }
+
+        @QueueCallback(QueueCallbackType.LIMIT)
+        private void hitLimitOfRequests() {
+            flushServiceProxy(eventManager);
+        }
+
+```
+
+As before and always, you can use your own annotations and enums or use the ones that ship with QBit.
+
+
+Now we can have a service that can have 0 tie to QBit. You could with some elbow grease use your implementation in Akka and QBit. I hate framework tie-in which is why QBit is a lib not a framework. Use it how, when you want. 
