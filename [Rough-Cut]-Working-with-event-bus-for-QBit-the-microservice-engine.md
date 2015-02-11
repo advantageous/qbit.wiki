@@ -1,6 +1,11 @@
 
 
 QBit has an event bus. The event bus is loosely modeled after the vertx event bus.
+
+QBit Services are sent events on the same thread/queue they use to handle method calls so the events a QBit service gets is thread safe.
+
+The event bus is a great way to include additional services without disrupting existing services.
+
 Except with QBit you can send object strongly typed objects, JSON, Maps, etc.
 When sending strongly typed objects care must be done to ensure the objects are immutable or one must ensure that object being sent will not be written to by more than one service.
 It is best just to send immutable objects or JSON.
