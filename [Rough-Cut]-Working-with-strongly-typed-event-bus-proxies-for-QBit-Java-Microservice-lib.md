@@ -12,6 +12,9 @@ In the last example we used the event bus to "call" OnEvent methods on other ser
 
 In this example, we are going to do things a bit different. We are going to define a strong typed, abstraction over our use of the event manager.
 
+
+#### Strongly typed interface to event manager
+
 ```java
     interface EmployeeEventManager {
 
@@ -26,6 +29,9 @@ In this example, we are going to do things a bit different. We are going to defi
 ```
 
 Now we are sending out events with methods that abstract our use of an event manager. 
+
+
+#### Using Strongly typed interface to event manager
 
 ```java
     public static class EmployeeHiringService {
@@ -55,10 +61,54 @@ Now we are sending out events with methods that abstract our use of an event man
             //Does stuff to hire employee
 
 
-            eventManager.sendNewEmployee( employee); //<------------------ Strongly typed method call
-            eventManager.sendSalaryChange( employee, salary );//<------------------ Strongly typed method call
+            eventManager.sendNewEmployee( employee); // <------------------ 
+                                                     //  Strongly typed method call
+            eventManager.sendSalaryChange( employee, salary );// <------------------ 
+                                                              // Strongly typed method call
 
         }
 
     }
+```
+
+#### To wire this in do this 
+
+```java
+
+        /* Get an eventBusProxyCreator which can create strongly typed event interface. */
+        final EventBusProxyCreator eventBusProxyCreator = QBit.factory().eventBusProxyCreator();
+
+        /* Create a strongly typed proxy to the event manager. */
+        final EmployeeEventManager employeeEventManager =
+                eventBusProxyCreator.createProxy(privateEventBus, EmployeeEventManager.class);
+
+
+        /*
+        Create your EmployeeHiringService but this time pass strongly typed,  private event bus.
+         */
+        EmployeeHiringService employeeHiring = new EmployeeHiringService(employeeEventManager);
+
+
+        /** Employee hiring service. */
+        Service employeeHiringService = serviceBuilder()
+                .setServiceObject(employeeHiring)
+                .setInvokeDynamic(false).build();
+      
+
+        /* Now wire in the event bus so it can fire events into the service queues. */
+        privateEventBus.joinService(payrollService);
+        privateEventBus.joinService(employeeBenefitsService);
+        privateEventBus.joinService(volunteeringService);
+
+
+        privateEventBusService.start();
+        employeeHiringService.start();
+
+        /** Now the service proxy like before. */
+        EmployeeHiringServiceClient employeeHiringServiceClientProxy =
+                employeeHiringService.createProxy(EmployeeHiringServiceClient.class);
+
+        /** Call the hireEmployee method which triggers the other events. */
+        employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
+
 ```
