@@ -280,9 +280,13 @@ public class EmployeeEventExample {
             //Does stuff to hire employee
 
             //Sends events
-            final EventManager eventManager = serviceContext().eventManager();
+            final EventManager eventManager = 
+                              serviceContext().eventManager();
+            
             eventManager.send(NEW_HIRE_CHANNEL, employee);
-            eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, employee, salary);
+            
+            eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, 
+                                                employee, salary);
 
 
         }
