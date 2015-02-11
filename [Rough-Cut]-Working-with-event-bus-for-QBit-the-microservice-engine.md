@@ -411,10 +411,10 @@ These services are inproc services. QBit supports WebSocket, HTTP and REST remot
 The EmployeeHiringService actually fires off the events to other two services.
 
 ```java
-public static class EmployeeHiringService {
+public class EmployeeHiringService {
 
 
-       public void hireEmployee(final Employee employee) {
+    public void hireEmployee(final Employee employee) {
 
            int salary = 100;
            System.out.printf("Hired employee %s\n", employee);
@@ -422,12 +422,15 @@ public static class EmployeeHiringService {
            //Does stuff to hire employee
 
            //Sends events
-           final EventManager eventManager = serviceContext().eventManager();
+           final EventManager eventManager = 
+                               serviceContext().eventManager();
            eventManager.send(NEW_HIRE_CHANNEL, employee);
-           eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, employee, salary);
+           
+           eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, 
+                                     employee, salary);
 
 
-       }
+    }
 
    }
 ```
