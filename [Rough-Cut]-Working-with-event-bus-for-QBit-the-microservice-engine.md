@@ -117,6 +117,8 @@ If you are using the eventManager outside of a service in a QBit queue, then you
 flushServiceProxy(eventManager);
 ```
 
+All of the event listeners we showed so fall are for events that come on another thread. Services are special. They can register for events that come back on their own thread. Side note: you can define your own event bus, as all services monitor a method queue and an event queue in the same thread. See (QBit Microservice lib private event bus)[https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-private-event-bus-for-inproc-microservices]. The event bus is a good integration point for Kafka, ActiveMQ, Tibco, STOMP, Camel, 0MQ, etc.  This was "call" can come from REST, WebSocket or other means. 
+
 ##Event Manager and QBit Services
 
 You can use the EventManager with QBit Services.
