@@ -68,8 +68,6 @@ To get this example to work, we only have to change one class and then we have t
 
             //Does stuff to hire employee
 
-            //Sends events
-            final EventManager eventManager = serviceContext().eventManager();
             eventManager.send(NEW_HIRE_CHANNEL, employee);
             eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, employee, salary);
 
@@ -355,7 +353,6 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
             //Does stuff to hire employee
 
             //Sends events
-            final EventManager eventManager = serviceContext().eventManager();
             eventManager.send(NEW_HIRE_CHANNEL, employee);
             eventManager.sendArray(PAYROLL_ADJUSTMENT_CHANNEL, employee, salary);
 
