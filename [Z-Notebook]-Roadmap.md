@@ -1,10 +1,10 @@
 ## QBit roadmap
 
 * Support Spring integration
-** Work with Spring @Context listeners 
-** Work with @Service, @InProcService, @RestServer
-** Nice to have work with Spring AOP / Proxy support to create cglib proxies
-** *qbit-spring* sub project
+1. Work with Spring @Context listeners 
+2. Work with @Service, @InProcService, @RestServer
+3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
+4. *qbit-spring* sub project
 
 ## Bug parade - Gotta have missing features
 
