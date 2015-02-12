@@ -1,6 +1,7 @@
 ## QBit roadmap
 
 * Support Spring integration
+
 1. Work with Spring @Context listeners 
 2. Work with @Service, @InProcService, @RestServer
 3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
