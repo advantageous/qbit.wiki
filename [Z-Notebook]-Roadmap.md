@@ -1,13 +1,13 @@
-## QBit roadmap
+# QBit roadmap
 
-##Major
+### Major
 
 * Support Spring integration
 
 1. Work with Spring @Context listeners 
 2. Work with @Service, @InProcService, @RestServer
 3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
-4. *qbit-spring* sub project
+4. ***qbit-spring*** sub project
 
 
 * Servlets
@@ -15,9 +15,27 @@
 1. Integrate with Servlet async request and WebSocket support
 2. ***qbit-servlet***
 
+
+* Jetty support
+
+1. ***qbit-jetty*** Build on top of ***qbit-servlet*** to provide jetty support for QBit
+
 * Metrics engine, time series database
 
-1. *qbit-core*
+1. ***qbit-core*** improvement
+2. Start with in-memory version
+3. Use it and the event bus to explain QBit (IO, replication, etc.)
+
+These are not minor importance overall. Just minor for the next few releases of QBit.
+
+## Minor
+1. kafka, camel, jms, and 0mq are great examples of things to integrate with 
+1. they will aid in positioning QBit as a microservice framework
+1. ***qbit-kafka*** Integrate QBit event bus with kafka
+2. ***qbit-camel*** Integrate Camel with QBit event bus
+3. ***qbit-jms*** Integrate JMS with QBit event bus 
+4. ***qbit-0mq*** Integrate 0mq with QBit event bus
+5. create new ring buffer base Queue
 
 
 ## Bug parade - Gotta have missing features
@@ -44,5 +62,8 @@
 4. Document what a ServiceServer is
 5. Create a TOC for main wiki and man github page
 6. Create a website for the project
+7. Use EventManager impl to explain QBit
+8. Use Metrics engine to explain QBit
+
 
 
