@@ -2,7 +2,7 @@ The name system event manager sounds scary.
 It seems like this might be a container or something. 
 It is not. 
 
-A SystemManager is a manager that manages the start and shutdown of QBit Services, Servers, and Queues.
+A **SystemManager** is a manager that manages the start and shutdown of QBit Services, Servers, and Queues.
 You register the top level areas in your module. Then you await their being shutdown.
 
 Let's say we have a series of services.
@@ -50,7 +50,7 @@ Let's say we have a series of services.
 Now we want to wire them up and start them. We could use builders. Wire each one. Then start them individually. But let's say we want to integrate them with Vertx or Spring or Guice or a Servlet container. Then what? We will want to listen for the lifecycle events of those frameworks and shutdown our services cleanly when we are done with them.
 
 
-First we create an event manager and associate that event manager with a builder like so:
+First we create a **system manager** and associate that **system manager** with a builder like so:
 ```java
 
         final QBitSystemManager systemManager = new QBitSystemManager(); //<-----
@@ -179,7 +179,7 @@ The app will run for five seconds and then shutdown as follows:
 
 With debug turned off, you will get:
 
-```java
+```output
 
 Hired employee Employee{firstName='Rick', employeeId=1}
 Employee will be invited to the community outreach program Rick 1
