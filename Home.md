@@ -5,6 +5,8 @@ Tutorials are classified:
 * Rough Cut - little instruction assumes you know QBit basics are pick on the uptake
 * Quick Start - Code centric tutorial focusing more on code then explanation
 * Detailed Tutorial - A lot of theory, explanation and background with some hand holding.
+* Doc - A snippet of documentation with no full example per se
+
 
 Rough cuts will one day be a Quick Start or even a Detailed Tutorial, but right now. It is documentation. 
 
