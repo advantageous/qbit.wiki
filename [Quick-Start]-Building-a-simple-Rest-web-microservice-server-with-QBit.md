@@ -36,7 +36,7 @@ git clone https://github.com/fadihub/simple-rest-server.git
 Once this is done you can __test the service__, let's first explain the process:
 
 This service will handle GET/POST requests. Once the client pings the server, a greeting  and a confirmation message will be posted at: 
-```javascript
+```bash
 curl http://localhost:6060/services/myservice/ping
 ```
 The content of the message is the following:
