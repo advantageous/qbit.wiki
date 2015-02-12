@@ -186,6 +186,4 @@ public class HelloWorldRestServer {
 
 You can find the full example here:
 
-```java
-https://github.com/advantageous/qbit/tree/master/qbit-examples/qbit-examples-standalone/src/main/java/io/advantageous/qbit/example/hello
-```
+[Hello World Full Example Showing Single Page App With QBit Microservice lib](https://github.com/advantageous/qbit/tree/master/qbit-examples/qbit-examples-standalone/src/main/java/io/advantageous/qbit/example/hello)
