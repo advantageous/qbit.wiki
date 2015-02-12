@@ -3,24 +3,24 @@
 ### Major
 
 
-* Servlets
+#### Servlets
 
 1. Integrate with Servlet async request and WebSocket support
 2. ***qbit-servlet***
 
 
-* Jetty support
+#### Jetty support
 
 1. ***qbit-jetty*** Build on top of ***qbit-servlet*** to provide jetty support for QBit
 
-* Support Spring integration
+#### Support Spring integration
 
 1. Work with Spring @Context listeners 
 2. Work with @Service, @InProcService, @RestServer
 3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
 4. ***qbit-spring*** sub project
 
-* Metrics engine, time series database
+#### Metrics engine, time series database
 
 1. ***qbit-core*** improvement
 2. Start with in-memory version
@@ -36,7 +36,9 @@ These are not minor importance overall. Just minor for the next few releases of 
 3. ***qbit-jms*** Integrate JMS with QBit event bus 
 4. ***qbit-0mq*** Integrate 0mq with QBit event bus
 5. create new ring buffer base Queue
-
+6. integrate with fast Queue from psycho blog
+7. integrate with LMAX queue
+8. **qbit-ratpack** I like ratpack. I want to combine QBit and ratpack.
 
 ## Bug parade - Gotta have missing features
 
