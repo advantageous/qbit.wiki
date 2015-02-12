@@ -11,42 +11,8 @@ Let's say we have a series of services.
 
    public class EmployeeHiringService {
 
-        final EmployeeEventManager eventManager;
-
-        public EmployeeHiringService (final EmployeeEventManager employeeEventManager) {
-            this.eventManager = employeeEventManager;
-        }
-
-
-
-        @QueueCallback(QueueCallbackType.EMPTY)
-        private void noMoreRequests() {
-            flushServiceProxy(eventManager);
-        }
-
-
-        @QueueCallback(QueueCallbackType.LIMIT)
-        private void hitLimitOfRequests() {
-            flushServiceProxy(eventManager);
-        }
-
-
-
-        public void hireEmployee(final Employee employee) {
-
-            int salary = 100;
-            System.out.printf("Hired employee %s\n", employee);
-
-            //Does stuff to hire employee
-
-
-            eventManager.sendNewEmployee( employee);
-            eventManager.sendSalaryChangeEvent( employee, salary );
-
-
-        }
-
-    }
+       ....
+   }
 
 
 
@@ -55,9 +21,7 @@ Let's say we have a series of services.
         @OnEvent(NEW_HIRE_CHANNEL)
         public void enroll(final Employee employee) {
 
-            System.out.printf("Employee enrolled into benefits system employee %s %d\n",
-                    employee.getFirstName(), employee.getEmployeeId());
-
+            ...
         }
 
     }
@@ -66,12 +30,8 @@ Let's say we have a series of services.
 
         @OnEvent(NEW_HIRE_CHANNEL)
         public void invite(final Employee employee) {
-
-            System.out.printf("Employee will be invited to the community outreach program %s %d\n",
-                    employee.getFirstName(), employee.getEmployeeId());
-
+             ...
         }
-
     }
 
 
@@ -80,9 +40,7 @@ Let's say we have a series of services.
         @OnEvent(PAYROLL_ADJUSTMENT_CHANNEL)
         public void addEmployeeToPayroll(final Employee employee, int salary) {
 
-            System.out.printf("Employee added to payroll  %s %d %d\n",
-                    employee.getFirstName(), employee.getEmployeeId(), salary);
-
+            ...
         }
 
     }
@@ -199,6 +157,42 @@ serviceShutDown Shutdown complete!
 0 
 Shutdown complete from my sample
 ```
+
+
+Now let's say that we want to sleep for five seconds to let our example run and then waitForShutdown.
+The app will run for five seconds and then shutdown as follows:
+
+```java
+        Thread thread = new Thread(
+                () -> {
+                    Sys.sleep(5_000);
+                    puts("Calling shutdown\n\n");
+                    systemManager.shutDown();
+                }
+
+        );
+        thread.start();
+        systemManager.waitForShutdown();
+        puts("Shutdown complete from my sample");
+
+```
+
+With debug turned off, you will get:
+
+```java
+
+Hired employee Employee{firstName='Rick', employeeId=1}
+Employee will be invited to the community outreach program Rick 1
+Employee enrolled into benefits system employee Rick 1
+Employee added to payroll  Rick 1 100
+Calling shutdown
+
+ 
+Shutdown complete from my sample 
+
+```
+
+
 
 ## Complete example
 
@@ -441,4 +435,3 @@ public class UsingShutDown {
 }
 
 ```
-
