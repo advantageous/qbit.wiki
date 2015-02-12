@@ -2,13 +2,6 @@
 
 ### Major
 
-* Support Spring integration
-
-1. Work with Spring @Context listeners 
-2. Work with @Service, @InProcService, @RestServer
-3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
-4. ***qbit-spring*** sub project
-
 
 * Servlets
 
@@ -19,6 +12,13 @@
 * Jetty support
 
 1. ***qbit-jetty*** Build on top of ***qbit-servlet*** to provide jetty support for QBit
+
+* Support Spring integration
+
+1. Work with Spring @Context listeners 
+2. Work with @Service, @InProcService, @RestServer
+3. Nice to have work with Spring AOP / Proxy support to create cglib proxies
+4. ***qbit-spring*** sub project
 
 * Metrics engine, time series database
 
