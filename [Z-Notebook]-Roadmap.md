@@ -28,11 +28,23 @@
 
 These are not minor importance overall. Just minor for the next few releases of QBit.
 
+
 ### Refactor
 1. B9 BasicQueue needs to be three queues maybe more. Too much code in once class has already caused some bugs.
 2. B10 BoonMethodCall handler has flags for handling dynamic methods (JSON, Maps) and strongly typed methods (Object array with actual objects to methods already pre-chewed), it needs to be refactored. 
 3. B11 Handle events in the queue (for Service) as the methods
-
+4. Create WebSocket abstraction
+```
+onTextMessage
+onBinaryMessage
+onClose
+onError
+isOpen
+isClosed
+sendText
+sendBinary
+Plus consumers.
+```
 
 ### Features
 1. B1 Have a QBit sessions for disconnected REST and WebSocket clients so on reconnect they pick up where they left off. This would be a separate system on top of what we already offer that provides a logical connection called a session. This is more to support Mobile clients than Service to Service calls
