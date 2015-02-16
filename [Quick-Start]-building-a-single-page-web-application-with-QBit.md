@@ -192,8 +192,8 @@ This is like the view (V) in a MVC system, when you run this you can see the app
 
 With your terminal cd into `hello` then 
 `gradle clean build` then 
-`gradle run then 
-open up your favorite browser and visit __http://localhost:9999/ui/helloWorld.html__ the simple app will show up and then you can click `try it` and the message `Hello World!` will be printed
+`gradle run` then 
+open up your favorite browser and visit __http://localhost:9999/ui/helloWorld.html__ the simple app will show up and then you can click `try it` and the message `Hello World!` will be printed.
 
 ##Summary
 You have just built a simple app with QBit and tested it, see you in the next tutorial! 
