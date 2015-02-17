@@ -538,3 +538,63 @@ Remember if give params is not enough, then you can use the HttpBuilder.
         Sys.sleep(100);
 
 ```
+
+## JSON POST
+
+
+#### Async POST JSON no response
+```java
+        httpClient.sendJsonPost("/foo/json/", 
+               toJson(new Employee("Rick", "Smith")));
+
+
+```
+
+#### Async POST JSON with Async response Java 8 Lambda
+```java
+        httpClient.sendJsonPostAsync("/foo/json/", 
+                toJson(new Employee("Rick", "Smith")),
+                (code, contentType, body) -> 
+                    puts ("ASYNC POST", code, contentType, fromJson(body)));
+```
+#### Async POST JSON with Async response using anonymous inner class
+```java
+        httpClient.sendJsonPostAsync("/foo/json/", toJson(new Employee("Rick", "Smith")),
+                new HttpTextReceiver() {
+                    @Override                 
+                    public void response(int code, String contentType, String body) {
+                        puts(code, contentType, body);
+                    }
+                });
+```
+
+
+#### Sync POST JSON with Sync response
+```java
+        HttpResponse httpResponse = httpClient.postJson("/foo/json/sync",
+                toJson(new Employee("Rick", "Smith")));
+
+        puts("POST JSON RESPONSE", httpResponse);
+```
+
+## HTTP Put JSON
+
+#### PUT JSON Support like POST but PUT
+```java
+        httpClient.sendJsonPut("/foo/json/", 
+                      toJson(new Employee("Rick", "Smith")));
+
+
+        httpClient.sendJsonPutAsync("/foo/json/", 
+                toJson(new Employee("Rick", "Smith")),
+                (code, contentType, body) 
+                  -> puts("ASYNC PUT", code, contentType, fromJson(body)));
+
+
+        httpResponse = httpClient.putJson("/foo/json/sync", 
+                               toJson(new Employee("Rick", "Smith")));
+
+        puts("PUT JSON RESPONSE", httpResponse);
+
+```
+
