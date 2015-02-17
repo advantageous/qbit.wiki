@@ -23,7 +23,8 @@ Before we start up our HTTP client let's start up a server to echo back what we 
             results.put("body", httpRequest.getBodyAsString());
             results.put("headers", httpRequest.getHeaders());
             results.put("params", httpRequest.getParams());
-            httpRequest.getReceiver().response(200, "application/json", Boon.toJson(results));
+            httpRequest.getReceiver()
+                .response(200, "application/json", Boon.toJson(results));
         });
 
 
@@ -42,7 +43,8 @@ Now, let's try out our HTTP client.
 ```java
 
         /* Setup an httpClient. */
-        HttpClient httpClient = httpClientBuilder().setHost("localhost").setPort(8080).build();
+        HttpClient httpClient = httpClientBuilder()
+                  .setHost("localhost").setPort(8080).build();
         httpClient.start();
 ```
 
@@ -88,7 +90,8 @@ There are helper methods for sync HTTP GET calls.
 
 
         /* Send one param get. */
-        httpResponse = httpClient.getWith1Param("/hello/singleParam", "hi", "mom");
+        httpResponse = httpClient.getWith1Param("/hello/singleParam", 
+                                        "hi", "mom");
         puts("single param", httpResponse );
 
 
@@ -135,7 +138,8 @@ The first five params are covered. Beyond five, you have to use the HttpBuilder.
 
         /* Send six params with get. */
 
-        final HttpRequest httpRequest = httpRequestBuilder().addParam("hi", "mom")
+        final HttpRequest httpRequest = httpRequestBuilder()
+                .addParam("hi", "mom")
                 .addParam("hello", "dad")
                 .addParam("greetings", "kids")
                 .addParam("yo", "pets")
@@ -228,6 +232,7 @@ There are async calls for GET as well.
 
 There are POST HTTP sync helper methods as well.
 
+#### POST sync
 ```java
 
         /* Send no param post. */
@@ -236,7 +241,8 @@ There are POST HTTP sync helper methods as well.
 
 
         /* Send one param post. */
-        httpResponse = httpClient.postWith1Param("/hello/singleParam", "hi", "mom");
+        httpResponse = httpClient.postWith1Param("/hello/singleParam", 
+                                  "hi", "mom");
         puts("single param", httpResponse );
 
 
@@ -292,6 +298,7 @@ There are POST HTTP sync helper methods as well.
 
 ## HTTP POST Async
 
+#### HTTP POST Async with Java 8 Lambda
 ```java
 
         /* Using Async support with lambda. */
@@ -303,7 +310,8 @@ There are POST HTTP sync helper methods as well.
 
 
         /* Using Async support with lambda. */
-        httpClient.postFormAsyncWith1Param("/hi/async", "hi", "mom", (code, contentType, body) -> {
+        httpClient.postFormAsyncWith1Param("/hi/async", "hi", "mom", 
+                                               (code, contentType, body) -> {
             puts("Async text with lambda 1 param\n", body);
         });
 
@@ -366,6 +374,8 @@ There are POST HTTP sync helper methods as well.
 
 Remember if give params is not enough, then you can use the HttpBuilder.
 
+
+#### Use the builder if you need more params or something special
 ```java
 
         httpRequest = httpRequestBuilder().addParam("hi", "mom")
@@ -384,6 +394,7 @@ Remember if give params is not enough, then you can use the HttpBuilder.
 
 ## HTTP PUT Sync
 
+#### PUT Sync
 ```java
 
         /* Send no param post. */
@@ -448,6 +459,8 @@ Remember if give params is not enough, then you can use the HttpBuilder.
 
 ## HTTP PUT Async
 
+
+#### PUT Async with Java 8 Lambda
 ```java
 
 
