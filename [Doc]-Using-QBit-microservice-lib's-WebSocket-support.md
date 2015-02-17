@@ -292,9 +292,9 @@ public class EchoWebSocketMoreComplex {
         webSocket.sendText("Hi mom");
         webSocket.sendText("Hello World!");
 
-        puts("----------- SHUTDOWN --------------");
 
         Sys.sleep(1000);
+        puts("----------- SHUTDOWN --------------");
         webSocket.close();
         Sys.sleep(100);
         httpClient.stop();
