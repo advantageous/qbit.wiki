@@ -302,7 +302,8 @@ There are POST HTTP sync helper methods as well.
 ```java
 
         /* Using Async support with lambda. */
-        httpClient.postAsync("/hi/async", (code, contentType, body) -> {
+        httpClient.postAsync("/hi/async", 
+                     (code, contentType, body) -> {
             puts("Async text with lambda", body);
         });
 
@@ -311,7 +312,7 @@ There are POST HTTP sync helper methods as well.
 
         /* Using Async support with lambda. */
         httpClient.postFormAsyncWith1Param("/hi/async", "hi", "mom", 
-                                               (code, contentType, body) -> {
+            (code, contentType, body) -> {
             puts("Async text with lambda 1 param\n", body);
         });
 
@@ -384,7 +385,8 @@ Remember if give params is not enough, then you can use the HttpBuilder.
                 .addParam("yo", "pets")
                 .addParam("hola", "pets")
                 .addParam("salutations", "all")
-                .setTextReceiver((code, contentType, body) -> puts(code, contentType, body))
+                .setTextReceiver((code, contentType, body) 
+                                      -> puts(code, contentType, body))
                 .build();
 
         httpClient.sendHttpRequest(httpRequest);
@@ -403,7 +405,8 @@ Remember if give params is not enough, then you can use the HttpBuilder.
 
 
         /* Send one param post. */
-        httpResponse = httpClient.putWith1Param("/hello/singleParam", "hi", "mom");
+        httpResponse = httpClient.putWith1Param("/hello/singleParam", 
+                                     "hi", "mom");
         puts("single param", httpResponse );
 
 
@@ -474,7 +477,8 @@ Remember if give params is not enough, then you can use the HttpBuilder.
 
 
         /* Using Async support with lambda. */
-        httpClient.putFormAsyncWith1Param("/hi/async", "hi", "mom", (code, contentType, body) -> {
+        httpClient.putFormAsyncWith1Param("/hi/async", "hi", "mom", 
+            (code, contentType, body) -> {
             puts("Async text with lambda 1 param\n", body);
         });
 
