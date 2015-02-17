@@ -304,3 +304,16 @@ public class EchoWebSocketMoreComplex {
 }
 
 ```
+
+
+#### Output from last example
+```output
+CLIENT ON MESSAGE 
+ECHO Hi mom
+CLIENT ON MESSAGE 
+ECHO Hello World!
+----------- SHUTDOWN -------------- 
+SERVER CLOSE  
+CLIENT CLOSE 
+
+```
