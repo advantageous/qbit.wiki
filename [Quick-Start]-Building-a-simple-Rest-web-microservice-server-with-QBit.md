@@ -26,6 +26,7 @@ In order to complete this example successfully you will need the following insta
 - Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html)
 - Your favorite IDE or text editor (we recommend [Intellig IDEA ] (https://www.jetbrains.com/idea/) latest version).
 - [JDK ] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) 1.8 or later.
+- Build and install QBit on your machine click [Building QBit ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-QBit-the-microservice-lib-for-Java) for instrutions.
 
 Now that your machine is all ready let's get started:
 - [Download ] (https://github.com/fadihub/simple-rest-server/archive/master.zip) and unzip the source repository for this guide, or clone it using Git:
@@ -185,6 +186,5 @@ you should get this response:
 
 ##Summary
 You have just built a simple REST server with QBit and tested it, see you in the next tutorial!
-
 
 
