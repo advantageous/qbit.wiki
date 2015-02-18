@@ -1,4 +1,7 @@
-QBit supports REST. As part of its REST support, it supports arguments to service methods which are URI params.
+QBit supports REST and WebSocket. 
+
+As part of its REST support, it supports arguments to service methods which are URI params.
+You can also use request params. 
 
 Let's demonstrated this.
 
@@ -19,9 +22,13 @@ First a service class.
 
 ```
 
+QBit uses the same style annotations as Spring MVC. We figure these are the ones that most people are familiar with. Since QBit focuses just on Microservice, it just supports JSON. No XML. No SOAP. No way!
+
+
+
 ## WebSocket
 You can always invoke QBit services via a WebSocket proxy. 
-The advantage of a WebSocket proxy is it allows you execute 1M RPC a second (1M remote calls).
+The advantage of a WebSocket proxy is it allows you execute 1M RPC+ a second (1 million remote calls every second).
 
 
 #### Using a microservice remotely with WebSocket
@@ -53,9 +60,16 @@ The output is 3.
 
 ## REST call with URI params
 
+The last example uses WebSocket. You could also just use REST.
+REST is nice but it is going to be slower than WebSocket support. 
+
 QBit ships with a nice little HTTP client.
-You can use it to send async calls and websocket messages.
-Here we will use it to invoke our remote method:
+We can use it.
+
+You can use it to send async calls and websocket messages with the HTTP client.
+
+
+Here we will use the http client to invoke our remote method:
 
 #### Using a microservice remotely with WebSocket
 ```java
@@ -78,7 +92,7 @@ The output is 4.
 4
 ```
 
-You can also access from curl.
+You can also access the service from curl.
 
 ```bash
 $ curl http://localhost:7000/services/adder-service/add/2/2
