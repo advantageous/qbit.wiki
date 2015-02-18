@@ -547,17 +547,16 @@ Here are some microservices examples using QBit:
  
 -[TODO web microservice client ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-a-TODO-web-microservice-client-with-QBit)
 
--Rest server
+-[Rest server ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-a-simple-Rest-web-microservice-server-with-QBit)
 
--Rest client
+-[Simple Hello World app using QBit ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-building-a-single-page-web-application-with-QBit)
 
-?????
+more to come....
 
 
 
 ##Related articles
 [High speed microservices ] (http://rick-hightower.blogspot.com/2015/01/high-speed-soa.html)
-
 
 
 
