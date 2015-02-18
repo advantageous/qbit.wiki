@@ -58,6 +58,17 @@ The output is 3.
 3
 ```
 
+
+The above uses a WebSocket proxy interface to call the service async. 
+
+```java
+
+    interface AdderServiceClientInterface {
+
+        void add(Callback<Integer> callback, int a, int b);
+    }
+```
+
 ## REST call with URI params
 
 The last example uses WebSocket. You could also just use REST.
@@ -86,14 +97,23 @@ Here we will use the http client to invoke our remote method:
 
 ```
 
+
 The output is 4.
 
 ```output
 4
 ```
 
+## Accessing our microservice from curl
+
 You can also access the service from curl.
 
 ```bash
 $ curl http://localhost:7000/services/adder-service/add/2/2
+```
+
+##Full example
+
+```java
+
 ```
