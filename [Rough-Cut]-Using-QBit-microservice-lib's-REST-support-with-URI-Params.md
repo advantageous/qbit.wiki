@@ -1,4 +1,4 @@
-QBit supports REST and WebSocket. 
+QBit supports JSON, HTTP, REST and WebSocket. This examples shows how to access a service via an HTTP client API, a high-speed WebSocket proxy and curl. The REST part of the example shows how to use URI params in your service.
 
 As part of its REST support, it supports arguments to service methods which are URI params.
 You can also use request params. 
