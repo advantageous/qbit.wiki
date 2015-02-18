@@ -10,7 +10,7 @@ First a service class.
     public class AdderService {
 
 
-        @RequestMapping("add/{0}/{1}")
+        @RequestMapping("/add/{0}/{1}")
         public int add(@PathVariable int a, @PathVariable int b) {
 
             return a + b;
@@ -27,12 +27,14 @@ The advantage of a WebSocket proxy is it allows you execute 1M RPC a second (1M 
 #### Using a microservice remotely with WebSocket
 ```java
        /* Start QBit client for WebSocket calls. */
-        final Client client = clientBuilder().setPort(7000).setRequestBatchSize(1).build();
+        final Client client = clientBuilder()
+                   .setPort(7000).setRequestBatchSize(1).build();
 
 
        /* Create a proxy to the service. */
         final AdderServiceClientInterface adderService =
-                client.createProxy(AdderServiceClientInterface.class, "adder-service");
+                client.createProxy(AdderServiceClientInterface.class, 
+                "adder-service");
 
         client.start();
 
