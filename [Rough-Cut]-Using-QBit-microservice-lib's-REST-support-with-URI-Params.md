@@ -64,7 +64,8 @@ Here we will use it to invoke our remote method:
                 .setPort(7000).build();
 
         httpClient.start();
-        String results = httpClient.get("/services/adder-service/add/2/2").body();
+        String results = httpClient
+                   .get("/services/adder-service/add/2/2").body();
         System.out.println(results);
 
 ```
