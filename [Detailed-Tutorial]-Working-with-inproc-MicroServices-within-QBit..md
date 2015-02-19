@@ -154,7 +154,7 @@ To be able to count the call backs later you have to start the call back handler
 service.startCallBackHandler();
 ```
 
-now we are ready to add a todo item:
+Since the proxy is created now, we can send messages to it. Here the client proxy is used to add __"Call Mom", "Give Mom a call"__ as a todo item:
 
 ```java
 todoManager.add(new Todo("Call Mom", "Give Mom a call"));
