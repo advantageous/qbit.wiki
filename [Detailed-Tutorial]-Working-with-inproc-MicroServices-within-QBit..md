@@ -172,7 +172,7 @@ AtomicInteger countTracker = new AtomicInteger(); //Hold count from async call t
             countTracker.set(count);
 ```
 
-now we are ready to flush all the methods from the queue, usually we flush when the batch size is met, here we have set the batch size to 1 so we flush every time a method is called:
+Every so often, we have to flush calls to the proxy. The proxy will flush calls every time the queue batch size is met. Here the queue batch size was set to 1, so it would flush every call. But no matter what, when you are done making calls, you should flush the calls. it is done as follows:
 
 ```java
 todoManager.clientProxyFlush(); //Flush all methods. It batches calls.
