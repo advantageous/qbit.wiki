@@ -1,7 +1,7 @@
 ## Building a TODO web microservice client with QBit
 
 This wiki will walk you through the process for building a websocket client for the Todo web service we built in [the first wiki. ] 
-(https://github.com/advantageous/qbit/wiki/Building-a-TODO-web-service-server-with-QBit)
+(https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-a-TODO-web-microservice-server-with-QBit)
 
 ## What you will build
  You will build a websocket client service that will POST/GET the following:
