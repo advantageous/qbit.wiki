@@ -322,7 +322,7 @@ public class InProcExample {
     }
 }
 ```
-This code will be explained in detail under [[Detailed Tutorial] Working with inproc MicroServices within QBit ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Working-with-inproc-MicroServices-within-QBit)
+This code will be explained in detail under [[Detailed Tutorial] Working with inproc MicroServices within QBit ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Working-with-inproc-MicroServices-within-QBit.)
 
 
 
