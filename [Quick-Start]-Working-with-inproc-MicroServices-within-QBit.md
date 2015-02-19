@@ -55,6 +55,7 @@ Once this is done you can __test the service__, let's first explain the process:
 ## Full Example Listing
 #### -InProcExample.java
 #### -TodoManager.java
+#### -Todo.java
 
 `~/src/main/java/io.advantageous.qbit.example.iproc/InProcExample.java`
 
