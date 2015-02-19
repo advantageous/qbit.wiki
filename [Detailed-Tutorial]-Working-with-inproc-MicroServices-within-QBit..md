@@ -141,7 +141,8 @@ So we have a `TodoManager` class, how can we make it a QBit service? very simple
 ```
 very important to note that you can set the batch size of methods this allows threads to handle many method calls with an access of the queue.
 
-now you have a QBit service all you need is a proxy to be an intermediary between the server and the client; easily done `todoManager` is the proxy:
+Now you have a QBit service all you need is a proxy to invoke a method on a QBit service,also to send messages to a service. The service will get those messages as method calls.
+Every call is sent over a high-speed internal inproc queue; to make a `todoManager` proxy do the following:
 
 ```java
 /* Create Asynchronous proxy over Synchronous service. */
