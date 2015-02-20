@@ -1,8 +1,8 @@
-##overview
+##Overview
 
-What is a process? A process provides the resources needed to execute a program. It is a collection interrelated work tasks initiated in response to an event. In-process microservices happen in-memory, locally on your machine no need for JSON/websocket or JSON/REST.
+What is a process? A process provides the resources needed to execute a program. It is a collection interrelated work tasks initiated in response to an event. In-process microservices happen in-memory, locally on your machine no need for JSON/WebSocket or JSON/REST.
 
-## Working with inproc MicroServices within QBit
+## Working with Inproc MicroServices within QBit
 This wiki will walk you through the process of creating high speed in-process services with QBit 
 
 
@@ -39,16 +39,16 @@ This is basically telling you when the first example started and ended and retur
 In order to complete this example successfully you will need the following installed on your machine:
 
 - Gradle; if you need help installing it, visit [Installing Gradle. ](http://www.gradle.org/docs/current/userguide/installation.html)
-- Your favorite IDE or text editor (we recommend [Intellig IDEA ] (https://www.jetbrains.com/idea/) latest version).
+- Your favorite IDE or text editor (we recommend [Intellij IDEA ] (https://www.jetbrains.com/idea/) latest version).
 - [JDK ] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) 1.8 or later.
-- Build and install QBit on your machine click [Building QBit ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-QBit-the-microservice-lib-for-Java) for instrutions.
+- Build and install QBit on your machine click [Building QBit ] (https://github.com/advantageous/qbit/wiki/%5BQuick-Start%5D-Building-QBit-the-microservice-lib-for-Java) for instructions.
 
 
 Now that your machine is all ready let's get started:
 - [Download ] (https://github.com/fadihub/inproc-microservice-qbit/archive/master.zip) and unzip the source repository for this guide, or clone it using Git:
-```bash
+
 https://github.com/fadihub/inproc-microservice-qbit.git
-```
+
 
 Once this is done you can __test the service__, let's first explain the process:
 
@@ -125,7 +125,7 @@ We have a `Todo` service, this sets your todo item with 2 parameters `name` and 
     }
 ```
 
-So we have a `TodoManager` class, how can we make it a QBit service? very simple you just create an object of the class and wire it in as follows:
+So we have a `TodoManager` class, how can we make it a QBit service? Very simple you just create an object of the class and wire it in as follows:
 
 ```java
 /* Synchronous service. */
@@ -139,10 +139,11 @@ So we have a `TodoManager` class, how can we make it a QBit service? very simple
                 .setServiceObject(todoManagerImpl).setInvokeDynamic(false)
                 .build().start();
 ```
-very important to note that you can set the batch size of methods this allows threads to handle many method calls with an access of the queue.
+Very important to note that you can set the batch size of methods this allows threads to handle many method calls with an access of the queue.
 
-Now you have a QBit service all you need is a proxy to invoke a method on a QBit service,also to send messages to a service. The service will get those messages as method calls.
-Every call is sent over a high-speed internal inproc queue; to make a `todoManager` proxy do the following:
+Now you have a QBit service all you need is a proxy to invoke a method on a QBit service, also to send messages to a service. The service will get those messages as method calls.
+
+Every call is sent over a high-speed internal in-process queue (inproc queue); to make a `todoManager` proxy do the following:
 
 ```java
 /* Create Asynchronous proxy over Synchronous service. */
@@ -150,6 +151,7 @@ Every call is sent over a high-speed internal inproc queue; to make a `todoManag
 ```
 
 To be able to count the call backs later you have to start the call back handler:
+
 ```java
 service.startCallBackHandler();
 ```
@@ -160,11 +162,12 @@ Since the proxy is created now, we can send messages to it. Here the client prox
 todoManager.add(new Todo("Call Mom", "Give Mom a call"));
 ```
 
-`countTracker` is initialized it will holds the count value from call to service, `todoManager.count` return the count on the todo items listed then the lambda expression sets `count` to the value of listed items then countTracker is set to count:
+The `countTracker` variable is initialized it holds the count value from call to service, `todoManager.count` return the count on the todo items listed then the lambda expression sets `count` to the value of listed items then countTracker is set to count:
+
 ```java
 AtomicInteger countTracker = new AtomicInteger(); //Hold count from async call to service
 
-            System.out.println("This is an async call to count");
+System.out.println("This is an async call to count");
 
             todoManager.count(count -> {
             System.out.println("This lambda expression is the callback " + count);
@@ -172,13 +175,14 @@ AtomicInteger countTracker = new AtomicInteger(); //Hold count from async call t
             countTracker.set(count);
 ```
 
-Every so often, we have to flush calls to the proxy. The proxy will flush calls every time the queue batch size is met. Here the queue batch size was set to 1, so it would flush every call. But no matter what, when you are done making calls, you should flush the calls. it is done as follows:
+Every so often, we have to flush calls to the proxy. The proxy will flush calls every time the queue batch size is met. Here the queue batch size was set to 1, so it would flush every call. But no matter what, when you are done making calls, you should flush the calls. QBit employes micro-batching to reduce thread hand off into the queues. It is done as follows:
 
 ```java
 todoManager.clientProxyFlush(); //Flush all methods. It batches calls.
 ```
+There is also a utility method for flushing proxies so you do not have to add the clientProxyFlush to every proxy.
 
-the following statements are printed to show you when the first example has ended:
+The following statements are printed to show you when the first example has ended:
 
 ```java
         System.out.printf("END EXAMPLE 1\n", countTracker.get());
@@ -205,63 +209,6 @@ it just prints the todo item posted:
 `src/main/java/io.advantageous.qbit.example.inproc/InProcExample.java`
 
 ```java
-/*******************************************************************************
-
- * Copyright (c) 2015. Rick Hightower, Geoff Chandler
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *  		http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *  ________ __________.______________
- *  \_____  \\______   \   \__    ___/
- *   /  / \  \|    |  _/   | |    |  ______
- *  /   \_/.  \    |   \   | |    | /_____/
- *  \_____\ \_/______  /___| |____|
- *         \__>      \/
- *  ___________.__                  ____.                        _____  .__                                             .__
- *  \__    ___/|  |__   ____       |    |____ ___  _______      /     \ |__| ___________  ____  ______ ______________  _|__| ____  ____
- *    |    |   |  |  \_/ __ \      |    \__  \\  \/ /\__  \    /  \ /  \|  |/ ___\_  __ \/  _ \/  ___// __ \_  __ \  \/ /  |/ ___\/ __ \
- *    |    |   |   Y  \  ___/  /\__|    |/ __ \\   /  / __ \_ /    Y    \  \  \___|  | \(  <_> )___ \\  ___/|  | \/\   /|  \  \__\  ___/
- *    |____|   |___|  /\___  > \________(____  /\_/  (____  / \____|__  /__|\___  >__|   \____/____  >\___  >__|    \_/ |__|\___  >___  >
- *                  \/     \/                \/           \/          \/        \/                 \/     \/                    \/    \/
- *  .____    ._____.
- *  |    |   |__\_ |__
- *  |    |   |  || __ \
- *  |    |___|  || \_\ \
- *  |_______ \__||___  /
- *          \/       \/
- *       ____. _________________    _______         __      __      ___.     _________              __           __      _____________________ ____________________
- *      |    |/   _____/\_____  \   \      \       /  \    /  \ ____\_ |__  /   _____/ ____   ____ |  | __ _____/  |_    \______   \_   _____//   _____/\__    ___/
- *      |    |\_____  \  /   |   \  /   |   \      \   \/\/   // __ \| __ \ \_____  \ /  _ \_/ ___\|  |/ // __ \   __\    |       _/|    __)_ \_____  \   |    |
- *  /\__|    |/        \/    |    \/    |    \      \        /\  ___/| \_\ \/        (  <_> )  \___|    <\  ___/|  |      |    |   \|        \/        \  |    |
- *  \________/_______  /\_______  /\____|__  / /\    \__/\  /  \___  >___  /_______  /\____/ \___  >__|_ \\___  >__| /\   |____|_  /_______  /_______  /  |____|
- *                   \/         \/         \/  )/         \/       \/    \/        \/            \/     \/    \/     )/          \/        \/        \/
- *  __________           __  .__              __      __      ___.
- *  \______   \ ____   _/  |_|  |__   ____   /  \    /  \ ____\_ |__
- *  |    |  _// __ \  \   __\  |  \_/ __ \  \   \/\/   // __ \| __ \
- *   |    |   \  ___/   |  | |   Y  \  ___/   \        /\  ___/| \_\ \
- *   |______  /\___  >  |__| |___|  /\___  >   \__/\  /  \___  >___  /
- *          \/     \/             \/     \/         \/       \/    \/
- *
- * QBit - The Microservice lib for Java : JSON, WebSocket, REST. Be The Web!
- *  http://rick-hightower.blogspot.com/2014/12/rise-of-machines-writing-high-speed.html
- *  http://rick-hightower.blogspot.com/2014/12/quick-guide-to-programming-services-in.html
- *  http://rick-hightower.blogspot.com/2015/01/quick-start-qbit-programming.html
- *  http://rick-hightower.blogspot.com/2015/01/high-speed-soa.html
- *  http://rick-hightower.blogspot.com/2015/02/qbit-event-bus.html
-
- ******************************************************************************/
-
-package io.advantageous.qbit.example.inproc;
-
 import io.advantageous.qbit.service.Callback;
 import io.advantageous.qbit.service.Service;
 import org.boon.core.Sys;
@@ -304,7 +251,8 @@ public class InProcExample {
 
 
         /* Create Asynchronous proxy over Synchronous service. */
-        final TodoManagerClientInterface todoManager = service.createProxy(TodoManagerClientInterface.class);
+        final TodoManagerClientInterface todoManager =      
+                  service.createProxy(TodoManagerClientInterface.class);
 
         service.startCallBackHandler();
 
@@ -366,7 +314,8 @@ public class InProcExample {
 
 
         /* Create Asynchronous proxy over Synchronous service. */
-        final TodoManagerClientInterface todoManager = service.createProxy(TodoManagerClientInterface.class);
+        final TodoManagerClientInterface todoManager = 
+                    service.createProxy(TodoManagerClientInterface.class);
 
         service.startCallBackHandler();
 
@@ -376,7 +325,8 @@ public class InProcExample {
         todoManager.add(new Todo("Call Mom", "Give Mom a call"));
 
 
-        AtomicInteger countTracker = new AtomicInteger(); //Hold count from async call to service
+        AtomicInteger countTracker = new AtomicInteger(); 
+            //Hold count from async call to service
 
         System.out.println("This is an async call to count");
 
@@ -468,7 +418,16 @@ public class InProcExample {
 }
 ```
 
+This is just an example to show you how to use an in-proc service. 
+
+The AtomicInteger was to demonstrate that this example is working, you would avoid AtomicInteger in your services.
+
+
 #### build.gradle Listing
+
+
+Here is the build
+
 ```gradle
 group = 'io.advantageous.qbit'
 apply plugin: 'idea'
