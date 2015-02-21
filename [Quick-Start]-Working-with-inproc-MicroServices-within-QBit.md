@@ -153,7 +153,7 @@ public class InProcExample {
         /*
         Create the service which manages async calls to todoManagerImpl.
          */
-        final Service service = serviceBuilder()
+        final ServiceQueue service = serviceBuilder()
                 .setServiceObject(todoManagerImpl)
                 .build().start();
 
@@ -214,7 +214,7 @@ public class InProcExample {
         and WebSocket calls.
         This means that you can execute the service more efficiently when it is in proc.
          */
-        final Service service = serviceBuilder()
+        final ServiceQueue service = serviceBuilder()
                 .setQueueBuilder(queueBuilder().setBatchSize(1))
                 .setServiceObject(todoManagerImpl).setInvokeDynamic(false)
                 .build().start();

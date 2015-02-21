@@ -154,7 +154,7 @@ Creating your service...
 Now wrap your service in a queue handler and you have two options:
 
 ```java
-        Service service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
+        ServiceQueue service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
 ```
@@ -165,7 +165,7 @@ JSON service.. (Now just hook this up with Vertx WebSocket lib of Vertx HTTP and
 
 
 ```java
-        Service service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
+        ServiceQueue service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
         ReceiveQueue<Response<Object>> responses = service.responses();
         SendQueue<MethodCall<Object>> requests = service.requests();
 

@@ -187,11 +187,11 @@ To use the services within QBit you could do this:
         final MyService myService = new MyService();
 
 
-        final Service consumerService = serviceBuilder()
+        final ServiceQueue consumerService = serviceBuilder()
                 .setServiceObject(myServiceConsumer)
                 .setInvokeDynamic(false).build();
 
-        final Service senderService = serviceBuilder()
+        final ServiceQueue senderService = serviceBuilder()
                 .setServiceObject(myService)
                 .setInvokeDynamic(false).build();
 
@@ -349,25 +349,25 @@ public class EmployeeEventExample {
         VolunteerService volunteering = new VolunteerService();
 
 
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
 
         Sys.sleep(100);
 
 
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
 
         Sys.sleep(100);
 
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
 
 
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -511,16 +511,16 @@ Create the POJOs
 Wire in employeeHiring, payroll and benefits into the QBit queuing apparatus.
 
 ```
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
 
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
 
 
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
 ```
@@ -624,7 +624,7 @@ Let's wire it in!
         VolunteerService volunteering = new VolunteerService();
 
         //Create a service to wrap the POJO in a class
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -668,23 +668,23 @@ Here is the full wiring. Since we use Java properties and builders, it would be 
         VolunteerService volunteering = new VolunteerService();
 
 
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
 
 
 
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
 
 
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
 
 
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -786,7 +786,7 @@ public class BoonEventManagerTest {
 
         final MyService myService = new MyService();
 
-        Service consumerService = serviceBuilder()
+        ServiceQueue consumerService = serviceBuilder()
                 .setServiceObject(myServiceConsumer)
                 .setInvokeDynamic(false).build();
 
@@ -811,7 +811,7 @@ public class BoonEventManagerTest {
 
 
         Sys.sleep(100);
-        Service senderService = serviceBuilder()
+        ServiceQueue senderService = serviceBuilder()
                 .setServiceObject(myService)
                 .setInvokeDynamic(false).build();
 

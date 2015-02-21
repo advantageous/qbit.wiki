@@ -140,7 +140,7 @@ Then we wrap that bad boy into a service queue so we can call it async.
 ```java
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder()
+        ServiceQueue privateEventBusService = serviceBuilder()
                 .setServiceObject(privateEventBus)
                 .setInvokeDynamic(false).build();
 
@@ -184,19 +184,19 @@ This should be familiar by now. Wire your POJOs up to make them high-speed servi
 ```java
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
         /** Payroll service */
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
         /* Community outreach program service. */
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 ```
@@ -408,7 +408,7 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
         EventManager privateEventBus = QBit.factory().createEventManager();
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder()
+        ServiceQueue privateEventBusService = serviceBuilder()
                 .setServiceObject(privateEventBus)
                 .setInvokeDynamic(false).build();
 
@@ -434,19 +434,19 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
 
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
         /** Payroll service */
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 

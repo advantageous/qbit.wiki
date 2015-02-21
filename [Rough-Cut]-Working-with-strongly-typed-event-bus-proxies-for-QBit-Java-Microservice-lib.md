@@ -91,7 +91,7 @@ Now we are sending out events with methods that abstract our use of an event man
 
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
       
@@ -296,7 +296,7 @@ public class EmployeeEventExampleUsingEventProxyToSendEvents {
         EventManager privateEventBus = QBit.factory().createEventManager();
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder()
+        ServiceQueue privateEventBusService = serviceBuilder()
                 .setServiceObject(privateEventBus)
                 .setInvokeDynamic(false).build();
 
@@ -323,19 +323,19 @@ public class EmployeeEventExampleUsingEventProxyToSendEvents {
 
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
         /** Payroll service */
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 

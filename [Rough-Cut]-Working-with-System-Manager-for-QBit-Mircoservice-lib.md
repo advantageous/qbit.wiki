@@ -66,23 +66,23 @@ Now we use this builder to build services that are going to be started and stopp
 ```java
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = 
+        ServiceQueue privateEventBusService =
                     serviceBuilder.build(privateEventBus); //use builder
 
         /** Employee hiring service. */
-        Service employeeHiringService = 
+        ServiceQueue employeeHiringService =
                     serviceBuilder.build(employeeHiring);
 
         /** Payroll service */
-        Service payrollService = 
+        ServiceQueue payrollService =
                      serviceBuilder.build(payroll);
 
         /** Employee Benefits service. */
-        Service employeeBenefitsService = 
+        ServiceQueue employeeBenefitsService =
                      serviceBuilder.build(benefits);
 
         /* Community outreach program. */
-        Service volunteeringService = 
+        ServiceQueue volunteeringService =
                      serviceBuilder.build(volunteering);
 ```
 
@@ -380,19 +380,19 @@ public class UsingShutDown {
 
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder.build(privateEventBus);
+        ServiceQueue privateEventBusService = serviceBuilder.build(privateEventBus);
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder.build(employeeHiring);
+        ServiceQueue employeeHiringService = serviceBuilder.build(employeeHiring);
 
         /** Payroll service */
-        Service payrollService = serviceBuilder.build(payroll);
+        ServiceQueue payrollService = serviceBuilder.build(payroll);
 
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder.build(benefits);
+        ServiceQueue employeeBenefitsService = serviceBuilder.build(benefits);
 
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder.build(volunteering);
+        ServiceQueue volunteeringService = serviceBuilder.build(volunteering);
 
 
         /* Now wire in the event bus so it can fire events into the service queues. */

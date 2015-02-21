@@ -378,7 +378,7 @@ Discovery mechanism finds factories and implementations.
 
 #Internals
 
-* Service is a queue system for a service
+* ServiceQueue is a queue system for a service
 * ServiceBundle is a collection of Services
 * You can work with Service directly w/o a proxy
 
@@ -403,7 +403,7 @@ Discovery mechanism finds factories and implementations.
 ```java
 
 
-        Service service = Services.regularService("test", adder, 1000,
+        ServiceQueue service = Services.regularService("test", adder, 1000,
                        TimeUnit.MILLISECONDS, 10);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
@@ -423,7 +423,7 @@ Discovery mechanism finds factories and implementations.
 
 ```java
 
-        Service service = Services.regularService("test", adder, ...);
+        ServiceQueue service = Services.regularService("test", adder, ...);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
 
@@ -442,7 +442,7 @@ Discovery mechanism finds factories and implementations.
 
 
         Adder adder = new Adder();
-        Service service = Services.jsonService("test", adder, ...;
+        ServiceQueue service = Services.jsonService("test", adder, ...;
 
         ReceiveQueue<Response<Object>> responses = service.responses();
         SendQueue<MethodCall<Object>> requests = service.requests();

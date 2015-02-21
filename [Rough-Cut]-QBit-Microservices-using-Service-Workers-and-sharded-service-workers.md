@@ -57,11 +57,11 @@ First create the QBit services which add the thread/queue/micro-batch.
         final ServiceBuilder serviceBuilder = serviceBuilder();
 
         /* Create some qbit services. */
-        final Service service1 = serviceBuilder
+        final ServiceQueue service1 = serviceBuilder
                 .setServiceObject(new MultiWorker()).build();
-        final Service service2 = serviceBuilder
+        final ServiceQueue service2 = serviceBuilder
                 .setServiceObject(new MultiWorker()).build();
-        final Service service3 = serviceBuilder
+        final ServiceQueue service3 = serviceBuilder
                .setServiceObject(new MultiWorker()).build();
 ```
 
@@ -146,7 +146,7 @@ Then add your services to the ServiceWorkers composition.
         int workerCount = Runtime.getRuntime().availableProcessors();
 
         for (int index = 0; index < workerCount; index++) {
-            final Service service = serviceBuilder
+            final ServiceQueue service = serviceBuilder
                     .setServiceObject(new ContentRulesEngine()).build();
             dispatcher.addServices(service);
 

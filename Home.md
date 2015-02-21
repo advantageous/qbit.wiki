@@ -590,25 +590,25 @@ public class EmployeeEventExample {
         VolunteerService volunteering = new VolunteerService();
 
 
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
 
         Sys.sleep(100);
 
 
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
 
         Sys.sleep(100);
 
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
 
 
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -711,7 +711,7 @@ public class BoonEventManagerTest {
 
         final MyService myService = new MyService();
 
-        Service consumerService = serviceBuilder()
+        ServiceQueue consumerService = serviceBuilder()
                 .setServiceObject(myServiceConsumer)
                 .setInvokeDynamic(false).build();
 
@@ -736,7 +736,7 @@ public class BoonEventManagerTest {
 
 
         Sys.sleep(100);
-        Service senderService = serviceBuilder()
+        ServiceQueue senderService = serviceBuilder()
                 .setServiceObject(myService)
                 .setInvokeDynamic(false).build();
 
@@ -1194,7 +1194,7 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
         EventManager privateEventBus = QBit.factory().createEventManager();
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder()
+        ServiceQueue privateEventBusService = serviceBuilder()
                 .setServiceObject(privateEventBus)
                 .setInvokeDynamic(false).build();
 
@@ -1220,19 +1220,19 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
 
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
         /** Payroll service */
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -1425,7 +1425,7 @@ public class EmployeeEventExampleUsingEventProxyToSendEvents {
         EventManager privateEventBus = QBit.factory().createEventManager();
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder()
+        ServiceQueue privateEventBusService = serviceBuilder()
                 .setServiceObject(privateEventBus)
                 .setInvokeDynamic(false).build();
 
@@ -1452,19 +1452,19 @@ public class EmployeeEventExampleUsingEventProxyToSendEvents {
 
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder()
+        ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
         /** Payroll service */
-        Service payrollService = serviceBuilder()
+        ServiceQueue payrollService = serviceBuilder()
                 .setServiceObject(payroll)
                 .setInvokeDynamic(false).build();
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder()
+        ServiceQueue employeeBenefitsService = serviceBuilder()
                 .setServiceObject(benefits)
                 .setInvokeDynamic(false).build();
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder()
+        ServiceQueue volunteeringService = serviceBuilder()
                 .setServiceObject(volunteering)
                 .setInvokeDynamic(false).build();
 
@@ -1692,19 +1692,19 @@ public class UsingShutDown {
 
 
         /* Create a service queue for this event bus. */
-        Service privateEventBusService = serviceBuilder.build(privateEventBus);
+        ServiceQueue privateEventBusService = serviceBuilder.build(privateEventBus);
 
         /** Employee hiring service. */
-        Service employeeHiringService = serviceBuilder.build(employeeHiring);
+        ServiceQueue employeeHiringService = serviceBuilder.build(employeeHiring);
 
         /** Payroll service */
-        Service payrollService = serviceBuilder.build(payroll);
+        ServiceQueue payrollService = serviceBuilder.build(payroll);
 
         /** Employee Benefits service. */
-        Service employeeBenefitsService = serviceBuilder.build(benefits);
+        ServiceQueue employeeBenefitsService = serviceBuilder.build(benefits);
 
         /* Community outreach program. */
-        Service volunteeringService = serviceBuilder.build(volunteering);
+        ServiceQueue volunteeringService = serviceBuilder.build(volunteering);
 
 
         /* Now wire in the event bus so it can fire events into the service queues. */

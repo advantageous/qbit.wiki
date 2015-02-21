@@ -183,7 +183,7 @@ Services are queues:
 /**
  * Created by Richard on 7/21/14.
  */
-public interface Service {
+public interface ServiceQueue {
 
     SendQueue<MethodCall<Object>> requests();
     ReceiveQueue<Response<Object>> responses();
@@ -428,7 +428,7 @@ Our advanced service
 Expose Adder as a service
 ```java
         Adder adder = new Adder();
-        Service service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
+        ServiceQueue service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
 
         ReceiveQueue<Response<Object>> responses = service.responses();
         SendQueue<MethodCall<Object>> requests = service.requests();
@@ -481,7 +481,7 @@ Here is another example of sending a batch of methods
 
         Adder adder = new Adder();
 
-        Service service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
+        ServiceQueue service = Services.jsonService("test", adder, 1000, TimeUnit.MILLISECONDS, 100);
 
         ReceiveQueue<Response<Object>> responses = service.responses();
         SendQueue<MethodCall<Object>> requests = service.requests();
@@ -580,7 +580,7 @@ public class RegularCalls {
     public void test() {
 
         Adder adder = new Adder();
-        Service service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
+        ServiceQueue service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
 
@@ -640,7 +640,7 @@ public class RegularCalls {
         Adder adder = new Adder();
 
 
-        Service service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
+        ServiceQueue service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
 
@@ -680,7 +680,7 @@ public class RegularCalls {
     public void testBatch() {
 
         Adder adder = new Adder();
-        Service service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
+        ServiceQueue service = Services.regularService("test", adder, 1000, TimeUnit.MILLISECONDS, 10);
         SendQueue<MethodCall<Object>> requests = service.requests();
         ReceiveQueue<Response<Object>> responses = service.responses();
 
