@@ -3,9 +3,10 @@ QBit uses JSON and ASCII to form a wire protocol for sending messages in batches
 
 # DRAFT
 
-This is not done.
-QBit has a working wire protocol, but there is room for improvement.
-
+In progress. QBit has a working version of this specification.
+This protocol allows for high-speed invocation of methods.
+It does not use straight JSON to avoid double 
+unencoding and double encoding JSON strings which can be CPU intensive.
 
 
 ## Motivation
@@ -17,7 +18,7 @@ service delivery which embraces polylingual/polyglot development.
 
 
 QBit does not intend on being a Java only solution. 
-
+There will/should be JavaScript and Python clients for example.
 
 
 ## Reference implementation
@@ -44,13 +45,13 @@ This just marks the stream as a QJAC (QBit JSON ASCII Connection protocol)
 Description: Protocol Message Type Marker
 Supported values: 'a', 'g', 'r'
 
-An 'a' means single method call
+An 'm' means single method call
 A 'g' means a group of messages (events, method calls, and responses)
 An 'r' means a single response to a method call
 An 'e' means an event message
 
 
-What comes next depends on if the message is an 'a', 'g', 'e', or 'r'.
+What comes next depends on if the message is an 'm', 'g', 'e', or 'r'.
 
 
 ### Message Group messages
@@ -71,7 +72,7 @@ This just marks the stream as a QJAC (QBit JSON ASCII Connection protocol)
 
 ***Octet***: 1 
 Description: Protocol Message Type Marker
-Supported values:  'r', 'a', or 'e' (response, method call or event).
+Supported values:  'r', 'm', or 'e' (response, method call or event).
 
 
 ***Octet***: 2 
@@ -81,8 +82,11 @@ Required Value: 0x1d
 
 Beyond the third octet the values are separated by a PROTOCOL SEPARATOR 0x1d.
 
+Messages within a group are delimited with PROTOCOL_MESSAGE_SEPARATOR (0x1f).
 
-##Method Call
+
+
+##Method Call Message
 
 A method call consists of the following parts described in this JSON representation:
 
@@ -247,3 +251,186 @@ to a JSON object (map).
     ]
 ```
 
+
+Address can be blank if method name, and object name is set.
+The returnAddress may be omitted if it is the same as the group ids return address.
+
+
+
+
+##Response Message
+
+A response typically to a method call.
+
+#### JSON like Representation of major parts of a method call
+```json
+
+[preamble, messageId, address, returnAddress, headers, parameters, 
+ objectName, methodName, timestamp, wasErrors, responseMessage]
+ 
+```
+
+The messageId will match the messageId of the method call.
+The address will either be the address of the method call or
+the concatenation of "$address.$objectName.$methodName" or blank if the objectName,
+methodName are set.
+
+The timestamp will also match the timestamp of the method call.
+wasErrors is true if the responseMessage represents an exception rather
+than a normal response. 
+
+Just like in the preamble described before delimiters are ASCII characters.
+
+
+The major parts of the response are delimited by PROTOCOL_SEPARATOR (0x1d).
+
+The headers are delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
+
+The parameters are also delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
+ 
+ 
+
+***Value*** 1 
+Description: Message ID
+Supported Value: a numeric usually sequential message identification number.
+This will correlate to the method call for this response.
+
+
+***Value*** 2 
+Description: Address
+Supported Value: The "to address" where is the message going. Some form of URL.
+
+
+***Value*** 3 
+Description: Return address
+Supported Value: The "return address" where this responses should be sent.
+Can be some form of a URL.
+
+
+***Value*** 4:
+Description: Headers
+Supported Value: Headers can contain additional routing or security tokens.
+Note: An empty headers section is just two repeated PROTOCOL SEPARATOR 0x1d.
+
+
+
+A header can have multiple values:
+
+
+Headers consist of key names with many values.
+
+Each header is delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a) and 
+ends with PROTOCOL_ENTRY_HEADER_DELIM(0x19). Each key can have many values.
+Values are delimited by PROTOCOL_VALUE_HEADER_DELIM (0x15).
+Headers are like maps of JSON objects.
+
+
+***Value*** 5:
+Description: Parameter
+Supported Values: Parameters are treated just like headers.
+
+
+
+ASCII was picked to delimit headers and params so JSON string encoding and decoding would not need to be performed 
+which can be expensive if you are sending millions of messages or reading million of messages from IO.
+
+
+***Value*** 6:
+Description: Object Name
+Supported Values: Name of the object we are invoking
+
+This value could be empty if the address had enough information for the 
+invocation. Or the address could be just the address of the module, and
+this is the object (or service name) inside of that module.
+
+
+***Value*** 7:
+Description: Method Name
+Supported Values: Name of the method on the object or service that
+we are invoking.
+
+This value could be empty if the address had enough information for the 
+invocation. 
+
+
+***Value*** 8:
+Description: Timestamp
+Supported Values: Timestamp of when the method was sent
+
+If this value is empty a timestamp will be generated on the server when the method is 
+received and that will become the timestamp for the method.
+
+***Value*** 9:
+Description: was errors
+Supported Values: Is the body a response or an exception.
+
+1 denotes there are errors
+0 denotes that there are no errors.
+
+
+***Value*** 10:
+Description: response body
+Supported Values: The return value of the method call encoded as JSON.
+
+
+
+
+##Event Message
+
+An event is an unsolicited message to a consumer or subscriber.
+
+
+#### JSON like Representation of major parts of a method call
+```json
+
+[preamble, messageId, topic, headers, timestamp, messageBody]
+ 
+```
+
+
+
+The major parts of the response are delimited by PROTOCOL_SEPARATOR (0x1d).
+
+The headers are delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
+
+The parameters are also delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
+ 
+ 
+
+***Value*** 1 
+Description: Message ID
+Supported Value: a numeric usually sequential message identification number.
+This will correlate to the method call for this response.
+
+
+***Value*** 2 
+Description: Topic
+Supported Value: Typically some sort of unique string that identifies a topic
+that can be consumed or subscribed to.
+
+
+***Value*** 4:
+Description: Headers
+Supported Value: Headers can contain additional routing or security tokens.
+Note: An empty headers section is just two repeated PROTOCOL SEPARATOR 0x1d.
+
+Each header is delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a) and 
+ends with PROTOCOL_ENTRY_HEADER_DELIM(0x19). Each key can have many values.
+Values are delimited by PROTOCOL_VALUE_HEADER_DELIM (0x15).
+Headers are like maps of JSON objects.
+
+
+***Value*** 5:
+Description: Timestamp
+Supported Values: Timestamp of when the method was sent
+
+If this value is empty a timestamp will be generated on the server when the method is 
+received and that will become the timestamp for the method.
+
+***Value*** 6:
+Description: event message body
+Supported Values: The body of the event encoded as JSON.
