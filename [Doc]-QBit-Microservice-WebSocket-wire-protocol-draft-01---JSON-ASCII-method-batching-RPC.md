@@ -3,6 +3,10 @@ QBit uses JSON and ASCII to form a wire protocol for sending messages in batches
 
 # DRAFT
 
+This is not done.
+QBit has a working wire protocol, but there is room for improvement.
+
+
 
 ## Motivation
 
@@ -27,138 +31,219 @@ If this draft specification is vague, the reference implementation is the final 
 
 ## Protocol
 
-Position: 0 
+
+### Preamble
+***Octet***: 0 
 Description: Protocol Version Marker
 Required Value: 0x1c
 
-This just marks the stream as a QJAC (QBit JSON ASCII Connection)
+This just marks the stream as a QJAC (QBit JSON ASCII Connection protocol)
 
-Position: 1 
+
+***Octet***: 1 
 Description: Protocol Message Type Marker
 Supported values: 'a', 'g', 'r'
 
 An 'a' means single method call
 A 'g' means a group of messages (events, method calls, and responses)
 An 'r' means a single response to a method call
+An 'e' means an event message
 
 
-```java
+What comes next depends on if the message is an 'a', 'g', 'e', or 'r'.
 
 
-    public static final int PROTOCOL_MARKER_VERSION_POSITION = 0;
-    public static final int MESSAGE_TYPE_POSITION = 1;
+### Message Group messages
+***Octet***: 2
 
 
-    public static final int PROTOCOL_VERSION_MARKER = 0x1c;
-    
-    public static final int PROTOCOL_VERSION_1_METHOD_CALL = 'a';
-    public static final int PROTOCOL_VERSION_1_GROUP = 'g';
-    public static final int PROTOCOL_VERSION_1_RESPONSE = 'r';
-    
-    
-    public static final int PROTOCOL_SEPARATOR = 0x1d;
+A group message is a collection of messages.
+
+Each messages has a version since it is only one octet.
 
 
-    public static final int MESSAGE_ID_POS = 1;
-    public static final int ADDRESS_POS = 2;
-    public static final int RETURN_ADDRESS_POS = 3;
-    public static final int HEADER_POS = 4;
-    public static final int PARAMS_POS = 5;
-    public static final int OBJECT_NAME_POS = 6;
-    public static final int METHOD_NAME_POS = 7;
-    public static final int TIMESTAMP_POS = 8;
-    public static final int ARGS_POS = 9;
+***Octet***: 0 
+Description: Protocol Version Marker
+Required Value: 0x1c
+
+This just marks the stream as a QJAC (QBit JSON ASCII Connection protocol)
+
+
+***Octet***: 1 
+Description: Protocol Message Type Marker
+Supported values:  'r', 'a', or 'e' (response, method call or event).
+
+
+***Octet***: 2 
+Description: PROTOCOL_SEPARATOR
+Required Value: 0x1d
+
+
+Beyond the third octet the values are separated by a PROTOCOL SEPARATOR 0x1d.
+
+
+##Method Call
+
+A method call consists of the following parts described in this JSON representation:
+
+
+#### JSON like Representation of major parts of a method call
+```json
+
+[preamble, messageId, address, returnAddress, headers, parameters, 
+ objectName, methodName, timestamp, arguments]
+ 
 ```
 
-In QBit there are three types of messages: events, method calls and responses.
-
-To encode a group of messages we do this:
-
-```java
+Just like in the preamble described before delimiters are ASCII characters.
 
 
-    @Override
-    public String encodeAsString(Collection<Message<Object>> messages) {
-        CharBuf buf = bufRef.get();
-        buf.recycle();
+The major parts of the method call are delimited by PROTOCOL_SEPARATOR (0x1d).
 
-        buf.addChar(PROTOCOL_VERSION_MARKER);
-        buf.addChar(PROTOCOL_VERSION_1_GROUP);
-        int index = 0;
+The headers are delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
 
-        for ( Message<Object> message : messages ) {
+The parameters are also delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a),
+PROTOCOL_VALUE_HEADER_DELIM (0x15), PROTOCOL_ENTRY_HEADER_DELIM(0x19). 
 
-            boolean encodeAddress = index == 0;
+The arguments for the method are delimited by PROTOCOL_ARG_SEPARATOR (0x1e).
 
-            if ( message instanceof MethodCall ) {
-                encodeAsString(buf, ( MethodCall<Object> ) message, encodeAddress);
-            } else if ( message instanceof Response ) {
-                encodeAsString(buf, ( Response<Object> ) message, encodeAddress);
-            } else if ( message instanceof Event ) {
-                              encodeAsString(buf, ( Event<Object> ) message, encodeAddress);
-            }
-            buf.addChar(PROTOCOL_MESSAGE_SEPARATOR);
 
-            index++;
-        }
+Another way to look at a message with a JSON mindset is this:
 
-        return buf.toString();
+#### JSON like representation showing headers/params as a map and arguments as a list
+```json
 
-    }
-
+    [preamble, messageId, address, returnAddress, {'h1':'v1'}, {'p1':'v1'}, 
+    objectName, methodName, timestamp, [arg0, arg1, arg2]]
+ 
 ```
 
+Headers, parameters, address, objectName, methodName, timestamp, and arguments 
+are optional.
 
-Then to encode a method, we have:
+This is possible:
 
-```java
+```json
+    [preamble, null, address, returnAddress, {'h1':'v1'}, {'p1':'v1'}, 
+    objectName, methodName, null, null]
 
-        buf.addChar(PROTOCOL_MARKER);
-        buf.addChar(PROTOCOL_VERSION_1);
-        buf.addChar(PROTOCOL_SEPARATOR);
-        buf.add(methodCall.id());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        buf.add(methodCall.address());
-        buf.addChar(PROTOCOL_SEPARATOR);
-
-        buf.add(methodCall.returnAddress());
-
-        buf.addChar(PROTOCOL_SEPARATOR);
-        encodeHeadersAndParams(buf, methodCall.headers());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        encodeHeadersAndParams(buf, methodCall.params());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        buf.add(methodCall.objectName());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        buf.add(methodCall.name());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        buf.add(methodCall.timestamp());
-        buf.addChar(PROTOCOL_SEPARATOR);
-        final Object body = methodCall.body();
-        final JsonSerializer serializer = jsonSerializer.get();
-        if ( body instanceof Iterable ) {
-            Iterable iter = ( Iterable ) body;
-            for ( Object bodyPart : iter ) {
-
-                serializer.serialize(buf, bodyPart);
-                buf.addChar(PROTOCOL_ARG_SEPARATOR);
-            }
-        } else if ( body instanceof Object[] ) {
-            Object[] args = ( Object[] ) body;
-
-            for ( int index = 0; index < args.length; index++ ) {
-                Object bodyPart = args[ index ];
-                serializer.serialize(buf, bodyPart);
-                buf.addChar(PROTOCOL_ARG_SEPARATOR);
-            }
-        } else if ( body != null ) {
-            serializer.serialize(buf, body);
-        }
-    }
+```
+ 
+ As is this:
+ 
+ 
+```json
+    [preamble, null, address, returnAddress, {'h1':'v1'}, {'p1':'v1'}, 
+    null, null, null, null]
 
 ```
 
+ 
+ 
+
+***Value*** 1 
+Description: Message ID
+Supported Value: a numeric usually sequential message identification number.
+
+
+***Value*** 2 
+Description: Address
+Supported Value: The "to address" where is the message going. Some form of URL.
+
+
+***Value*** 3 
+Description: Return address
+Supported Value: The "return address" where should responses to this message be sent. Some form of URL.
 
 
 
+***Value*** 4:
+Description: Headers
+Supported Value: Headers can contain additional routing or security tokens.
+Note: An empty headers section is just two repeated PROTOCOL SEPARATOR 0x1d.
+
+
+
+A header can have multiple values:
+
+
+Headers consist of key names with many values.
+
+Each header is delimited by PROTOCOL_KEY_HEADER_DELIM (0x1a) and 
+ends with PROTOCOL_ENTRY_HEADER_DELIM(0x19). Each key can have many values.
+Values are delimited by PROTOCOL_VALUE_HEADER_DELIM (0x15).
+Headers are like maps of JSON objects.
+
+
+#### JSON representation of a header.
+```json
+
+{
+   "Accept": ["jpeg", "gif", "png"],
+   "Name" : ["bob", 1]
+}
+
+```
+
+***Value*** 5:
+Description: Parameter
+Supported Values: Parameters are treated just like headers.
+
+
+
+ASCII was picked to delimit headers and params so JSON string encoding and decoding would not need to be performed 
+which can be expensive if you are sending millions of messages or reading million of messages from IO.
+
+
+***Value*** 6:
+Description: Object Name
+Supported Values: Name of the object we are invoking
+
+This value could be empty if the address had enough information for the 
+invocation. Or the address could be just the address of the module, and
+this is the object (or service name) inside of that module.
+
+
+***Value*** 7:
+Description: Method Name
+Supported Values: Name of the method on the object or service that
+we are invoking.
+
+This value could be empty if the address had enough information for the 
+invocation. 
+
+
+***Value*** 8:
+Description: Timestamp
+Supported Values: Timestamp of when the method was sent
+
+If this value is empty a timestamp will be generated on the server when the method is 
+received and that will become the timestamp for the method.
+
+***Value*** 9:
+Description: Arguments
+Supported Values: Arguments to the method invocation.
+
+Each argument is separated by a PROTOCOL_ARG_SEPARATOR (0x1e), and then
+converted into JSON copying the fields/properties from Java data value
+to a JSON object (map).
+
+#### JSON Representation of a group full of methods
+
+```json
+
+    [PROTOCOL_PREAMBLE_VERSION, 'g',
+      [
+        [PROTOCOL_PREAMBLE_VERSION, 'a', {'header1':'value1'}
+         {'param1':'pvalue1'}, 'localhost:8080/module1',
+         'returnAddress', 'helloService', ["hi", "mom", 1]
+        ],
+        [PROTOCOL_PREAMBLE_VERSION, 'a', {'header1':'value1'}
+             {'param1':'pvalue1'}, 'localhost:8080/module2',
+             'returnAddress', 'goodBye', ["goodbye", "mom", 1]
+        ]
+      ]
+    ]
+```
 
