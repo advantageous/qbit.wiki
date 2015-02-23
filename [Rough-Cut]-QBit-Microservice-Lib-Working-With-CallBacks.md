@@ -551,7 +551,7 @@ Get ready for Round 2.
 
 Our client does not block, but our service does. Going back to our `RecommendationService`.
 If we get a lot of cache hits for user loads, perhaps the
-block will not be that long, but it will be there and everytime we have to fault in a user, the whole system
+block will not be that long, but it will be there and every time we have to fault in a user, the whole system
 is gummed up. What we want to be able to do is if we can't handle the recommendation request, 
 we go ahead and make an async call to the `UserDataService`. When that async callback comes back, then we
 handle that request. In the mean time, we handle recommendation lists requests as quickly as we can.
@@ -791,7 +791,7 @@ it has reached a batch limit. These are all good times to handle callbacks from 
 ```
 
 It is important to remember when handling callbacks from another microservice that you want to handle 
-callbacks from the other service before you handle more incomming requests from you clients. 
+callbacks from the other service before you handle more incoming requests from you clients. 
 Essentially you have clients that have been waiting (async waiting but still), and these clients
 might represent an open TCP/IP connection like an HTTP call so it is best to close them out
 before handling more requests and like we said they were already waiting around with an open connection
@@ -1067,5 +1067,4 @@ Don't block.
 Next up using QBit with Spring to configure instead of build services, 
 using QBit to handle your callbacks, using all of your cores by using sharded services,
 maximizing slow IO by using a service worker pool, and much more. 
-
 
