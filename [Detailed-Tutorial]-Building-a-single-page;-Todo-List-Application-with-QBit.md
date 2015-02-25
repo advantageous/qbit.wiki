@@ -471,7 +471,7 @@ public class TodoRestServer {
 }
 ```
 
-Here we will show how to use a ServiceServer to host The REST and WebSocket and still deliver up a single page app Here. Instead of having the ServiceServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. We create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java, With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the ServiceServerBuilder is never called. Then we load the resource "/ui/index.html". And we deliver that up to the browser. All other requests we let go through. 
+Here we will show how to use a ServiceServer to host The REST and WebSocket and still deliver up a single page app. Instead of having the ServiceServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. We create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java, With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the ServiceServerBuilder is never called. Then we load the resource "/ui/index.html". And we deliver that up to the browser. All other requests we let go through. 
 At the end we just start the service and wait for the service to shutdown:
 ```java
   /* Start the service. */
