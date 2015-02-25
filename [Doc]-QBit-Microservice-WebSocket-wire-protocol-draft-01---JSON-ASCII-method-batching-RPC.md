@@ -1,5 +1,9 @@
 
 QBit uses JSON and ASCII to form a wire protocol for sending messages in batches.
+It is a primarily intended and implemented as the way to invoke methods on services over WebSocket.
+The "wire protocol" could be used with other forms like an HTTP POST, Kafka, 0MQ, etc.
+
+
 
 # DRAFT
 
@@ -8,11 +12,16 @@ This protocol allows for high-speed invocation of methods.
 It does not use straight JSON to avoid double 
 unencoding and double encoding JSON strings which can be CPU intensive.
 
+Early attempts used nested JSON where the message format was itself in JSON as was the arguments, etc.
+The issue was the expense of encoding and decoding strings twice. 
+Also by making the message delimitation ASCII delimiters and not JSON, we can split a large
+group of messages into chunks to be parsed, and pre-marshaled in other threads. 
+
 
 ## Motivation
 
 QBit desires to be a cross platform microservice lib. This means that clients can/should/will be 
-written in other languages. QBit supports REST/JSON however, there are speed limitations assocaited with
+written in other languages. QBit supports REST/JSON however, there are speed limitations associated with
 request reply protocols like HTTP. Microservice uses REST/JSON as a great cross-platform multi-lingual 
 service delivery which embraces polylingual/polyglot development. 
 
@@ -21,13 +30,12 @@ QBit does not intend on being a Java only solution.
 There will/should be JavaScript and Python clients for example.
 
 
-A good explanation for what we are trying to do is on the [NetFlix blog wrt their API] (http://techblog.netflix.com/2013/01/optimizing-netflix-api.html). The blog is good fodder for an explanation of what QBit wire protocol for WebSocket (which could also be HTTP posted or sent over Kafka)
-is trying to do.  QBit is attempting to collapse many messages into one message (POST or WebSocket call or Kafka) for two reasons:
+A good explanation for what we are trying to do is on the [NetFlix API Blog Post] (http://techblog.netflix.com/2013/01/optimizing-netflix-api.html). The blog is good fodder for an explanation of what QBit wire protocol for WebSocket (which could also be HTTP posted or sent over Kafka, etc.) is trying to do.  QBit is attempting to collapse many messages into one message (POST or WebSocket call or Kafka) for two reasons:
  1) reduce overhead of thread handoff from queue to queue when going in the actual service implementation
  2) Reduce calls from server to server or device to server. 
  3) Reduced IO one HTTP post instead of several
 
-QBit is not done but it can send and receive 680K method calls to a Java service a second (1.2 million messages) from a single WebSocket connection. The protocol is ASCII delimiters for messages (which can be events, method calls or returns) with JSON for arguments to service methods. 
+QBit is not done being optimized but it can already send and receive 680K method calls to a Java service a second (1.2 million messages) from a single WebSocket connection. The protocol is ASCII delimiters for messages (which can be events, method calls or returns) with JSON for arguments to service methods. 
 
 
 ## Reference implementation
@@ -57,7 +65,7 @@ This just marks the stream as a QJAC (QBit JSON ASCII Connection protocol)
 
 ***Octet***: 1 
 Description: Protocol Message Type Marker
-Supported values: 'a', 'g', 'r'
+Supported values: 'm', 'g', 'r'
 
 An 'm' means single method call
 A 'g' means a group of messages (events, method calls, and responses)
@@ -210,7 +218,7 @@ Supported Values: Parameters are treated just like headers.
 
 
 
-ASCII was picked to delimit headers and params so JSON string encoding and decoding would not need to be performed 
+ASCII was picked to delimit headers and params so JSON string encoding and decoding would not need to be performed (or rather performed twice if you embed a JSON string inside of a JSON string)
 which can be expensive if you are sending millions of messages or reading million of messages from IO.
 
 
@@ -245,7 +253,8 @@ Supported Values: Arguments to the method invocation.
 
 Each argument is separated by a PROTOCOL_ARG_SEPARATOR (0x1e), and then
 converted into JSON copying the fields/properties from Java data value
-to a JSON object (map).
+to a JSON object (map). Jackson, GSON, Boon could be used.
+The mapping is defined by the framework and annotations for that framework.
 
 #### JSON Representation of a group full of methods
 
@@ -382,6 +391,7 @@ Supported Values: Is the body a response or an exception.
 
 1 denotes there are errors
 0 denotes that there are no errors.
+
 
 
 ***Value*** 10:
