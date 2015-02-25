@@ -52,7 +52,7 @@ public class TodoObject {
 
 }
 ```
-This `TodoObject` will only hold a variable `time` that holds the current time in milli seconds, as you will see later this variable will be used as a unique id element for the the todo items listed in the app. 
+This `TodoObject` will only hold a variable `time` that holds the current time in milli seconds, as you will see later this variable will be used as a unique id element for the todo items listed in the app. 
 
 
 #### TodoService.java Listing
@@ -81,7 +81,7 @@ public class TodoService {
 }
 ```
 
-This `TodoService` will be called by the html file (as you will see later) to return a `TodoObject` that holds the time which is used as an id for the items listed.
+This `TodoService` will be called by the html file (as you will see later) to return a `TodoObject` that holds the time which is used as an id for the items that will be listed.
 
 #### index.html Listing
 
@@ -288,7 +288,7 @@ The `index.html` holds some css to format the todo list app and make it somewhat
     </style>
 ```
 
-Also it holds some html to show the texts like the title of the app "TODO LIST APP EXAMPLE WITH QBIT",the text box this is where you enter your item to be listed, and it holds the list this is where the added items are listed. very simple really here is the html part:
+Also it holds some html to show the texts like the title of the app "TODO LIST APP EXAMPLE WITH QBIT",the text box is where you enter your item that you want to be listed, and the list is where the added items are listed. very simple really here is the html part:
 
 ```html
 <p><h1>TODO LIST APP EXAMPLE WITH QBIT</h1></p>
@@ -308,9 +308,9 @@ Also it holds some html to show the texts like the title of the app "TODO LIST A
 <p>**to delete an item double click it</p>
 <p>**To check off an item, check the box</p>
 ```
-Also it holds some javascript this is where it calls `TodoServices` to get a `TodoObject` then it parses it into a JSON since the object holds the current time in milli seconds like we mentioned before, current time can be retrieved and stored in a variable `id`. Every todo item added by the user will have a unique `id` current time in milli seconds. This unique `id` will enable us to delete and change the status of a todo item. 
+Also it holds some javascript this is where it calls `TodoServices` to get a `TodoObject` then it parses it into a JSON since the object holds the current time in milli seconds like we mentioned before, current time can be retrieved and stored in a variable `id`. Every todo item added by the user will have a unique `id` current time in milli seconds. This unique `id` will enable us to delete and change the status of a todo item. This shows that QBit can bind objects to HTTP ports so that they can be called by REST and WebSocket clients.
 
-In order to let you post todo items by hitting ENTER we just check when the key pressed is equal to 13 which represents the ASCII decimal number of the ENTER key. To distinguish the parts we explained here they will commented on the code. Here is the javascript part of the `index.html`:
+To distinguish the parts we explained here they will be commented on the code. Here is the javascript part of the `index.html`:
 
 ```javascript
 <script>
@@ -471,7 +471,7 @@ public class TodoRestServer {
 }
 ```
 
-Here we create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java expression basically if the requested address equals to __http://localhost:9999/ui/index.html__ get the resources of `index.html` and set it equal to `todowebpage`, then send it to the browser to be visible. 
+Here we will show how to use a ServiceServer to host The REST and WebSocket and still deliver up a single page app Here. Instead of having the ServiceServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. We create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java, With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the ServiceServerBuilder is never called. Then we load the resource "/ui/index.html". And we deliver that up to the browser. All other requests we let go through. 
 At the end we just start the service and wait for the service to shutdown:
 ```java
   /* Start the service. */
@@ -486,7 +486,7 @@ At the end we just start the service and wait for the service to shutdown:
 /* Create the system manager to manage the shutdown. */
         QBitSystemManager systemManager = new QBitSystemManager();
 ```
-So when you run `TodoRestServer` you wil be able to access the application at __http://localhost:9999/ui/index.html__
+So when you run `TodoRestServer` you will be able to access the application at __http://localhost:9999/ui/index.html__
 
 
 ##Test The Service
