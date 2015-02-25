@@ -21,6 +21,15 @@ QBit does not intend on being a Java only solution.
 There will/should be JavaScript and Python clients for example.
 
 
+A good explanation for what we are trying to do is on the [NetFlix blog wrt their API] (http://techblog.netflix.com/2013/01/optimizing-netflix-api.html). The blog is good fodder for an explanation of what QBit wire protocol for WebSocket (which could also be HTTP posted or sent over Kafka)
+is trying to do.  QBit is attempting to collapse many messages into one message (POST or WebSocket call or Kafka) for two reasons:
+ 1) reduce overhead of thread handoff from queue to queue when going in the actual service implementation
+ 2) Reduce calls from server to server or device to server. 
+ 3) Reduced IO one HTTP post instead of several
+
+QBit is not done but it can send and receive 680K method calls to a Java service a second (1.2 million messages) from a single WebSocket connection. The protocol is ASCII delimiters for messages (which can be events, method calls or returns) with JSON for arguments to service methods. 
+
+
 ## Reference implementation
 
 The reference implementation for QBit JSON WebSocket protocol is 
@@ -28,6 +37,11 @@ The reference implementation for QBit JSON WebSocket protocol is
 `io.advantageous.qbit.spi.BoonProtocolParser`.
 
 If this draft specification is vague, the reference implementation is the final word.
+
+As fast as the `BoonProtocolEncoder` and `BoonProtocolParser` is just the tip of the iceberg of what is possible. They can be rewritten to use a full descent parser with an index overlay which should allow 
+for better separation of marshaling and JSON parsing to happen in other threads.
+
+Also there will be a full binary version for encoding based on BNSF.
 
 
 ## Protocol
