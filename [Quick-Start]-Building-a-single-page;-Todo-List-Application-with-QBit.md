@@ -34,7 +34,7 @@ https://github.com/fadihub/todo-list-app.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [Detailed Tutorial] Building a single page; Todo List Application with QBit.
+The process will be explained in more detail under [[Detailed Tutorial] Building a single page; Todo List Application with QBit. ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-single-page;-Todo-List-Application-with-QBit)
 
 #### index.html Listing
 
