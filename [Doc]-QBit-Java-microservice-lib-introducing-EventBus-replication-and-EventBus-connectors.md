@@ -4,6 +4,7 @@ It is useful for services to listen to events.
 Events are treated like method calls and that they can be handled by the same thread that handles the service method calls so modification of the state of the service is handled in one thread negating the need for complex thread management and synchronization.
 
 
+## Remote events and event connectors
 QBit now has the ability to send events over a remote connection.
 
 Every event manager `EventManager` talks to an `EventBus` which talks to a series of `Channels`. `Channels` are like topics and they manage a collection of listeners. There are adapters that can move an event from a `Channel` to a `ServiceQueue`. 
@@ -33,8 +34,11 @@ public interface EventConnector extends ServiceFlushable{
 
 ```
 
+##EventManagerBuilder
+
 Since constructing an event manager is more complicated now, we added an EventManager builder which allows you to specify Predicates which then determine if an event should be replicated by the event connector. 
 
+####Using Event manager builder
 
 ```java
 
@@ -53,6 +57,8 @@ Since constructing an event manager is more complicated now, we added an EventMa
 
 We also added another SPI class for events that implements the Event interface.
 
+####Event Transfer Object for sending events
+
 ```java
 
 
@@ -63,6 +69,9 @@ public class EventTransferObject<T> implements Event<T> {
 This is a concrete class that gets passed for connecting events.
 
 We also added a utility class for connecting event managers easily.
+
+
+####SimpleEventConnector for connecting EventManagers.
 
 ```java
 public class SimpleEventConnector implements EventConnector {
@@ -91,6 +100,9 @@ public class SimpleEventConnector implements EventConnector {
 
 One can imagine using the predicate of the builder and SimpleEventConnector to channel events to certain event managers. 
 
+
+##Remote Event Bus replication and connection
+
 None of this is required for the simple cases.
 
 There is now a subproject that provides remote event replication support: `qbit-eventbus-replicator`.
@@ -99,6 +111,8 @@ You can use this to replicate events:
 
 Let's say that you have two event busses:
 
+
+####EventManager A
 ```java
 
         /** Two event managers A and B. Event on A gets replicated to B. */
@@ -106,6 +120,8 @@ Let's say that you have two event busses:
         EventManager eventManagerA;
 ``` 
 
+
+####EventManager B who will listen remotely to A
 ```java
 
         EventManager eventManagerB;
@@ -115,6 +131,9 @@ You want events that happen on A to be transmitted to B. Now A and B are on two 
 
 
 Let's setup our EventB service bus.
+
+
+####EventManager B Start up
 ```java
 
         EventManagerBuilder eventManagerBuilderB = new EventManagerBuilder();
@@ -124,6 +143,8 @@ Let's setup our EventB service bus.
 ```
 
 Create a service bundle and add event manager B to it.
+
+####EventManager B Start up 2
 ```java
         serviceBundle = serviceBundleBuilder().build(); //build service bundle
         serviceBundle.addServiceObject("eventManagerB", eventManagerBImpl);
@@ -132,6 +153,8 @@ Create a service bundle and add event manager B to it.
 
 Create a service queue client proxy to B and register for events.
 
+
+####EventManager B create service queue proxy and listen for an event foo.bar
 ```java
         eventManagerB = serviceBundle.createLocalProxy(EventManager.class, "eventManagerB"); 
         eventManagerB.register("foo.bar", event ->  body.set(event.body()));
@@ -144,6 +167,8 @@ which is a service that is easy to expose via WebSockets/REST for handing remote
 To make `EventRemoteReplicatorService` easy to use, we added a `EventBusRemoteReplicatorBuilder`.
 
 
+
+####Using EventRemoteReplicatorService via EventBusRemoteReplicatorBuilder
 ```java
 
         EventBusRemoteReplicatorBuilder replicatorBuilder = eventBusRemoteReplicatorBuilder();
@@ -155,6 +180,8 @@ To make `EventRemoteReplicatorService` easy to use, we added a `EventBusRemoteRe
 You can pass `EventBusRemoteReplicatorBuilder` a serviceServerBuilder or it will construct one.
 Notice above we call 
 
+
+####Telling EventRemoteReplicatorService which event bus to replicate to
 ```java
         replicatorBuilder.setEventManager(eventManagerB);
 
@@ -167,6 +194,8 @@ This connects the `eventManagerB` to the `EventRemoteReplicatorService` which is
 
 To connect A to B, we need a WebSocket QBit proxy client to the replication running in the B server. To do this we provided a utility builder class called `EventBusReplicationClientBuilder` as follows:
 
+
+####Creating an EventConnector that talks to the EventRemoteReplicatorService running on B
 ```java
         EventConnector replicatorClient;
         ...
@@ -181,6 +210,9 @@ To connect A to B, we need a WebSocket QBit proxy client to the replication runn
 Calls to the `replicatorClient` get sent to the remote replicator running in server B.
 
 Now we just wire the A event bus to call the replicatorClient.
+
+
+####Wiring up event bus A
 
 ```java
 
@@ -197,6 +229,8 @@ Now we just wire the A event bus to call the replicatorClient.
 
 Now we can listen on B running on another machine:
 
+
+####Listening on B
 ```java
 
         eventManagerB.register("foo.bar", event ->  handleEvent(event.body()));
@@ -204,11 +238,15 @@ Now we can listen on B running on another machine:
 
 And when events get sent to A, they are also sent to B.
 
+
+####Sending on A
 ```java
 
 
         eventManagerA.send("foo.bar", "hello");
 ```
+
+We just created a listener running on a remote server. 
 
 
 Here is a complete example:
