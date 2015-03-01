@@ -13,9 +13,9 @@ the proxy, the method calls never get sent.
 
 In practice this is not too difficult, because when you develop services in QBit there are some natural places to flush messages to queues and client proxies, i.e., you get notified that you are empty, idle or your limit has been reached then you might as well flush calls to your collaborators.
 
-One thing we added to QBIt is auto-flushing Queue senders. QBit divides up a `Queue` into `SendQueue` and `ReceiveQueue` and the uses this division to add batching of messages on to a queue. You use `Queue` as a factory object to create `SendQueue`s and `RecieveQueue`s. 
+One thing we added to QBIt is auto-flushing Queue senders. QBit divides up a `Queue` into `SendQueue` and `ReceiveQueue` and the uses this division to add batching of messages on to a queue. You use `Queue` as a factory object to create `SendQueue`s and `ReceiveQueue`s. 
 
-Here is an example.
+##Example Basic SendQueue no auto flush
 
 ####Basic Send Queue example
 
@@ -290,7 +290,6 @@ The big change from before is this:
 The above creates a `sendQueue`, which will be auto-flushed every 50 milliseconds. 
 
 This means we do not have to explicitly flush.
-
 
 
 
