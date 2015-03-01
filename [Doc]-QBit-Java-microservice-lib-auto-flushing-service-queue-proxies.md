@@ -289,8 +289,59 @@ The big change from before is this:
 
 The above creates a `sendQueue`, which will be auto-flushed every 50 milliseconds. 
 
-This means we do not have to explicitly flush.
+This means we do not have to explicitly flush like we did in the last example.
 
+##Using auto flushing service queue proxies
+
+To create a service queue proxy client that auto flushes, you use the `createProxyWithAutoFlush` method
+of the ServiceQueue.
+
+
+####Using createProxyWithAutoFlush method
+```java
+
+        TodoServiceClient todoServiceClient =
+                serviceQueue.createProxyWithAutoFlush(TodoServiceClient.class, 
+                                                      50, TimeUnit.MILLISECONDS);
+
+```
+
+The above method creates a proxy that will be flushed every 50 ms. The `createProxyWithAutoFlush` creates
+a proxy that in turn uses `queue.sendQueueWithAutoFlush` for the method sender queue. 
+
+
+####Complete example using ServiceQueue createProxyWithAutoFlush
+```java
+
+    @Test
+    public void testUsingProxyWithAutoFlush() {
+
+
+        /* Create a service that lives behind a ServiceQueue. */
+        ServiceQueue serviceQueue = serviceBuilder()
+                                    .setServiceAddress("/todo-service")
+                                    .setServiceObject(new TodoService())
+                                    .build();
+
+        serviceQueue.start().startCallBackHandler();
+
+        TodoServiceClient todoServiceClient =
+                serviceQueue.createProxyWithAutoFlush(TodoServiceClient.class, 50, TimeUnit.MILLISECONDS);
+
+        todoServiceClient.add(new TodoItem("foo", "foo", null));
+
+        AtomicReference<List<TodoItem>> items = new AtomicReference<>();
+        todoServiceClient.list(todoItems -> items.set(todoItems));
+
+        Sys.sleep(200);
+
+        ok = items.get()!=null || die();
+        ok = items.get().size() > 0 || die();
+        ok = items.get().get(0).getDescription().equals("foo") || die();
+
+    }
+
+```
 
 
 
