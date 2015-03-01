@@ -3,6 +3,13 @@ QBit has an event bus.
 It is useful for services to listen to events.
 Events are treated like method calls and that they can be handled by the same thread that handles the service method calls so modification of the state of the service is handled in one thread negating the need for complex thread management and synchronization.
 
+If you are new to QBit events please start here:
+
+* [QBit Event Bus more detailed example](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus-for-QBit-the-microservice-engine)
+* [QBit Microservice working with a private event bus](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-private-event-bus-for-inproc-microservices)
+* [QBit Java Microservice lib using your own interface to the event bus](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-strongly-typed-event-bus-proxies-for-QBit-Java-Microservice-lib).
+
+Then come back to this more advanced topic and for some background on the QBit event bus. 
 
 ## Remote events and event connectors
 QBit now has the ability to send events over a remote connection.
