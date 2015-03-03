@@ -46,9 +46,9 @@ In order to complete this example successfully you will need the following insta
 
 Now that your machine is all ready let's get started:
 - [Download ] (https://github.com/fadihub/inproc-microservice-qbit/archive/master.zip) and unzip the source repository for this guide, or clone it using Git:
-
-https://github.com/fadihub/inproc-microservice-qbit.git
-
+```bash
+git clone https://github.com/fadihub/inproc-microservice-qbit.git
+```
 
 Once this is done you can __test the service__, let's first explain the process:
 
