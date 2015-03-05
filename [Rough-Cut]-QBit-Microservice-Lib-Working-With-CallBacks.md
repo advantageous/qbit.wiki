@@ -112,7 +112,8 @@ from a ServiceQueue as follows:
 
         /** Create the client interface from the recommendationServiceQueue. */
         RecommendationServiceClient recommendationServiceClient =
-                recommendationServiceQueue.createProxy(RecommendationServiceClient.class);
+                                         recommendationServiceQueue
+                                         .createProxy(RecommendationServiceClient.class);
 
 
 ```
