@@ -619,8 +619,9 @@ The interesting part is what do we do if don't have the user loaded.
 ```java
 
 
-    public void recommend(final Callback<List<Recommendation>> recommendationsCallback,
-                          final String userName) {
+    public void recommend(
+           final Callback<List<Recommendation>> recommendationsCallback,
+           final String userName) {
 
 
         /** Look for user in users cache. */
