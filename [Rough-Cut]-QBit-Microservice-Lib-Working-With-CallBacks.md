@@ -70,8 +70,9 @@ that you prefer.
 public interface RecommendationServiceClient {
 
 
-    void recommend(final Callback<List<Recommendation>> recommendationsCallback,
-                          final String userName);
+    void recommend(
+               final Callback<List<Recommendation>> recommendationsCallback,
+               final String userName);
 }
 
 ```
@@ -110,7 +111,8 @@ from a ServiceQueue as follows:
 
         ServiceQueue recommendationServiceQueue = ...
 
-        /** Create the client interface from the recommendationServiceQueue. */
+        /** Create the client interface from the 
+                    recommendationServiceQueue. */
         RecommendationServiceClient recommendationServiceClient =
                                          recommendationServiceQueue
                                          .createProxy(RecommendationServiceClient.class);
