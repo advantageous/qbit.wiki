@@ -109,13 +109,14 @@ from a ServiceQueue as follows:
 ```java
 
 
-ServiceQueue recommendationServiceQueue = ...
+ServiceQueue recommendationServiceQueue = ...;
 
 /** Create the client interface from the 
                     recommendationServiceQueue. */
-RecommendationServiceClient recommendationServiceClient =
-                               recommendationServiceQueue
-                               .createProxy(RecommendationServiceClient.class);
+RecommendationServiceClient 
+         recommendationServiceClient =
+                   recommendationServiceQueue
+                   .createProxy(RecommendationServiceClient.class);
 
 
 ```
