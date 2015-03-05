@@ -576,8 +576,9 @@ Let's implement the second rule of queue club.
 public class RecommendationService {
 
 
-    public void recommend(final Callback<List<Recommendation>> recommendationsCallback,
-                          final String userName) {
+ public void recommend(
+         final Callback<List<Recommendation>> recommendationsCallback,
+         final String userName) {
 
 ```
 
