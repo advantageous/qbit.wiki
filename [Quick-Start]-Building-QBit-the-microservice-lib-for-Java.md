@@ -40,7 +40,7 @@ allprojects {
     apply plugin: 'maven'
     apply plugin: 'application'
 
-    version = '0.5.2-SNAPSHOT'
+    version = '0.6.1'
 }
 
 

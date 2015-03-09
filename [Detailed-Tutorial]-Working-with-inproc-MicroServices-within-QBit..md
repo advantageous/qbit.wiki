@@ -452,9 +452,9 @@ mainClassName = "io.advantageous.qbit.example.inproc.InProcExample"
 
 dependencies {
 
-    compile group: 'io.advantageous.qbit', name: 'qbit-vertx', version: '0.5.2-SNAPSHOT'
-    compile group: 'io.advantageous.qbit', name: 'qbit-boon', version: '0.5.2-SNAPSHOT'
-    compile group: 'io.advantageous.qbit', name: 'qbit-core', version: '0.5.2-SNAPSHOT'
+    compile group: 'io.advantageous.qbit', name: 'qbit-vertx', version: '0.6.1'
+    compile group: 'io.advantageous.qbit', name: 'qbit-boon', version: '0.6.1'
+    compile group: 'io.advantageous.qbit', name: 'qbit-core', version: '0.6.1'
 
     compile "org.slf4j:slf4j-api:[1.7,1.8)"
     compile 'ch.qos.logback:logback-classic:1.1.2'
