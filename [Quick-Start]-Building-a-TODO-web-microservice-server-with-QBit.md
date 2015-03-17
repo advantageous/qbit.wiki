@@ -173,7 +173,7 @@ curl -X POST -H "Content-Type: application/json" \
 http://localhost:8080/services/todo-service/todo 
 ```
 
-then visit __http://localhost:8080/services/todo-service/todo__ with your browser or:
+then visit __http://localhost:8080/services/todo-service/todo/__ with your browser or:
 
 ```bash 
 curl localhost:8080/services/todo-service/todo
