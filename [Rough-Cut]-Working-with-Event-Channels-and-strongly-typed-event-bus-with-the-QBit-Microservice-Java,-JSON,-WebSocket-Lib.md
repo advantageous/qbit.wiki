@@ -16,7 +16,7 @@ Channels are unlike classical Java listeners in that the channel is both the int
 
 A clear advantage to this strongly typed channel approach is you can use the IDE to quickly see who implements the methods of a Channel interface and then you get a list of all of your listeners. You can also see who calls the channel interface and then you get a list of all of your producers. When someone calls a channel interface or rather an implementation of a Channel interface, it is like they're calling each of the subscribers but of course the call is asynchronous.
 
-Does not make sense to call a channel method **onEvent** because and it looks weird when you call it from the sender. It also does not make sense to calling method something like **sendEvent**, because then it looks weird when you want implement it in the event receiver. We've come up with the naming **somethingHappened** like **rickSlept**, **carParked**, **buildingBurned**, **transactionCompleted**, etc. This does not look weird for the receiver which implements the interface or the sender that calls the channel.
+We found through trial and error that it does not make sense to call a channel method **onEvent** because it looks weird when you call it from the sender. It also does not make sense to calling a channel method something like **sendEvent**, because then it looks weird when you implement it in the event receiver. We've come up with the channel naming convention **somethingHappened** like **rickSlept**, **carParked**, **buildingBurned**, **transactionCompleted**, etc. This does not look weird for the receiver which implements the interface or the sender that calls the channel. Naming is hard, but when you get it right the code makes more sense. 
 
 
 ## QBit Event Bus quick review
