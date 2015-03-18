@@ -21,3 +21,251 @@ Does not make sense to call a channel method onEvent because and it looks weird 
 
 If you are new to QBit, fret not, here is some background information on the QBit Event Bus: [QBit Java MicroService Lib Event Bus](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus-for-QBit-the-microservice-engine) This one shows examples of using @OnEvent:
 [QBit Java MicroService Lib Event Bus using strongly typed interfaces](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-Event-Channels-and-strongly-typed-event-bus-with-the-QBit-Microservice-Java,-JSON,-WebSocket-Lib). What we were calling strongly typed event bus interface, we are now simply calling event channels. Progress was made as described above. [QBit event bus can be private per module](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-private-event-bus-for-inproc-microservices) or the shared system bus. [QBit Event busses can be replicated over WebSocket](https://github.com/advantageous/qbit/wiki/%5BDoc%5D-QBit-Java-microservice-lib-introducing-EventBus-replication-and-EventBus-connectors). We even have integration with [Consul to automatically cluster a QBit event bus](https://github.com/advantageous/qbit/wiki/%5BZ-Blog%5D-Using-Consul-from-QBit,-the-Java,-JSON,-WebSocket-and-REST-microservice-library,-for-health-monitoring,-clustering-and-service-discovery) and provide replication.
+
+
+## Example and test
+
+
+Much easier to explain things with code.
+
+#### unit test for this new feature
+```java
+
+public class BoonEventChannelTestAndOnEvent extends TimedTesting {
+
+    public  AtomicInteger eventCount = new AtomicInteger();
+
+
+```
+
+We define a new Service that sends messages. And then we defined some services that listen to Messages from the service that sends messages.
+
+####Event Channel
+```java
+    @EventChannel
+    interface MyChannelInterface {
+        void somethingHappened(int i, String foo);
+    }
+
+```
+
+The above is the event channel interface as you can see it takes a method called `somethingHappened` of course yours would take other types of methods like `transactionSuccessful` or `employeeHired` etc.
+The method name is the thing that happened, It is the event. The `@EventChannel` annotation can be passed a channel name, but if it is not pasty name then the name becomes the fully qualified class name of the interface.
+
+
+Next up we define the actual sender service. This service will use the channel to send events. Later will define three services that listen to the events from the above chance. Then we will evoke a method on the sender service and it will send a message over the bus that the three other methods are listening to.
+
+#### Sender Service implementation and interface
+
+```java
+
+    class MyServiceEventSender {
+
+        final MyChannelInterface channel;
+
+        MyServiceEventSender(MyChannelInterface channel) {
+            this.channel = channel;
+        }
+
+        public void someServiceMethod() {
+            channel.somethingHappened(1, "foo");
+        }
+    }
+
+    interface MyServiceInterface {
+
+        void someServiceMethod();
+    }
+
+```
+
+Notice that we pass the channel to the constructor.
+
+Now lets define two services that listen to this channel using the channel interface.
+
+
+#### Two services that are listeners by implementing the channel interface
+
+```java
+
+    class MyServiceEventReceiver implements MyChannelInterface{
+
+        @Override
+        public void somethingHappened(int i, String foo) {
+
+            eventCount.incrementAndGet();
+            System.out.println("MyServiceEventReceiver bar" + i + " foo " + foo);
+        }
+    }
+
+
+    class MyServiceEventReceiver2 implements MyChannelInterface{
+
+        @Override
+        public void somethingHappened(int i, String foo) {
+
+            eventCount.incrementAndGet();
+
+            System.out.println("MyServiceEventReceiver2 bar2" + i + " foo " + foo);
+
+        }
+    }
+```
+
+Now let us define a third service that listens. This time the service will listen with the @OnEvent annotation.
+
+
+#### Listening with @OnEvent annotation
+```java
+
+    class MyServiceEventReceiver3 {
+
+        @OnEvent("io.advantageous.qbit.events.impl.MyChannelInterface.somethingHappened")
+        public void onSomethingHappened(int i, String foo) {
+
+            eventCount.incrementAndGet();
+
+            System.out.println("MyServiceEventReceiver2 bar2" + i + " foo " + foo);
+
+        }
+    }
+
+```
+
+Notice that we are using the fully qualified class name plus the event method as the address.
+
+#### Now for our test, first wire up the services
+```java
+
+    @Test
+    public void test() throws Exception {
+
+        eventCount.set(0);
+
+        //Create the event bus and the channel
+        final EventManager eventManager = QBit.factory().systemEventManager();
+        final EventBusProxyCreator eventBusProxyCreator = QBit.factory().eventBusProxyCreator();
+        /* Create a channel. */
+        final MyChannelInterface channel = eventBusProxyCreator.createProxy(eventManager, MyChannelInterface.class);
+
+        //Sender service, impl, serviceQueue and client proxy.
+        /* Create the sender service. */
+        final MyServiceEventSender serviceSender = new MyServiceEventSender(channel);
+        /* Create the service queue for the sender. */
+        final ServiceQueue serviceSenderQueue = serviceBuilder().setServiceObject(serviceSender).build();
+        /* Create the client interface for the sender. */
+        final MyServiceInterface serverSenderClient = serviceSenderQueue.createProxyWithAutoFlush(
+                MyServiceInterface.class, 100, TimeUnit.MILLISECONDS);
+
+
+        //Create the receiver services.
+        final MyServiceEventReceiver receiverService = new MyServiceEventReceiver();
+        final MyServiceEventReceiver2 receiverService2 = new MyServiceEventReceiver2();
+        final MyServiceEventReceiver3 receiverService3 = new MyServiceEventReceiver3();
+        final ServiceQueue receiverServiceQueue = serviceBuilder().setServiceObject(receiverService).build();
+        final ServiceQueue receiverServiceQueue2 = serviceBuilder().setServiceObject(receiverService2).build();
+        final ServiceQueue receiverServiceQueue3 = serviceBuilder().setServiceObject(receiverService3).build();
+
+
+        /*Start the services. */
+        serviceSenderQueue.start();
+        receiverServiceQueue.start();
+        receiverServiceQueue2.start();
+        receiverServiceQueue3.start();
+
+
+```    
+
+The above is all wiring and would typically be done in a spring configuration file or a guice module or in some application builder class.
+
+Now we send the event and wait for all three listeners to get the message.
+
+#### Test
+```java
+
+        /* Now send a message with the client. */
+        serverSenderClient.someServiceMethod();
+
+
+        waitForTrigger(5, o -> eventCount.get() == 3);
+
+        assertEquals(3, eventCount.get());
+```
+
+If you read the original article regarding channels, the you may recall the employee HR system with events. Let's revisit that example and use this new style of event management.
+
+We have two channels, on like the old, and one like the new:
+
+#### Event Channels in HR Example
+
+```java
+
+    @EventChannel
+    interface SalaryChangedChannel {
+
+
+        void salaryChanged(Employee employee, int newSalary);
+
+    }
+
+
+    interface EmployeeEventManager {
+
+        @EventChannel(NEW_HIRE_CHANNEL)
+        void sendNewEmployee(Employee employee);
+
+
+
+    }
+```
+
+A channel name is just the name passed to the event channel annotation method unless an annotation is defined at the class level then the name becomes classChannelName + "." + methodChannel name. 
+
+This method defines the naming behavior of channel names.
+
+```java
+
+    public static String createChannelName(final String channelPrefix, final String classChannelNamePart, final String methodChannelNamePart) {
+
+
+        //If Channel prefix is null then just use class channel name and method channel name
+        if (channelPrefix == null) {
+
+            //If the class channel name is null just return the method channel name.
+            if (classChannelNamePart == null) {
+                return methodChannelNamePart;
+            } else {
+
+                //Channel name takes the form ${classChannelNamePart.methodChannelNamePart}
+                return Str.join('.', classChannelNamePart, methodChannelNamePart);
+            }
+        } else {
+            //If classChannelNamePart null then channel name takes the form ${channelPrefix.methodChannelNamePart}
+            if (classChannelNamePart == null) {
+                return Str.join('.', channelPrefix, methodChannelNamePart);
+            } else {
+                //Nothing was null so the channel name takes the form ${channelPrefix.classChannelNamePart.methodChannelNamePart}
+                return Str.join('.', channelPrefix, classChannelNamePart, methodChannelNamePart);
+            }
+        }
+    }
+
+```
+
+The interface level name is only captured if the interface is annotated which is defined by this internal method:
+
+```java
+
+    public static <T> String getClassEventChannelName(ClassMeta<T> classMeta, AnnotationData classAnnotation) {
+        //They could even use enum as we are getting a string value
+
+        String classEventBusName = classAnnotation != null
+                && classAnnotation.getValues().get("value") !=null ? classAnnotation.getValues().get("value").toString() : null;
+
+        if (Str.isEmpty(classEventBusName) && classAnnotation !=null) {
+            classEventBusName = classMeta.longName();
+        }
+        return classEventBusName;
+    }
+```
+
