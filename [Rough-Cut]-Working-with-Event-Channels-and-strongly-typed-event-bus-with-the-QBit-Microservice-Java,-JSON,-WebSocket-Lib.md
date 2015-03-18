@@ -194,6 +194,84 @@ Now we send the event and wait for all three listeners to get the message.
         assertEquals(3, eventCount.get());
 ```
 
+You can change the default names and the above test will still work
+
+####Changing event channel names
+
+```java
+    @EventChannel ("FOO")
+    interface MyChannelInterface {
+        void somethingHappened(int i, String foo);
+    }
+
+
+    class MyServiceEventReceiver3 {
+
+        
+        @OnEvent("FOO.somethingHappened")
+        public void onSomethingHappened(int i, String foo) {
+
+            eventCount.incrementAndGet();
+
+            System.out.println("MyServiceEventReceiver2 bar2" 
+               + i + " foo " + foo);
+
+        }
+    }
+
+```
+
+Nothing else in the example changed. You have the strongly typed aspect and you have 
+string addresses. Pie and cake and ice cream! Yummy!
+This is a good thing for integrating with the likes of JMS, ActiveMQ, RabbitMQ, 0MQ, and Kafka.
+
+
+This would also work.
+
+
+#### You can rename the channel as you see fit.
+```java
+
+    @EventChannel ("FOO")
+    static interface MyChannelInterface {
+
+        @EventChannel ("bam")
+        void somethingHappened(int i, String foo);
+    }
+
+    class MyServiceEventReceiver3 {
+
+        
+        @OnEvent("FOO.bam")
+        public void onSomethingHappened(int i, String foo) {
+
+            eventCount.incrementAndGet();
+
+            System.out.println("MyServiceEventReceiver2 bar2" 
+                 + i + " foo " + foo);
+
+        }
+    }
+
+```
+
+Keep in mind that none of the other classes had to change at all.
+
+### This one only works for OnEvent not the others
+```java
+
+
+    static interface MyChannelInterface {
+
+        @EventChannel ("FOO.bam")
+        void somethingHappened(int i, String foo);
+    }
+
+```
+
+If you are using the strongly typed channels, then you have to mark the class as @EventChannel so the above would still work for the @OnEvent listener but not the other service listeners. 
+
+
 ## Revisiting HR example
 
 If you read the [original article regarding channels](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-strongly-typed-event-bus-proxies-for-QBit-Java-Microservice-lib), the you may recall the employee HR system with events. Let's revisit that example and use this new style of event management.
