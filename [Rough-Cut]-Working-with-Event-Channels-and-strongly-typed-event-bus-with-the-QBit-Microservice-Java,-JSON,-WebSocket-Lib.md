@@ -1,3 +1,5 @@
+
+## Event channels are now strongly typed interface which are IDE friendly
 So I was on my way home from the city yesterday and me and my buddy discussed using command objects as event objects in an event bus so the type of the command object becomes the channel, mostly for clarity. The command objects would've been for the event objects. 
 
 We were trying to come up with a way to have a strongly typed event bus without passing around a lot of strings. I was arguing that the strings as addresses are common like JMS, RabbitMQ, HTTP URLs, WebsSocket URLS, etc. I like the idea of having a string as an address. But as my buddy argued, it just had a certain smell to it. We had events and **OnEvent** annotations sort of spread throughout the code base, and it was somewhat hard to see where events were sent form and sent to. 
