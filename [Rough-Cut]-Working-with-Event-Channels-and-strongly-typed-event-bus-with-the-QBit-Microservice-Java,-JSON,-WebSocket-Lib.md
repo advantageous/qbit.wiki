@@ -192,7 +192,9 @@ Now we send the event and wait for all three listeners to get the message.
         assertEquals(3, eventCount.get());
 ```
 
-If you read the original article regarding channels, the you may recall the employee HR system with events. Let's revisit that example and use this new style of event management.
+## Revisiting HR example
+
+If you read the [original article regarding channels](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-strongly-typed-event-bus-proxies-for-QBit-Java-Microservice-lib), the you may recall the employee HR system with events. Let's revisit that example and use this new style of event management.
 
 We have two channels, on like the old, and one like the new:
 
@@ -338,5 +340,4 @@ Then the we just change the payroll service to implement the channel (it was usi
         }
     }
 ```
-
 
