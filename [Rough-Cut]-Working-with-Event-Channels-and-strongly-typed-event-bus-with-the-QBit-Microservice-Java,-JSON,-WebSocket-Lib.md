@@ -269,3 +269,74 @@ The interface level name is only captured if the interface is annotated which is
     }
 ```
 
+Here is our EmployeeHiringService example revisited.
+
+#### EmployeeHiringService 
+
+```java
+
+    public static class EmployeeHiringService {
+
+        final EmployeeEventManager eventManager;
+        final SalaryChangedChannel salaryChangedChannel;
+
+        public EmployeeHiringService(final EmployeeEventManager employeeEventManager,
+                                     final SalaryChangedChannel salaryChangedChannel) {
+            this.eventManager = employeeEventManager;
+            this.salaryChangedChannel = salaryChangedChannel;
+        }
+
+
+        @QueueCallback(QueueCallbackType.EMPTY)
+        private void noMoreRequests() {
+
+
+            flushServiceProxy(salaryChangedChannel);
+            flushServiceProxy(eventManager);
+        }
+
+
+        @QueueCallback(QueueCallbackType.LIMIT)
+        private void hitLimitOfRequests() {
+
+            flushServiceProxy(salaryChangedChannel);
+            flushServiceProxy(eventManager);
+        }
+
+
+        public void hireEmployee(final Employee employee) {
+
+            int salary = 100;
+            System.out.printf("Hired employee %s\n", employee);
+
+            //Does stuff to hire employee
+
+
+            eventManager.sendNewEmployee(employee);
+            salaryChangedChannel.salaryChanged(employee, salary);
+
+
+        }
+
+    }
+
+```
+
+Then the we just change the payroll service to implement the channel (it was using the @OnEvent):
+
+#### Payroll Service 
+```java
+
+    public static class PayrollService implements SalaryChangedChannel{
+
+        @Override
+        public void salaryChanged(Employee employee, int newSalary) {
+            System.out.printf("DIRECT FROM CHANNEL SalaryChangedChannel Employee added 
+                    to payroll  %s %d %d\n",
+                    employee.getFirstName(), employee.getEmployeeId(), newSalary);
+
+        }
+    }
+```
+
+
