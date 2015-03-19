@@ -193,6 +193,7 @@ recommendationServiceClient.recommend(recommendations ->
 ```
 
 
+Here is the Recommendation object or Domain object.
 
 #### Recommendtion.java Listing
 
@@ -262,7 +263,7 @@ then finally flush the call:
         Sys.sleep(1000);
 ```
 
-Periodically, you need to tell QBit to flush what you have done so far. Every time you tell it to flush, you are sending all of the methods you called from the last time you flushed. There are ways to get QBit to auto-flush, which we will cover later.
+Periodically, you need to tell QBit to flush what you have done so far. Every time you tell it to flush, you are sending all of the methods you called from the last time you flushed. There are ways to get QBit to auto-flush, which will be covered later.
 When you use a QBit queue, you can specify a batch size. The bigger the batch the less time doing thread hand-off and less synchronizing queue internals across multiple threads. When the queue gets requests beyond this amount, it will batch them. You can also periodically, flush the methods when you feel its appropriate like after a related unit of work. This is microbatching and QBit supports it at its core. 
 Therefore periodically (unless you setup auto flush or a batch size of 1), you need to flush your method call queue.
 
@@ -423,5 +424,5 @@ Recommendations for: William
 
 ## Summary 
 
+This was a brief introduction to Callbacks and how to use them with QBit.
 You have just built and tested a simple recommendation engine with QBit, see you in the next tutorial!
-
