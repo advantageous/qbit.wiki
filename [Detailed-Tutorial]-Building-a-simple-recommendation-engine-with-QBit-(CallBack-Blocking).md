@@ -4,6 +4,7 @@ To really grasp QBit, one must grasp the concepts of a CallBack and queues. A Ca
 They are two rules for the Queue club:
 
 -Don't block
+
 -Use a callback if you are not ready, and continue handling stuff you are ready for
 
 
