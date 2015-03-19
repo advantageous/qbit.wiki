@@ -3,8 +3,8 @@
 To really grasp QBit, one must grasp the concepts of a CallBack and queues. A CallBack is a way to get an async response in QBit from a microservice. You call a service method and it calls you back.
 They are two rules for the Queue club:
 
--Don't block.
--Use a callback if you are not ready, and continue handling stuff you are ready for. 
+*Don't block.
+*Use a callback if you are not ready, and continue handling stuff you are ready for. 
 
 
 ## Building a simple recommendation engine with QBit - CallBack Blocking  
