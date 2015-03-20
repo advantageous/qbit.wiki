@@ -116,7 +116,7 @@ let's show how this is done; we added a CallBack to the `RecommendationService` 
 ```
 Now we are taking a callback and we can decide when we want to handle this recommendation request. We can do it right away if the user data is available in-memory or we can delay it.
 
-if the `User is found in memory call the callback right away for the `RecommendationService` in memory
+if the User is found in memory call the callback right away for the `RecommendationService` in memory
 
 ```java
 public void recommend(final Callback<List<Recommendation>> recommendationsCallback,
