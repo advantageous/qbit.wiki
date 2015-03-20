@@ -478,6 +478,6 @@ Recommendations for: William
 
 # Summary
 The two golden rules for the Queue club are as follows:
-The first rule - don't block. The second rule if you are not ready to handle events, use a callback and continue handling stuff you are ready for.
-In this example we followed theses very important rules and we showed how we fixed the [previous example ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-simple-recommendation-engine-with-QBit-(CallBack-Blocking)) where we had a blocking issue.
+The first rule - don't block. The second rule - if you are not ready to handle events, use a callback and continue handling stuff you are ready for.
+In this example we followed these very important rules and we showed how to fix the [previous example ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-simple-recommendation-engine-with-QBit-(CallBack-Blocking)) where we had a blocking issue.
 SO in this example you have built and tested the non blocking version of the recommendation engine with QBit, see you in the next tutorial!
