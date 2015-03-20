@@ -54,7 +54,7 @@ https://github.com/fadihub/worker-callback-nonblocking.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [[Detailed Tutorial] Building a simple recommendation engine with QBit - CallBack nonBlocking.  ]
+The process will be explained in more detail under [[Detailed Tutorial] Building a simple recommendation engine with QBit - CallBack nonBlocking.  ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-simple-recommendation-engine-with-QBit-(CallBack-nonBlocking))
 
 
 #### User.java Listing 
