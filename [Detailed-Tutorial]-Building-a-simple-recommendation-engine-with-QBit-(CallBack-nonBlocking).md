@@ -288,7 +288,7 @@ public class RecommendationService {
 }
 ```
 `UserDataService` manages editing, backup, syncing user data, keeps most users in-memory and also manages replicating and storing user data.
-When the user is not found in memory `UserDataService` will load that particular user and make it thread ready (runnable) then `Recommendation service will handle the callback from `UserDataService when the queue is empty, has started a new batch and when it has reached a batch limit; these are the best times to handle such callbacks. 
+When the user is not found in memory `UserDataService` will load that particular user and make it thread ready (runnable) then `RecommendationService` will handle the callback from `UserDataService` when the queue is empty, has started a new batch and when it has reached a batch limit; these are the best times to handle such callbacks. 
 
 #### UserDataService.java Listing 
 
