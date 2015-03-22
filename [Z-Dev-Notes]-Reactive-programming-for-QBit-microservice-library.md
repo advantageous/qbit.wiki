@@ -1,9 +1,9 @@
 I get a lot of questions about RxJava and QBit.
 The first thing that I always say is that you can use RxJava and QBit.
 
-I feel that RxJava is good a handling many calls to services, and coordinating the results.
+I feel that RxJava is good at handling many calls to services, and coordinating the results.
 
-The best description I heard about RxJava was what if you wanted to call ServiceA, ServiceB and you wanted to take what ServiceB returns and call ServiceC, but you need to return the results from ServiceA and ServiceC. This is a great example of the power of RxJava.
+The best description I heard about RxJava was what if you wanted to call ServiceA, ServiceB and you wanted to take what ServiceB returns and call ServiceC, but you need to return the results from ServiceA and ServiceC to a client. This is a great example of the power of RxJava.
 
 QBit is a microservice lib. It has a fast queue (100M to 200M messages a second), and it has a fast event bus that can be replicated to other nodes and can integrate with Consul to be clustered. It also has a fast JSON parser and support for HTTP calls over JSON (REST) using Spring MVC style annotations and WebSockets. 
 
@@ -12,11 +12,11 @@ I wanted a good way to do this in QBit.
 I have always rolled one-off solutions.
 RxJava is a great library, but I also wanted a QBit way to do things.
 
-Since QBit relies of Java 8, I can use what comes with Java 8 and backwards compatibility to Java 6 and Java 7 is not an issue. 
+Since QBit relies on Java 8, I can use what comes with Java 8 and backwards compatibility to Java 6 and Java 7 is not an issue. 
 
-Let's show an example, please note that this is from working code, but it is still in prototyping phase.
+Let's show an example, please note that this is from working code, but it is still in early phases.
 
-It will become part of QBit in short order. You can roll your own like I have been doing with Runnables and such and you can see examples of this. Or you can use RxJava. Or you can use this new feature (once I add it to QBit).
+It will become part of QBit in short order. You can roll your own like I have been doing with Runnables and such and you can see examples of this in the wiki. Or you can use RxJava. Or you can use this new feature (once I finish adding it to QBit, this is a preview).
 
 #### My pretend service
 ```java
