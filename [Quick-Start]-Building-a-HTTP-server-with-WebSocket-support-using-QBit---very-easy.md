@@ -10,7 +10,7 @@ This wiki will walk you through the process of building an HTTP server with WebS
 
 
 ## What you will build
-You will build a HTTP server with WebSocket support, and you will to test it you send a couple of text messages to it, When you run it you will be able to see the messages: 
+You will build a HTTP server with WebSocket support, and you will be able to test it by sending a couple of text messages to it, When you run it you will get the following: 
 
 ```javascript
 ECHO Hi mom
