@@ -1,11 +1,18 @@
 I get a lot of questions about RxJava and QBit.
 The first thing that I always say is that you can use RxJava and QBit.
 
+
 I feel that RxJava is good at handling many calls to services, and coordinating the results.
 
 The best description I heard about RxJava was what if you wanted to call ServiceA, ServiceB and you wanted to take what ServiceB returns and call ServiceC, but you need to return the results from ServiceA and ServiceC to a client. This is a great example of the power of RxJava.
 
-QBit is a microservice lib. It has a fast queue (100M to 200M messages a second), and it has a fast event bus that can be replicated to other nodes and can integrate with Consul to be clustered. It also has a fast JSON parser and support for HTTP calls over JSON (REST) using Spring MVC style annotations and WebSockets. 
+
+QBit is async from the ground up. This is there from the get go.
+QBit does not have a lot of utilities to coordinate complex calls to/from local and out of process services.
+QBit has a callback. The rest is up to you, rolling your own stuff or using a lib like RxJava.
+Until now....
+
+Before we begin: QBit is a microservices Java lib. It has a fast queue (100M to 200M messages a second), and it has a fast event bus that can be replicated to other nodes and can integrate with Consul to be clustered. It also has a fast JSON parser and support for HTTP calls over JSON (REST) using Spring MVC style annotations and WebSockets. 
 
 I have been on projects where I had to coordinate calls to more than one service.
 I wanted a good way to do this in QBit.
