@@ -62,7 +62,7 @@ and finally start the server up:
 
 This is it, you are done, very simple.
 
-In order to test it; send/receive messages to the WebSocket server we need a client. First create a HTTP client and its port number to 8080 by doing the following:
+In order to test it; send/receive messages to the WebSocket server we need a client. First to create, start a HTTP client, and set its port number to 8080 do the following:
 
 ```java
 /* Setup an httpClient. */
@@ -71,7 +71,7 @@ In order to test it; send/receive messages to the WebSocket server we need a cli
         httpClient.start();
 ```
 
-To add WebSocket support to it and enable it to send receive messages (open it) do the following:
+To add WebSocket support to it do the following:
 
 ```java
 /* Setup the client websocket. */
@@ -254,4 +254,4 @@ ECHO Hello World!
 
 
 # Summary
-As you can see building a WebSocket server is very simple with QBit. You have built and tested the a HTTP server with WebSocket support using QBit, see you in the next tutorial!
+As you can see building a WebSocket server is very simple with QBit. You have built and tested a HTTP server with WebSocket support using QBit, see you in the next tutorial!
