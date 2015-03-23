@@ -224,6 +224,95 @@ That last countdown triggers the runnable, which completes the job.
 
 
 ```
+
+Tried a few more things. Added builders so it was a little more clear what we were working with.
+
+```java
+        final AtomicReference<String> serviceAReturn = new AtomicReference<>();
+        final AtomicReference<String> serviceCReturn = new AtomicReference<>();
+
+
+        final CallbackBuilder callbackBuilder = reactor.callbackBuilder();
+
+        /* Register a coordinator that checks for return values from service A and C */
+        final CallbackCoordinator coordinator = reactor.coordinatorBuilder()
+                .setCoordinator(
+                        () -> {
+
+                                /* If service A and service C are done, then we are done.
+                                * Let the client know.
+                                */
+                            if (serviceAReturn.get() != null && serviceCReturn.get() != null) {
+                                sendResponseBackToClient(serviceAReturn.get(), serviceCReturn.get());
+                                return true;  //true means we are done
+                            }
+
+                            return false;
+                        })
+                .setTimeoutDuration(5)
+                .setTimeoutTimeUnit(TimeUnit.SECONDS)
+                .setTimeOutHandler(() -> {
+                    System.out.println("Coordinator timed out");
+                    sendTimeoutBackToClient();
+                })
+                .build();
+
+        final CountDownAsyncLatch latch = countDownLatch(2,
+                () -> {
+                    System.out.println("From Latch");
+                    coordinator.finished();
+                }
+        );
+
+
+          /* Create a callbackWithTimeout for service A to demonstrate
+            a callbackWithTimeout to show that it can be cancelled. */
+        final Callback<String> serviceACallback =
+                callbackBuilder
+                        .setCallback(String.class, returnValueFromA -> {
+
+                            serviceAReturn.set(returnValueFromA);
+                            latch.countDown();
+                        })
+                        .setOnTimeout(() -> {
+                                System.out.println("Service A timed out");
+                                sendTimeoutBackToClient();
+                                coordinator.cancel();
+                            })
+                        .setTimeoutDuration(4).setTimeoutTimeUnit(TimeUnit.SECONDS)
+                        .build();
+
+        /* Call service A using the serviceACallback. */
+        serviceA.serviceCall(serviceACallback, 1, " from main");
+
+        /* Create service C callback. */
+        final Callback<String> serviceCCallback =
+                callbackBuilder
+                    .setCallback(String.class, returnValueFromC -> {
+
+                        serviceCReturn.set(returnValueFromC);
+                        latch.countDown();
+                    })
+                    .setOnTimeout(() -> {
+                        System.out.println("Service C timed out");
+                        sendTimeoutBackToClient();
+                        coordinator.cancel();
+                    })
+                     .setTimeoutDuration(4).setTimeoutTimeUnit(TimeUnit.SECONDS)
+                     .build();
+
+
+
+        /* Call Service B, register a callback
+             which call service C on service b completion. */
+        serviceB.serviceCall(
+                reactor.callback(returnValue ->
+                                serviceC.serviceCall(serviceCCallback, 1,
+                                        " from " + returnValue)
+                ),
+                1, " from main");
+
+```
 More will be done. The early work seems to work really well. 
 
 
