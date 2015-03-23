@@ -59,53 +59,88 @@ The pretend service is nice in that it just waits as long as I tell it, and then
 
 ```java
 
+
         final PretendService serviceA = new PretendService("SERVICE A");
         final PretendService serviceB = new PretendService("SERVICE B");
         final PretendService serviceC = new PretendService("SERVICE C");
 
 
-        //Inside of Z Service
-        ....
+        //Inside Z Service method
         final AtomicReference<String> serviceAReturn = new AtomicReference<>();
         final AtomicReference<String> serviceCReturn = new AtomicReference<>();
 
-        final long startTime = Timer.timer().now();
 
-        /* Create a callback for service A to demonstrate
-            a callback to show that it can be cancelled. */
+        /* Create a callbackWithTimeout for service A to demonstrate
+            a callbackWithTimeout to show that it can be cancelled. */
         final AsyncFutureCallback<String> serviceACallback =
                 reactor.callback(String.class, serviceAReturn::set);
 
-        /* Call service A using the callback. */
+
+
+
+        /* Register a coordinator that checks for return values from service A and C */
+        final CallbackCoordinator coordinator = reactor.coordinateWithTimeout(() -> {
+
+            /* If service A and service C are done, then we are done.
+            * Let the client know.
+            */
+            if (serviceACallback.isDone() && serviceCReturn.get() != null) {
+                sendResponseBackToClient(serviceAReturn.get(), serviceCReturn.get());
+                return true;  //true means we are done
+            }
+
+            return false;
+
+        }, Timer.timer().now(), 5, TimeUnit.SECONDS, RunnableCallbackTest::sendTimeoutBackToClient);
+
+
+
+
+        /* Call service A using the A callbackWithTimeout. */
         serviceA.serviceCall(serviceACallback, 1, " from main");
+
+        /* Create service C callbackWithTimeout. */
+        final AsyncFutureCallback<String> serviceCCallback = reactor.callback(String.class,
+                returnValueFromC -> {
+                    serviceCReturn.set(returnValueFromC);
+                    handleReturnFromC(serviceAReturn, coordinator);
+                }
+        );
+
 
         /* Call Service B, register a callback
              which call service C on service b completion. */
         serviceB.serviceCall(
                 reactor.callback(returnValue ->
-                        serviceC.serviceCall(reactor.callback(serviceCReturn::set), 1, " from " + returnValue)
+                        serviceC.serviceCall(serviceCCallback, 1, " from " + returnValue)
                 ), 1, " from main");
 
 
-        /* Register a coordinator that checks for return values form service A and C */
-        reactor.coordinate(() -> {
-            
-            /* If service A and service C are done, then we are done. 
-            * Let the client know.
-            */
-            if (serviceAReturn.get()!=null && serviceCReturn.get()!=null) {
-                sendResponseBackToClient(serviceAReturn.get(), serviceCReturn.get());
-                return true;  //true means we are done
-            }
 
-            /* We are not done, so check to see if 4s elapsed, then signal we are done.*/
-            if ( Timer.timer().now() - startTime > 4000) {
-                sendTimeoutBackToClient();
-                serviceACallback.cancel(true);
-                return true; //true means we are done
-            }
-            return false; //keep going
-        });
+...
+...
+
+
+    private void sendTimeoutBackToClient() {
+
+        System.out.println("You have timed out");
+    }
+
+    private void sendResponseBackToClient(String a, String ab) {
+
+        System.out.println(a + "::" + ab);
+
+    }
+
+
+    public void handleReturnFromC(AtomicReference<String> serviceAReturn,
+                                         CallbackCoordinator coordinator) {
+
+        if (serviceAReturn.get()!=null) {
+            coordinator.finished();
+        }
+
+    }
 
 ```
 
