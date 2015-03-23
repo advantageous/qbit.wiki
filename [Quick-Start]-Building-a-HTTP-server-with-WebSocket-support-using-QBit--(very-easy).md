@@ -36,7 +36,7 @@ https://github.com/fadihub/echo-websocket.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [Detailed Tutorial] Building a HTTP server with WebSocket support using QBit - very easy.
+The process will be explained in more detail under [[Detailed Tutorial] Building a HTTP server with WebSocket support using QBit - very easy. ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-HTTP-server-with-WebSocket-support-using-QBit--(very-easy))
 
 
 
