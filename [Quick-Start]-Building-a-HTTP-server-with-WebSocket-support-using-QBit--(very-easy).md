@@ -188,4 +188,4 @@ ECHO Hello World!
 
 
 # Summary
-You have built and tested the a HTTP server with WebSocket support using QBit, see you in the next tutorial!
+You have built and tested a HTTP server with WebSocket support using QBit, see you in the next tutorial!
