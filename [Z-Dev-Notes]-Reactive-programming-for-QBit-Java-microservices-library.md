@@ -149,4 +149,81 @@ local variables that are captured by the lambda, we can handle the coordination 
 of one method call. This simplifies the code as we use regular imperative Java to do the coordination
 instead of tons of small callbacks. 
 
+
+One more version....
+This one has an async latch.
+This seems to be the cleanest yet.
+That last countdown triggers the runnable, which completes the job.
+
+```java
+        final AtomicReference<String> serviceAReturn = new AtomicReference<>();
+        final AtomicReference<String> serviceCReturn = new AtomicReference<>();
+
+
+
+
+
+        /* Register a coordinator that checks for return values from service A and C */
+        final CallbackCoordinator coordinator = reactor.coordinateWithTimeout(() -> {
+
+            /* If service A and service C are done, then we are done.
+            * Let the client know.
+            */
+            if (serviceAReturn.get()!=null && serviceCReturn.get() != null) {
+                sendResponseBackToClient(serviceAReturn.get(), serviceCReturn.get());
+                return true;  //true means we are done
+            }
+
+            return false;
+
+        }, Timer.timer().now(), 5, TimeUnit.SECONDS, RunnableCallbackTest::sendTimeoutBackToClient);
+
+
+
+
+        final CountDownAsyncLatch latch = countDownLatch(2,
+                () -> {
+
+                    System.out.println("From Latch");
+                    coordinator.finished();
+
+                }
+
+        );
+
+
+          /* Create a callbackWithTimeout for service A to demonstrate
+            a callbackWithTimeout to show that it can be cancelled. */
+        final AsyncFutureCallback<String> serviceACallback =
+                reactor.callback(String.class, (t) -> {
+                    serviceAReturn.set(t);
+                    latch.countDown();
+                });
+
+
+        /* Call service A using the A callbackWithTimeout. */
+        serviceA.serviceCall(serviceACallback, 1, " from main");
+
+        /* Create service C callbackWithTimeout. */
+        final AsyncFutureCallback<String> serviceCCallback = reactor.callback(String.class,
+                returnValueFromC -> {
+                    serviceCReturn.set(returnValueFromC);
+                    latch.countDown();
+                }
+        );
+
+
+        /* Call Service B, register a callback
+             which call service C on service b completion. */
+        serviceB.serviceCall(
+                reactor.callback(returnValue ->
+                        serviceC.serviceCall(serviceCCallback, 1,
+                                " from " + returnValue)
+                ),
+                1, " from main");
+
+
+```
 More will be done. The early work seems to work really well. 
+
+
