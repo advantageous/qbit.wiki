@@ -49,7 +49,7 @@ https://github.com/fadihub/qbit-with-spring-boot.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [Detailed Tutorial] Using QBit Microservice lib with Spring Boot.
+The process will be explained in more detail under [[Detailed Tutorial] Using QBit Microservice lib with Spring Boot. ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-QBit-Microservice-lib-with-Spring-Boot)
 
 #### Application.java Listing
 
