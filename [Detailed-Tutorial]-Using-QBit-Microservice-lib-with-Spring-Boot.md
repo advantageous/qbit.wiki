@@ -50,7 +50,7 @@ https://github.com/fadihub/qbit-with-spring-boot.git
 Once this is done you can __test the service__, let's first explain the process:
 
 
-First we define the Spring Boot Application. The `Application.java` file would declare the main method, along with the basic @Configuration.
+First we define the Spring Boot Application. The `Application.java` file would declare the main method, along with the basic Configurations.
 
 `@configuration` is used for java-based configuration.
 
@@ -525,6 +525,6 @@ then `gradle clean build` then `gradle run` and finally visit or curl __http://l
 
 
 # Summary
-Since QBit is working with Spring Boot as you can see we can do all sorts of thing with Spring like discover servers, we could also write an adapter so QBit can run inside of Spring MVC. This would not be hard. This example's  `DispatcherServlet` just uses the QBit support for adapting QBit to run inside of a servlet container.
+Since QBit is working with Spring Boot as you can see, we can do all sorts of things with Spring like discover servers, we could also write an adapter so QBit can run inside of Spring MVC. This would not be hard. This example's  `DispatcherServlet` just uses the QBit support for adapting QBit to run inside of a servlet container.
 If you are skilled with Spring, you could imagine creating lifecycle listeners and do a lot of the service discovery on the fly.
 You have built and tested a simple application using QBit and Spring Boot together, see you in the next tutorial!
