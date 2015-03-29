@@ -41,7 +41,7 @@ https://github.com/fadihub/event-bus-system-qbit.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [Detailed Tutorial] Using the Event Bus System with QBit (The Employee example) 
+The process will be explained in more detail under [[Detailed Tutorial] Using the Event Bus System with QBit (The Employee example)] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-QBit's-Event-Bus-System-(The-Employee-example))
 
 
 #### EmployeeEventExampleUsingSystemEventBus.java Listing
