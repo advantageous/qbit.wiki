@@ -13,7 +13,7 @@ This wiki will walk you through a simple "employee example" to demonstrate to yo
 
 You will build a simple "employee example" that includes four services; each service will handle the following situations: when a new employees is hired, add the employee to the payroll system, enroll the employee into the benefits system, and invite them to our community outreach program.
 
-In this example the first service will not know about the other services. And we can add more services in the future which can listen to events and participate in the new employee being hired. This will be great example to demonstrate to you how to use the event bus system with QBit. When you run this example you will get the following:
+In this example the first service will not know about the other services. And we can add more services in the future which can listen to events and participate in the new employee being hired. This will be great example to demonstrate to you how to use QBit's event bus system. When you run this example you will get the following:
 
 ```javascript
 Hired employee Employee{firstName='Rick', employeeId=1}
