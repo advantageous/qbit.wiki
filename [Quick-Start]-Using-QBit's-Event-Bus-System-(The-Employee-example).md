@@ -4,7 +4,7 @@ QBit has an event bus. The advantage of Using the event bus with QBit services i
 
 You can wire QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else.
 
-## Using the Event Bus System with QBit (The Employee example)
+## Using QBit's Event Bus System (The Employee example)
 
 This wiki will walk you through a simple "employee example" to demonstrate to you how to use QBit's event bus system.
 
