@@ -217,7 +217,7 @@ public class EmployeeEventExampleUsingSystemEventBus {
 
 ## Test The Service
 
-With your terminal `cd even-bus-system-qbit`
+With your terminal `cd event-bus-system-qbit`
 
 then `gradle clean build` then `gradle run` and you should get the following:
 
