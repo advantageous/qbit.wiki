@@ -42,7 +42,7 @@ https://github.com/fadihub/event-bus-system-qbit.git
 Once this is done you can __test the service__, let's first explain the process:
 
 As mentioned before this example has four services: __EmployeeHiringService__, __BenefitsService__, __VolunteerService__, __PayrollService__. These services are all inproc services. QBit supports WebSocket, HTTP and REST remote services as well, but for now, let's focus on inproc services. If you understand inproc then you will understand remote.
-All four services are doing some kind of work to a employee that looks like this:
+All four services are doing some kind of work to an employee that looks like this:
 
 ```java
   public Employee(String firstName, int employeeId) {
@@ -166,7 +166,7 @@ public @interface OnEvent {
 }
 ```
 
-So now we have all the services, remember The employee is the employee object from the __EmployeeHiringService__. Therefore To start things off, we need to get a client proxy to the EmployeeHiringService using the employeeHiringServiceQueue. But first lets wire all the four services into the QBit queuing apparatus.
+So now we have all the services, remember The employee is the employee object from the __EmployeeHiringService__. Therefore To start things off, we need to get a client proxy to the EmployeeHiringService using the __employeeHiringServiceQueue__. But first lets wire all the four services into the QBit queuing apparatus. Here the wiring process:
 
 Create the POJOs:
 
@@ -177,7 +177,7 @@ BenefitsService benefits = new BenefitsService();
 VolunteerService volunteering = new VolunteerService();
 ```
 
-Wire in __EmployeeHiringService__, __BenefitsService__, __VolunteerService__, __PayrollService__ into the QBit queuing apparatus.
+Wire in __EmployeeHiringService__, __BenefitsService__, __VolunteerService__, __PayrollService__ into QBit.
 
 ```java
 ServiceQueue employeeHiringServiceQueue = serviceBuilder()
@@ -422,7 +422,7 @@ Employee will be invited to the community outreach program Rick 1
 
 
 # Summary
-QBit has Java objects that might not know anything about the other services running in the same JVM but still be able to communicate via the event bus. We can keep adding stuff that keeps listening. 
+QBit has Java objects that might not know anything about the other services running in the same JVM but still be able to communicate via the event bus. We can keep adding stuff that keep listening. 
 
 You can have more than one event bus btw. An event bus is just another QBit service. It takes three lines of code to create a high-speed event bus. So each module could have its own event bus, and then use the system event bus to send messages between modules.
 You have built and tested "The Employee example" to learn about QBit's event bus system, see you in the next tutorial!
