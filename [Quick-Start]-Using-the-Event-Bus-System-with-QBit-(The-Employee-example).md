@@ -6,7 +6,7 @@ You can wire QBit Services into many event bus systems. This makes it easy to wi
 
 ## Using the Event Bus System with QBit (The Employee example)
 
-This wiki will walk you through a simple "employee example" to demonstrate to you how to use the event bus system with QBit.
+This wiki will walk you through a simple "employee example" to demonstrate to you how to use QBit's event bus system.
 
 
 ## What you will build
