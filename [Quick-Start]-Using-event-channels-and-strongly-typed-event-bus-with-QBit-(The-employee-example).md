@@ -39,7 +39,7 @@ https://github.com/fadihub/event-channels-qbit.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [Detailed Tutorial] Using event channels and strongly typed event bus with QBit (The employee example)
+The process will be explained in more detail under [[Detailed Tutorial] Using event channels and strongly typed event bus with QBit (The employee example) ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-event-channels-and-strongly-typed-event-bus-with-QBit-(The-employee-example))
 
 #### EmployeeEventExampleUsingChannelsToSendEvents.java Listing
 
