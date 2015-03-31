@@ -22,7 +22,7 @@ Calling the adderService async via a WebSocket proxy interface = 3
 Calling the adderService via the URI parameters = 4
 ```
 
-also you with your favorite browser you can visit __http://localhost:7000/services/adder-service/add/3/987__ to call the `adderService` and add the last two params, in this case you will get:
+also with your favorite browser you can visit __http://localhost:7000/services/adder-service/add/3/987__ to call the `adderService` and add the last two params, in this case you will get:
 
 ```javascript
 990
@@ -206,4 +206,4 @@ to add the last two params, in this case you will get:
 
 
 # Summary
-You have built and tested a simple Rest server and called its `adderService` remotely via WebSocket and via URI params, see you in the next tutorial!
+You have built and tested a simple Rest server and called an `adderService` remotely via WebSocket and via URI params, see you in the next tutorial!
