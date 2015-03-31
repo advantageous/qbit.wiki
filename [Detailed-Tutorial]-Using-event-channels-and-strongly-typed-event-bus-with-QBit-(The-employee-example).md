@@ -276,16 +276,16 @@ Now to test this example we need to wire up the services this is done as follows
 
 ```java
  /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+EventManager privateEventBus = QBit.factory().createEventManager();
 final EventBusProxyCreator eventBusProxyCreator =
                 QBit.factory().eventBusProxyCreator();
 
-        final EmployeeEventManager employeeEventManager =
+final EmployeeEventManager employeeEventManager =
                 eventBusProxyCreator.createProxy(privateEventBus, EmployeeEventManager.class);
 
-        final SalaryChangedChannel salaryChangedChannel = eventBusProxyCreator.createProxy(privateEventBus, SalaryChangedChannel.class);
+final SalaryChangedChannel salaryChangedChannel = eventBusProxyCreator.createProxy(privateEventBus, SalaryChangedChannel.class);
 ```
--Create a __EmployeeHiringService__ and pass the private event bus:
+-Create a __EmployeeHiringService__ and pass it the private event bus:
 
 ```java
 EmployeeHiringService employeeHiring = new EmployeeHiringService(employeeEventManager, salaryChangedChannel);
@@ -298,7 +298,7 @@ BenefitsService benefits = new BenefitsService();
 VolunteerService volunteering = new VolunteerService();
 ```
 
--Make the services QBit services by making service queues:
+-Make the services, QBit services by implementing service queues:
 
 ```java
 /* Create a service queue for this event bus. */
@@ -334,6 +334,7 @@ VolunteerService volunteering = new VolunteerService();
 ```
 
 -Start the QBit services:
+
 ```java
 privateEventBusServiceQueue.start();
 employeeHiringServiceQueue.start();
@@ -342,7 +343,7 @@ payrollServiceQueue.start();
 employeeBenefitsServiceQueue.start();
 ``` 
 
--Create the __EmployeeHiringServiceClient__ proxy so we can send a new employee to fire off the other services:
+-Create the __EmployeeHiringServiceClient__ proxy so we can hire a new employee to fire off the other services:
 
 ```java
 /** Now createWithWorkers the service proxy like before. */
@@ -357,11 +358,15 @@ employeeBenefitsServiceQueue.start();
         employeeHiringServiceClientProxy.hireEmployee(new Employee("Rick", 1));
 ```
 
--And finaly as explained in the [previous example ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-QBit's-Event-Bus-System-(The-Employee-example)) flush the proxy:
+-And finally flush the proxy:
 
 ```java
 flushServiceProxy(employeeHiringServiceClientProxy);
 ```
+
+Every so often, we have to flush calls to the client proxy.
+
+The client proxy will flush calls every time the queue batch size is met. So if the queue batch size was set to 5, then it would flush every five calls. But no matter, when you are done making calls, you should flush the calls.
 
 
 ##The full code Listing
