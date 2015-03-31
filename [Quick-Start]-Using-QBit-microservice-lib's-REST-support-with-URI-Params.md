@@ -14,7 +14,7 @@ This wiki will walk you through a simple example to demonstrate to you how you c
 
 ## What you will build
 
-You will use/call an `adderService` remotely via WebSocket and you will build a simple Rest server and call the `adderService` via URI params. when you run this example you will get the following:
+You will use/call an `AdderService` remotely via WebSocket and you will build a simple Rest server and call the `adderService` via URI params. when you run this example you will get the following:
 
 ```javascript
 Calling the adderService async via a WebSocket proxy interface = 3
@@ -22,7 +22,7 @@ Calling the adderService async via a WebSocket proxy interface = 3
 Calling the adderService via the URI parameters = 4
 ```
 
-also with your favorite browser you can visit __http://localhost:7000/services/adder-service/add/3/987__ to call the `adderService` and add the last two params, in this case you will get:
+also with your favorite browser you can visit __http://localhost:7000/services/adder-service/add/3/987__ to call the `AdderService` and add the last two params, in this case you will get:
 
 ```javascript
 990
@@ -47,7 +47,7 @@ https://github.com/fadihub/simple-rest-server-with-uri-params.git
 
 Once this is done you can __test the service__, let's first explain the process:
 
-The process will be explained in more detail under [[Detailed Tutorial] Using QBit microservice lib's REST support with URI Params ]
+The process will be explained in more detail under [[Detailed Tutorial] Using QBit microservice lib's REST support with URI Params ] (https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-QBit-microservice-lib's-REST-support-with-URI-Params)
 
 
 #### EmployeeEventExampleUsingChannelsToSendEvents.java Listing
@@ -206,4 +206,4 @@ to add the last two params, in this case you will get:
 
 
 # Summary
-You have called an `adderService` remotely via WebSocket and built/tested a simple Rest server and called an `adderService` via URI params, see you in the next tutorial!
+You have built/tested a simple Rest server, called an `AdderService` remotely via WebSocket and called an `AdderService` via URI params using QBit, see you in the next tutorial!
