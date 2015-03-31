@@ -14,7 +14,7 @@ This wiki will walk you through a simple example to demonstrate to you how you c
 
 ## What you will build
 
-You will use/call an `AdderService` remotely via WebSocket and you will build a simple Rest server and call the `adderService` via URI params. when you run this example you will get the following:
+You will build a simple Rest server, call an `AdderService` remotely via WebSocket, and call the `AdderService` via URI params. when you run this example you will get the following:
 
 ```javascript
 Calling the adderService async via a WebSocket proxy interface = 3
