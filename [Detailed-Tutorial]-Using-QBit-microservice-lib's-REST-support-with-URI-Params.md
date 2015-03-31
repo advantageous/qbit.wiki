@@ -95,9 +95,9 @@ QBitSystemManager systemManager = new QBitSystemManager();
         server.start();
 ```
 
-#### To call with WebSocket
+#### To call AdderService with WebSocket
 
-The create the proxy to enable calls to the `adderService`:
+Create the proxy using the client interface to enable WebSocket calls to the `AdderService`:
 
 ```java
 /* Create a proxy to the service. */
@@ -105,7 +105,7 @@ The create the proxy to enable calls to the `adderService`:
                 client.createProxy(AdderServiceClientInterface.class, "adder-service");
 ```
 
-To build QBit's client for WebSocket calls and start the client:
+Then build QBit's client for WebSocket calls and start the client:
 
 ```java
 final Client client = clientBuilder().setPort(7000).setRequestBatchSize(1).build();
@@ -128,7 +128,7 @@ Calling the adderService async via a WebSocket proxy interface = 3
 
 #### For REST call with URI params
 
-Create the http client and start it:
+Create a http client and start it:
 
 ```java
  HttpClient httpClient = httpClientBuilder()
@@ -138,7 +138,7 @@ Create the http client and start it:
         httpClient.start();
 ```
 
-Here we call a hard coded URI (`/services/adder-service/add/2/2`) using the httpclient and this will call the `AdderService` and add the params `2 + 2`:
+Here we get a hard coded URI (`/services/adder-service/add/2/2`) using the `httpClient` and this will call the `AdderService` and add the params `2 + 2`:
 
 ```java
 String results = httpClient
@@ -157,9 +157,7 @@ Calling the adderService via the URI parameters = 4
 This is it you can test the service now.
 
  
-
- 
-
+## Full code Listing
 
 #### EmployeeEventExampleUsingChannelsToSendEvents.java Listing
 
@@ -289,9 +287,6 @@ public class SimpleRestServerWithURIParamsMain {
 
     }
 
-
-
-
 }
 ```
 
@@ -308,7 +303,7 @@ Calling the adderService async via a WebSocket proxy interface = 3
 Calling the adderService via the URI parameters = 4
 ```
 
-You can also access the `adderService` when you visit __http://localhost:7000/services/adder-service/add/3/987__
+You can also access the `AdderService` when you visit __http://localhost:7000/services/adder-service/add/3/987__
 to add the last two params, in this case you will get:
 
 ```javascript
