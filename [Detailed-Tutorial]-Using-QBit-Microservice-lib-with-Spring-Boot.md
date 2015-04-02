@@ -185,7 +185,7 @@ wire in the helloService bean:
     private HelloService helloService;
 ```
 
-The main job of a 'DispatcherServlet` is to call a method when a browser requests the page, and to combine its results with the matching JSP file to make an html document. In this case once the the following url __http://localhost:8080/services/myapp/helloservice/hello__ is hit, `helloWorld()` method will be called:
+The main job of a `DispatcherServlet` is to call a method when a browser requests the page, and to combine its results with the matching JSP file to make an html document. In this case once the the following url __http://localhost:8080/services/myapp/helloservice/hello__ is hit, `helloWorld()` method will be called:
 
 ```java
 public static final String SERVICES_API_PROXY_URI_PREAMBLE = "/services/myapp/";
