@@ -21,7 +21,6 @@ You will build a very simple application using QBit and Spring Boot together, wh
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::        (v1.2.1.RELEASE)
 
-2015-03-24 13:03:53.825  INFO 62030 --- [           main] i.advantageous.qbit.example.Application  : Starting Application
 ........................
 ```
 Then with your favorite browser when you visit __http://localhost:8080/services/myapp/helloservice/hello__ you will get the following:
