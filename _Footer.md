@@ -6,6 +6,7 @@
 [Highly recommended consulting and training firm who specializes in microservices architecture and mobile development that are already very familiar with QBit and Vertx as well as iOS and Android - About Objects](http://www.aboutobjects.com/)
 
 [Java Microservices Architecture](http://www.mammatustech.com/java-microservices-architecture)
+
 [Microservice Service Discovery with Consul] (http://www.mammatustech.com/Microservice-Service-Discovery-with-Consul)
 
 [Reactive Microservices]
