@@ -1,6 +1,7 @@
 
 # QBit Restful Microservices
 Before we delve into QBit restful services, let's cover what we get from gradle's application plugin.
+In order to be a microservice, a service needs to run in a standalone process or a related group of standalone processes. 
 
 
 # Gradle application plugin
