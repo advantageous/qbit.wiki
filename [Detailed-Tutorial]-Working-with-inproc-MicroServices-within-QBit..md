@@ -422,6 +422,8 @@ This is just an example to show you how to use an in-proc service.
 
 The AtomicInteger was to demonstrate that this example is working, you would avoid AtomicInteger in your services.
 
+([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+
 
 #### build.gradle Listing
 
@@ -568,6 +570,9 @@ io.advantageous.qbit.service.impl.ServiceImpl$MethodCallLocal@5de8297b
 This lambda expression is the callback 1
 Todo{name='Call Mom', description='Give Mom a call'}
 ```
+
+([Java Microservices Consulting](http://www.mammatustech.com/java-microservices-consulting))
+
 
 ##Summary
 You have just built an inproc service within QBit and tested it, see you in the next tutorial! 
