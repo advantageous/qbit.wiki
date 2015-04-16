@@ -290,7 +290,7 @@ Notice we pass an instance of the PongService to the initServices of the service
 
 ##The third example a service that takes request param - adding two numbers pulled from the URL
 
-@RequestParam billow allows you to pull the requests params as arguments to the method. If we pass a URL like: http://localhost:9090/main/my/service/add?a=1&b=2. QBit will use 1 for argument `a` and 2 for argument `b`.
+@RequestParam bellow allows you to pull the requests params as arguments to the method. If we pass a URL like: http://localhost:9090/main/my/service/add?a=1&b=2. QBit will use 1 for argument `a` and 2 for argument `b`.
 
 ```java
 @RequestMapping("/my/service")
