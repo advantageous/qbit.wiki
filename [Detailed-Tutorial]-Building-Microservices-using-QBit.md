@@ -1,7 +1,7 @@
 ##Overview
 Microservices is now a very popular term. Microservices as of now has no solid definition but has certain aspects that are thematic to its applications. Many confuse microservices with SOA while in fact in many ways it is the opposite, For example SOA often embraces WSDL which is a very strongly typed and rigid way to define a service endpoint. On the other hand Microservices embrace JSON and tolerant readers with the idea that the interface may change a bit and it is nicer to allow some flexibility in what properties/fields make up a message. Microservices style is to recognize that the world is polyglot programming, and the easiest integration is around JSON, HTTP and other web standards like WebSocket.
 
-######Some of the Microservices characteristics:
+#####Some of the Microservices characteristics:
 -microservice approach is to create smaller services that are focused on a small business domain or crosscutting concern. They are small so they can be released more often and are written to be malleable. They are easier to write. They are easier to change.
 
 -The real drivers for Microservices Architecture are cloud/virtualization/OS containerization, EC2, proliferation of mobile devices, cheaper memory, more virtualization, more cores, SSD, trend towards fatter clients, 10 GBE, 100 GBE, etc.
@@ -16,7 +16,7 @@ Microservices is now a very popular term. Microservices as of now has no solid d
 
 -microservices use service discovery and service monitoring to recover from failure and to spread load across more nodes.
 
-######Key ways to indentify Microservices:
+#####Key ways to indentify Microservices:
 
 -Keys ways to identify Java Microservices
 
@@ -39,21 +39,21 @@ This wiki will walk trough the process of building simple microservices using QB
 ## What you will build
 In this wiki we will build four simple examples starting with the simplest to a slightly more complex so we can demonstrate to you how to build Microservices using QBit. As we mentioned before in order to be a microservice, a service needs to run in a standalone process or a related group of standalone processes. To do so, Gradle can be very useful.  
 
-Therefore on the first example we will cover how to use gradle's application plugin to build and run a simple hello world example, and how to use `distZip` to Create ZIP archive including libs and start scripts so you can run this example from the install directory.
+Therefore on the __first example__ we will cover how to use gradle's application plugin to build and run a simple hello world example, and how to use `distZip` to Create ZIP archive including libs and start scripts so you can run this example from the install directory.
 
 ```bash
 $ /opt/example/restful-qbit-1.0/bin/restful-qbit
 Hello World!
 ```
 
-On the second example we will build a simple Restfull microservice that responds with `pong` when we send it a ping request as follows:
+On the __second example__ we will build a simple Restfull microservice that responds with `pong` when we send it a ping request as follows:
 
 ```javascript
 $ curl http://localhost:9090/services/pongservice/ping
 "pong"
 ```
 
-On the third example we will add a service that take request params, pull the requests params as arguments to the method, in this case the method will be adding two numbers that are pulled from the URL.
+On the __third example__ we will add a service that take request params, pull the requests params as arguments to the method, in this case the method will be adding two numbers that are pulled from the URL.
 When we load the following URL:
 
 ```bash
@@ -76,7 +76,7 @@ we get:
 7
 ```
 
-On the fourth example we will build a Restful example that is slightly more complex then the previous; you can add departments and employees to the departments, then you can access the employees/departments with a Restful request:
+On the __fourth example__ we will build a Restful example that is slightly more complex then the previous; you can add departments and employees to the departments, then you can access the employees/departments with a Restful request:
 
 add a department:
 ```bash
