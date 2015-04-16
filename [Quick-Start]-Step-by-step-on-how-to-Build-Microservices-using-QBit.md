@@ -10,7 +10,7 @@ Some of the Microservices characteristics:
 
 -Microservices are not stateless. Microservices should own their data.
 
-- With Microservices you should be able to exercise your service API via curl and have it return JSON.
+-With Microservices you should be able to exercise your service API via curl and have it return JSON.
 
 -Microservices uses an async model and shouldn't be making blocking calls.
 
@@ -18,11 +18,16 @@ Some of the Microservices characteristics:
 
 ####Key ways to indentify Microservices:
 -Keys ways to identify Java Microservices
+
 -You don’t use an EAR or WAR files
+
 -Your services have main methods
+
 -You don’t auto-deploy java components, you auto-deploy AMI images or docker containers
+
 -You use a fatjar that is runnable as a process (or sharded services)
 Or you use gradle distZip or distTar
+
 -Your code is non-blocking. If you have to use a blocking API for integration, you do it from a non-blocking worker pool. 
 
 ## Step by step on how to Build Microservices using QBit.
