@@ -1,4 +1,4 @@
-##overview
+##Overview
 Microservices is now a very popular term. Microservices as of now has no solid definition but has certain aspects that are thematic to its applications. Many confuse microservices with SOA while in fact in many ways it is the opposite, For example SOA often embraces WSDL which is a very strongly typed and rigid way to define a service endpoint. WSDL and XML schema takes all of the X out of XML. On the other hand Microservices embrace JSON and tolerant readers with the idea that the interface may change a bit and it is nicer to allow some flexibility in what properties/fields make up a message. Microservices style is to recognize that the world is polyglot programming, and the easiest integration is around JSON, HTTP and other web standards like WebSocket.
 
 Some of the Microservices characteristics:
@@ -16,7 +16,7 @@ Some of the Microservices characteristics:
 
 -microservices use service discovery and service monitoring to recover from failure and to spread load across more nodes.
 
-####Key ways to indentify Microservices:
+######Key ways to indentify Microservices:
 -Keys ways to identify Java Microservices
 
 -You don’t use an EAR or WAR files
@@ -36,7 +36,7 @@ This wiki will walk trough the process of building simple microservices using QB
 
 
 ## What you will build
-In this ewki we will build four simple examples starting from the simplest to a slightly more complex so we can demonstrate to you how to build Microservices with QBit. As we mentioned before in order to be a microservice, a service needs to run in a standalone process or a related group of standalone processes. To do so, Gradle can be very easy to use.  
+In this wiki we will build four simple examples starting with the simplest to a slightly more complex so we can demonstrate to you how to build Microservices using QBit. As we mentioned before in order to be a microservice, a service needs to run in a standalone process or a related group of standalone processes. To do so, Gradle can be very useful.  
 
 Therefore on the first example we will cover how to use gradle's application plugin to build and run a simple hello world example, and how to use `distZip` to Create ZIP archive including libs and start scripts so you can run this example from the install directory.
 
@@ -75,7 +75,7 @@ we get:
 7
 ```
 
-On the fourth example we will build a Restfull example that is slightly more complex then the previous; you can add departments and employees to any department, then you can access the employees/departments with a Restful request:
+On the fourth example we will build a Restful example that is slightly more complex then the previous; you can add departments and employees to the departments, then you can access the employees/departments with a Restful request:
 
 add a department:
 ```bash
@@ -89,7 +89,7 @@ curl -H "Content-Type: application/json" -X POST /
 http://localhost:9090/main/dir/department/employee/?departmentId=1          
 ```
 
- To list the employee:
+To list the employee:
 ```bash
 $ curl http://localhost:9090/main/dir/employee/1
 
