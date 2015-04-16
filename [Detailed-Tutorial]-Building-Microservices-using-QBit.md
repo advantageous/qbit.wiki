@@ -31,7 +31,7 @@ Or you use gradle distZip or distTar
 
 -Your code is non-blocking. If you have to use a blocking API for integration, you do it from a non-blocking worker pool. 
 
-## Step by step on how to Build Microservices using QBit.
+## Building Microservices using QBit.
 This wiki will walk trough the process of building simple microservices using QBit in baby steps.  
 
 
