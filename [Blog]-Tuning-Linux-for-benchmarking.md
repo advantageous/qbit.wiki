@@ -67,4 +67,6 @@ rhightower      soft   nofile 200000
 $ sudo nano  /etc/security/limits.conf
 ```
 
+Follow this guide for tuning network parameters.
 
+(Linux Host tuning)[https://fasterdata.es.net/host-tuning/linux/]
