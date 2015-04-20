@@ -59,8 +59,8 @@ Add the following to limits.conf.
 
 
 ```bash
-rhightower      hard   nofile 2000000
-rhightower      soft   nofile 2000000
+rhightower      hard   nofile 200000
+rhightower      soft   nofile 200000
 ```
 
 ```bash
