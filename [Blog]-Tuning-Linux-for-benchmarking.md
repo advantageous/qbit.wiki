@@ -59,8 +59,8 @@ Add the following to limits.conf.
 
 
 ```bash
-rhightower      hard   nofile 200000
-rhightower      soft   nofile 200000
+rhightower      hard   nofile 1000000
+rhightower      soft   nofile 1000000
 ```
 
 ```bash
@@ -69,4 +69,4 @@ $ sudo nano  /etc/security/limits.conf
 
 Follow this guide for tuning network parameters.
 
-(Linux Host tuning)[https://fasterdata.es.net/host-tuning/linux/]
+[Linux Host tuning](https://fasterdata.es.net/host-tuning/linux/)
