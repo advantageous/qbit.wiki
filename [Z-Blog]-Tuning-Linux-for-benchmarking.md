@@ -76,7 +76,7 @@ Follow this guide for tuning network parameters.
 
 Ideas adapted from:
 [TCP Tuning](http://kaivanov.blogspot.com/2010/09/linux-tcp-tuning.html?m=1)
-and [Linux TPCIP Tuning](http://www.lognormal.com/blog/2012/09/27/linux-tcpip-tuning/) and [TIME_WAIT and port reuse](http://blog.davidvassallo.me/2010/07/13/time_wait-and-port-reuse/)
+and [Linux TPCIP Tuning](http://www.lognormal.com/blog/2012/09/27/linux-tcpip-tuning/) and [TIME_WAIT and port reuse](http://blog.davidvassallo.me/2010/07/13/time_wait-and-port-reuse/) and [Linux Networking Tuning](http://www.nateware.com/linux-network-tuning-for-2013.html#.VTdW5IcUrFJ).
 
 Edit `/etc/sysctl.conf` file.
 Reload with `sysctl -p`.
@@ -147,3 +147,5 @@ Related to the above is the sysctl setting ```net.ipv4.tcp_slow_start_after_idle
 ```bash
 net.ipv4.tcp_slow_start_after_idle=0
 ```
+
+
