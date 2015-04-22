@@ -217,7 +217,7 @@ http://www.nateware.com/linux-network-tuning-for-2013.html#.VTdagocUr8u
 Sometimes you get server instance without knowing what you got.
 It happens.
 
-#### checking CPU strength
+#### checking server strength
 ``` bash
 more /proc/cpuinfo
 processor	: 0
@@ -231,3 +231,12 @@ cpu MHz		: 1999.832
 cache size	: 20480 KB
 cpu cores	: 8
 ```
+
+So this is a 2012 processor. Must have been a sale at ebay.
+https://cpubenchmark.net/cpu.php?cpu=Intel+Xeon+E5-2650+%40+2.00GHz&id=1218&cpuCount=2
+http://ark.intel.com/products/64590/Intel-Xeon-Processor-E5-2650-20M-Cache-2_00-GHz-8_00-GTs-Intel-QPI
+
+Ok. At least if I decide to do some benchmarking in EC2, I can sort of pick what size EC2 instance I am going to use. This box has 32 CPUs. CPU should not be an issue with this app, but if it is we can split it up. 
+
+
+
