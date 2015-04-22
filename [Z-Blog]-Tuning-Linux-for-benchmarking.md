@@ -211,3 +211,23 @@ net.ipv4.conf.all.log_martians = 1
 ```
 
 http://www.nateware.com/linux-network-tuning-for-2013.html#.VTdagocUr8u
+
+#### baselining linux server
+
+Sometimes you get server instance without knowing what you got.
+It happens.
+
+#### checking CPU strength
+``` bash
+more /proc/cpuinfo
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 45
+model name	: Intel(R) Xeon(R) CPU E5-2650 0 @ 2.00GHz
+stepping	: 7
+microcode	: 0x70d
+cpu MHz		: 1999.832
+cache size	: 20480 KB
+cpu cores	: 8
+```
