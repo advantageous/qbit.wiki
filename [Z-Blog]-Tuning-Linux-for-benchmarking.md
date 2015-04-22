@@ -76,7 +76,7 @@ Follow this guide for tuning network parameters.
 
 Ideas adapted from:
 [TCP Tuning](http://kaivanov.blogspot.com/2010/09/linux-tcp-tuning.html?m=1)
-and [Linux TPCIP Tuning](http://www.lognormal.com/blog/2012/09/27/linux-tcpip-tuning/)
+and [Linux TPCIP Tuning](http://www.lognormal.com/blog/2012/09/27/linux-tcpip-tuning/) and [TIME_WAIT and port reuse](http://blog.davidvassallo.me/2010/07/13/time_wait-and-port-reuse/)
 
 Edit `/etc/sysctl.conf` file.
 Reload with `sysctl -p`.
