@@ -59,8 +59,8 @@ Add the following to limits.conf.
 
 
 ```bash
-rhightower      hard   nofile 1000000
-rhightower      soft   nofile 1000000
+*      hard   nofile 1000000
+*      soft   nofile 1000000
 ```
 
 ```bash
@@ -70,3 +70,38 @@ $ sudo nano  /etc/security/limits.conf
 Follow this guide for tuning network parameters.
 
 [Linux Host tuning](https://fasterdata.es.net/host-tuning/linux/)
+
+
+#### TCP Tuning
+
+Ideas adapted from:
+[TCP Tuning](http://kaivanov.blogspot.com/2010/09/linux-tcp-tuning.html?m=1)
+
+Edit `/etc/sysctl.conf` file.
+Reload with `sysctl -p`.
+
+
+We are going to crank up the min buffers, max buffers. 
+**16MB for 1GE, and 32M or 54M for 10GE**
+
+
+Next we will increase the NIC (network card) interface queue. If the RTT is more than 50 ms, a value of 5,000-10,000 is recommended. 
+
+To increase txqueuelen, do the following:
+
+```bash
+```
+
+
+TCP_FIN_TIMEOUT - elapsed time before TCP/IP can release a closed connection, and frees its resources.
+Smaller TCP_FIN_TIMEOUT means TCP/IP can release closed connection resources faster (like the port). 
+TCP_KEEPALIVE_INTERVAL - wait time between isAlive interval probes
+TCP_KEEPALIVE_PROBES - number of probes before timing out
+TCP_TW_RECYCLE - Turn on fast recycling of TIME_WAIT sockets (closed waiting to be reused)
+TCP_TW_REUSE - Safer version of TCP_TW_RECYCLE, good for short connections (server behind a load balancer)
+
+Setting 'sysctl net.ipv4.tcp_available_congestion_control', use Cubic which is the default use this or htcp. 
+
+
+Find more tuning ideas at ip-sysctl.txt, which is part of the Linux distribution.
+
