@@ -93,12 +93,12 @@ To increase txqueuelen, do the following:
 ```
 
 
-TCP_FIN_TIMEOUT - elapsed time before TCP/IP can release a closed connection, and frees its resources.
-Smaller TCP_FIN_TIMEOUT means TCP/IP can release closed connection resources faster (like the port). 
-TCP_KEEPALIVE_INTERVAL - wait time between isAlive interval probes
-TCP_KEEPALIVE_PROBES - number of probes before timing out
-TCP_TW_RECYCLE - Turn on fast recycling of TIME_WAIT sockets (closed waiting to be reused)
-TCP_TW_REUSE - Safer version of TCP_TW_RECYCLE, good for short connections (server behind a load balancer)
+* TCP_FIN_TIMEOUT - elapsed time before TCP/IP can release a closed connection, and frees its resources.
+* Smaller TCP_FIN_TIMEOUT means TCP/IP can release closed connection resources faster (like the port). 
+* TCP_KEEPALIVE_INTERVAL - wait time between isAlive interval probes
+* TCP_KEEPALIVE_PROBES - number of probes before timing out
+* TCP_TW_RECYCLE - Turn on fast recycling of TIME_WAIT sockets (closed waiting to be reused)
+* TCP_TW_REUSE - Safer version of TCP_TW_RECYCLE, good for short connections (server behind a load balancer)
 
 Setting 'sysctl net.ipv4.tcp_available_congestion_control', use Cubic which is the default use this or htcp. 
 
