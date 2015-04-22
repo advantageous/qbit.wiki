@@ -44,3 +44,6 @@ ulimit -S -u unlimited
 limit maxfiles 165536 165536
 limit maxproc 2048 2048
 ```
+
+With this setup, I was able to get a qbit http client to make 215,924 HTTP calls per second (for a while) to a qbit HTTP server on OSX. OSX is NetBSD so it is just a matter of finding the right knobs.
+215,924 HTTP per second on OSX.
