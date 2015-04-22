@@ -38,3 +38,9 @@ ulimit -S -n 100000
 ulimit -S -u unlimited
 ```
 
+
+#### /etc/launchd.conf
+```bash
+limit maxfiles 165536 165536
+limit maxproc 2048 2048
+```
