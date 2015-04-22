@@ -76,6 +76,7 @@ Follow this guide for tuning network parameters.
 
 Ideas adapted from:
 [TCP Tuning](http://kaivanov.blogspot.com/2010/09/linux-tcp-tuning.html?m=1)
+and [Linux TPCIP Tuning](http://www.lognormal.com/blog/2012/09/27/linux-tcpip-tuning/)
 
 Edit `/etc/sysctl.conf` file.
 Reload with `sysctl -p`.
@@ -105,3 +106,44 @@ Setting 'sysctl net.ipv4.tcp_available_congestion_control', use Cubic which is t
 
 Find more tuning ideas at ip-sysctl.txt, which is part of the Linux distribution.
 
+#### Ephemeral Ports
+
+Especially when you are running wrk on a client, use ephemeral ports available to your application. 
+Default ephemeral port range is 32768 to 61000. This can be increased. 
+Since the ports will be reused, we will have 47,535 of them. 
+
+#### /etc/sysctl.d/
+
+```bash
+net.ipv4.ip_local_port_range = 18000    65535
+
+```
+
+#### TIME_WAIT state
+
+Connection stays in the TIME_WAIT state for twice msl. 
+Default msl is 60 seconds, thus TIME_WAIT timeout value at 2 minutes. 
+Since we are going to be benchmarking with wrk, we want to spare our ports.
+
+
+```bash
+net.ipv4.netfilter.ip_conntrack_tcp_timeout_time_wait = 1
+```
+
+
+#### nf_conntrack_tcp_timeout_established
+
+The established connection timeout ESTABLISHED state, and a connection should get out of this state when a FIN packet goes through in either direction.  nf_conntrack_tcp_timeout_established is 432000 seconds by default. We don't want to lose connections and ports that were never able to do the three way hang shake. We are benchmarking, losing enough ports and resources could be bad.
+
+```bash
+net.netfilter.nf_conntrack_tcp_timeout_established=60
+```
+
+
+#### Window size after idle
+
+Related to the above is the sysctl setting ```net.ipv4.tcp_slow_start_after_idle```. 
+
+```bash
+net.ipv4.tcp_slow_start_after_idle=0
+```
