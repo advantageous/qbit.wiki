@@ -316,5 +316,14 @@ $ /opt/vertx/vert.x-2.1.5/bin/vertx  run  server.js -instances 16
 Client
 ```bash
 $ wrk -c 20000 -d 10s http://10.5.99.62:9090/ --timeout 1000s -t 20
+Running 10s test @ http://10.5.99.62:9090/
+  20 threads and 20000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   104.42ms  617.70ms   6.06s    97.13%
+    Req/Sec    12.57k    11.13k   79.82k    89.77%
+  2507087 requests in 10.10s, 121.94MB read
+  Socket errors: connect 0, read 542, write 0, timeout 0
+Requests/sec: 248,333.64
+Transfer/sec:     12.08MB
 ```
 
