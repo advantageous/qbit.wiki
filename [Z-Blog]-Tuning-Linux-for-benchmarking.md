@@ -239,4 +239,43 @@ http://ark.intel.com/products/64590/Intel-Xeon-Processor-E5-2650-20M-Cache-2_00-
 Ok. At least if I decide to do some benchmarking in EC2, I can sort of pick what size EC2 instance I am going to use. This box has 32 CPUs. CPU should not be an issue with this app, but if it is we can split it up. 
 
 
+#### Baselining performance.
 
+I like to make sure that I have things setup properly.
+I have custom HTTP code both client and server, but I like to make sure that I have a decent OS setup before I waste too much time tweaking my code.
+
+I do this with wrk and nginx.
+
+I install Nginx on the box that is going to be the server.
+I install wrk on the client box.
+
+
+```bash
+$ wrk -c 20000 -d 10s http://10.5.99.62/index.html --timeout 1000s -t 12
+Running 10s test @ http://10.5.99.62/index.html
+  12 threads and 20000 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    85.74ms  330.97ms   6.40s    98.01%
+    Req/Sec    11.26k     4.50k   50.62k    77.00%
+  1345589 requests in 10.05s, 1.04GB read
+  Socket errors: connect 0, read 74, write 0, timeout 0
+Requests/sec: 133925.85
+Transfer/sec:    105.62MB
+```
+
+
+I changed the nginx worker pool to use 16 processors since we have 32 to use. 
+
+```bash
+
+/etc/nginx$ cat nginx.conf 
+user www-data;
+worker_processes 16;
+pid /run/nginx.pid;
+
+events {
+	worker_connections 768;
+	# multi_accept on;
+}
+
+```
