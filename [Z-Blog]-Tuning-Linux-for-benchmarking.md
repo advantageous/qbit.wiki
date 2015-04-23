@@ -279,3 +279,17 @@ events {
 }
 
 ```
+
+#### Next up Vertx install
+
+Install Java on Ubuntu.
+
+
+https://www.digitalocean.com/community/tutorials/how-to-install-java-on-ubuntu-with-apt-get
+
+
+Install Vertx
+
+
+http://vertx.io/install.html
+
