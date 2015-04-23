@@ -293,3 +293,28 @@ Install Vertx
 
 http://vertx.io/install.html
 
+#### Running vertx standalone
+
+```bash
+$ cat server.js
+var vertx = require('vertx');
+
+vertx.createHttpServer().requestHandler(function(req) {
+  req.response.end("Hello World!");
+}).listen(9090);
+
+
+
+```
+
+```bash
+
+$ /opt/vertx/vert.x-2.1.5/bin/vertx  run  server.js -instances 16
+
+```
+
+Client
+```bash
+$ wrk -c 20000 -d 10s http://10.5.99.62:9090/ --timeout 1000s -t 20
+```
+
