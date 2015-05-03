@@ -10,6 +10,10 @@
 
 [Microservice Service Discovery with Consul] (http://www.mammatustech.com/Microservice-Service-Discovery-with-Consul)
 
+[Microservices Service Discovery Tutorial with Consul](http://www.mammatustech.com/consul-service-discovery-and-health-for-microservices-architecture-tutorial)
+
+
+
 [Reactive Microservices]
 (http://www.mammatustech.com/reactive-microservices)
 
