@@ -125,3 +125,7 @@ Now when I read and re-read the docs, they will more sense.
 Now I changed 0.1 to 1.0 and let it run for a while and I get this nice flat line. 
 
 ![graphite4](https://docs.google.com/drawings/d/1PdTycbbta5Ttoi1cVb8up2d9sJpZPuUcDFX2zSN5qk0/pub?w=496&h=344)
+
+I added a gauge.
+
+![gauge](https://docs.google.com/drawings/d/1Odg-3NSSXInXV04fyyXC7_oIBZfR4ZOqQuEHRyCbx1U/pub?w=461&h=297)
