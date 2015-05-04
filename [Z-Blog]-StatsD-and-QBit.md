@@ -209,7 +209,7 @@ s: a mathematical set.
 ms: time span. 
 
 #### Count
-The counts adds up values that StatsD receives for a metric within the flush interval and sends the total value. 
+The counts adds up values that StatsD receives for a metric within the flush interval and sends the total value. StatsD will collect all of the data it receives during its ten second flush interval and add them together to send a single value for that time frame. 
 
 #### Gauge
 The gauge tells the current level of something, like memory used or #number of threads being used, etc.
