@@ -86,6 +86,8 @@ $ docker inspect --format '{{ .NetworkSettings.IPAddress }}' 9183f205a3aa
 
 #### To start with let's try out the Java client.
 
+The Java client is based on the reference Java client from the etsy project.
+
 https://github.com/etsy/statsd/edit/master/examples/StatsdClient.java
 
 ```java
@@ -107,12 +109,11 @@ I let this run for a while.
 Then I go to 
 http://192.168.59.103/dashboard
 I look under "stats.foo.bar." in the nav tree.
-I don't really understand what I am seeing but there is a graph that goes from 0 to 20 sort of randomly.
-It can even go all the way up to 30.
+You many not really understand what you are seeing but there is a graph that goes from 0 to 20 sort of randomly. It can even go all the way up to 30.
 
 ![graphite2](https://docs.google.com/drawings/d/1Us0FXJLjFByXGJmGVFE3mfWsPP_1Danhzbla_WhLnBI/pub?w=468&h=557)
 
-Changing the sleep to 100 ms instead of 1000 should yield some different results. I hope.
+Changing the sleep to 100 ms instead of 1000 should yield some different results. 
 
 Checking....
 
@@ -120,7 +121,7 @@ It does...
 
 ![graphite3](https://docs.google.com/drawings/d/1Oe-KQDF6raqX5RxDWf7G8tU1AtPuT2a5qMRDFFGfW8k/pub?w=414&h=268)
 
-Now when I read and re-read the docs, they will more sense.
+Now when we read and re-read the docs, they will more sense.
 
 Now I changed 0.1 to 1.0 and let it run for a while and I get this nice flat line. 
 
