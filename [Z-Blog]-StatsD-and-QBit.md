@@ -88,4 +88,26 @@ $ docker inspect --format '{{ .NetworkSettings.IPAddress }}' 9183f205a3aa
 
 https://github.com/etsy/statsd/edit/master/examples/StatsdClient.java
 
+```java
+public class UsingStatsDIncrement {
 
+    public static void main(String... args) throws Exception {
+        StatsdClient client = new StatsdClient("192.168.59.103", 8125);
+
+        while (true) {
+            client.increment("foo.bar.baz", 10, .1);
+            Thread.sleep(1000);
+        }
+    }
+}
+
+```
+
+I let this run for a while.
+Then I go to 
+http://192.168.59.103/dashboard
+I look under "stats.foo.bar." in the nav tree.
+I don't really understand what I am seeing but there is a graph that goes from 0 to 20 sort of randomly.
+It can even go all the way up to 30.
+
+![graphite2](https://docs.google.com/drawings/d/1Us0FXJLjFByXGJmGVFE3mfWsPP_1Danhzbla_WhLnBI/pub?w=468&h=557)
