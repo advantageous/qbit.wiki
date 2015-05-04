@@ -80,3 +80,6 @@ $ docker inspect --format '{{ .NetworkSettings.IPAddress }}' 9183f205a3aa
 172.17.0.1
 ```
 
+#### If everything goes well
+
+!https://docs.google.com/drawings/d/1FfdafHppyS_MD2KWhz3WsoANWKx18ukOU29dN3HqUgE/pub?w=451&h=543
