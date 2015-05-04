@@ -128,4 +128,21 @@ Now I changed 0.1 to 1.0 and let it run for a while and I get this nice flat lin
 
 I added a gauge.
 
+```java
+        StatsdClient client = new StatsdClient("192.168.59.103", 8125);
+
+        int guageValue = 10;
+
+        while (true) {
+            client.increment("foo.bar.baz", 10, 1.0);
+            client.gauge("gauge.foo.bar.baz", guageValue++, 1.0);
+
+            if (guageValue > 100) {
+                guageValue = 20;
+            }
+            Thread.sleep(100);
+        }
+    }
+
+```
 ![gauge](https://docs.google.com/drawings/d/1Odg-3NSSXInXV04fyyXC7_oIBZfR4ZOqQuEHRyCbx1U/pub?w=461&h=297)
