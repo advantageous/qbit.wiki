@@ -194,3 +194,31 @@ http://oss.oetiker.ch/rrdtool/
 http://code.flickr.net/2008/10/13/flickr-digs-ganglia/
 
 While Statsd tends to use Graphite, and Whisper. 
+
+A good description of the wire protocol in more of a tutorial form can be found here:
+
+https://www.digitalocean.com/community/tutorials/how-to-configure-statsd-to-collect-arbitrary-stats-for-graphite-on-ubuntu-14-04
+
+StatsD was written to work with Graphite. Graphite is used to visualize the state of microservices. Graphite is made up of Graphite-Web that renders graphs and dashboards, Carbon metric processing daemons, and Whisper which is a time-series database library.
+
+When you send a stat, you send these basic types:
+
+c: This indicates a "count". 
+g: This indicates a gauge. 
+s: a mathematical set. 
+ms: time span. 
+
+#### Count
+The counts adds up values that StatsD receives for a metric within the flush interval and sends the total value. 
+
+#### Gauge
+The gauge tells the current level of something, like memory used or #number of threads being used, etc.
+With the gauge you send the most recent value. 
+StatsD sends Carbon the same value until it gets a different value. 
+
+#### Set
+With sets, you send a bunch of values and StatsD and it will count the number of times it received unique values. Think of a set of enumerators, UP, DOWN, WARNING, CRITICAL, OK. You want to count how many times each occurs.
+
+#### Time Span
+With time spans, you can send StatsD timing values. StatsD the values to Carbon which calculates averages, percentiles, standard deviation, sum, etc. 
+
