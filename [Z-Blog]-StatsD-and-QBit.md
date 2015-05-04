@@ -11,6 +11,7 @@ sudo docker run -d \
 
 ```
 
+
 Make sure you upgrade to the latest docker. 
 I had to update boot2docker and update docker to get the above to work.
 
@@ -20,6 +21,16 @@ I had to update boot2docker and update docker to get the above to work.
 ```
 boot2docker update
 
+brew upgrade docker
+
+```
+
+
+I installed docker manually, so to get the latest version  with brew, I had to do this.
+
+```
+brew install docker
+brew link --overwrite docker
 ```
 
 #### Run script (OSX/Windows)
