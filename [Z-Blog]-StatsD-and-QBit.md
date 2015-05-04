@@ -82,4 +82,4 @@ $ docker inspect --format '{{ .NetworkSettings.IPAddress }}' 9183f205a3aa
 
 #### If everything goes well
 
-!https://docs.google.com/drawings/d/1FfdafHppyS_MD2KWhz3WsoANWKx18ukOU29dN3HqUgE/pub?w=451&h=543
+![Graphite](https://docs.google.com/drawings/d/1FfdafHppyS_MD2KWhz3WsoANWKx18ukOU29dN3HqUgE/pub?w=451&h=543)
