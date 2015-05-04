@@ -183,3 +183,14 @@ and here
 https://github.com/etsy/statsd/wiki
 
 It is sparse but perhaps complete.
+
+The core concepts for StatsD came from this 2008 blog post (according to Etsy documentation).
+
+http://code.flickr.net/2008/10/27/counting-timing/
+
+Although the early versions of StatsD seemed to use RRDtool and Ganglia.
+
+http://oss.oetiker.ch/rrdtool/
+http://code.flickr.net/2008/10/13/flickr-digs-ganglia/
+
+While Statsd tends to use Graphite, and Whisper. 
