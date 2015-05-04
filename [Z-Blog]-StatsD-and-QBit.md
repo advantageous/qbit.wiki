@@ -173,3 +173,13 @@ Then I added timings and started clicking around.
 ```
 
 ![many charts](https://docs.google.com/drawings/d/15kALxZ4AEtWYorss6TXrLhaxjVy9queIKacxm2jY9sA/pub?w=956&h=624)
+
+##Concepts
+
+A good description of concepts related to the domain model of statsD is documented here:
+
+https://github.com/b/statsd_spec
+and here
+https://github.com/etsy/statsd/wiki
+
+It is sparse but perhaps complete.
