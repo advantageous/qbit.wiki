@@ -121,3 +121,4 @@ It does...
 ![graphite3](https://docs.google.com/drawings/d/1Oe-KQDF6raqX5RxDWf7G8tU1AtPuT2a5qMRDFFGfW8k/pub?w=414&h=268)
 
 Now when I read and re-read the docs, they will more sense.
+![graphite4](https://docs.google.com/drawings/d/1PdTycbbta5Ttoi1cVb8up2d9sJpZPuUcDFX2zSN5qk0/pub?w=496&h=344)
