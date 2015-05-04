@@ -113,3 +113,11 @@ It can even go all the way up to 30.
 ![graphite2](https://docs.google.com/drawings/d/1Us0FXJLjFByXGJmGVFE3mfWsPP_1Danhzbla_WhLnBI/pub?w=468&h=557)
 
 Changing the sleep to 100 ms instead of 1000 should yield some different results. I hope.
+
+Checking....
+
+It does...
+
+![graphite3](https://docs.google.com/drawings/d/1Oe-KQDF6raqX5RxDWf7G8tU1AtPuT2a5qMRDFFGfW8k/pub?w=414&h=268)
+
+Now when I read and re-read the docs, they will more sense.
