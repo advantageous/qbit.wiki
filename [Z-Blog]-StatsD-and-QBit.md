@@ -146,3 +146,29 @@ I added a gauge.
 
 ```
 ![gauge](https://docs.google.com/drawings/d/1Odg-3NSSXInXV04fyyXC7_oIBZfR4ZOqQuEHRyCbx1U/pub?w=461&h=297)
+
+Then I added timings and started clicking around.
+
+
+```java
+    public static void main(String... args) throws Exception {
+        StatsdClient client = new StatsdClient("192.168.59.103", 8125);
+
+        int gaugeValue = 10;
+
+        while (true) {
+            client.increment("foo.bar.baz", 10, 1.0);
+            client.gauge("gauge.foo.bar.baz", gaugeValue++, 1.0);
+            client.timing("foo.bar.baz.mytiming", gaugeValue, 1.0);
+
+            if (gaugeValue > 100) {
+                gaugeValue = 20;
+            }
+            Thread.sleep(100);
+        }
+    }
+}
+
+```
+
+![many charts](https://docs.google.com/drawings/d/15kALxZ4AEtWYorss6TXrLhaxjVy9queIKacxm2jY9sA/pub?w=956&h=624)
