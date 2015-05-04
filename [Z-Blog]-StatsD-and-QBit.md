@@ -121,4 +121,7 @@ It does...
 ![graphite3](https://docs.google.com/drawings/d/1Oe-KQDF6raqX5RxDWf7G8tU1AtPuT2a5qMRDFFGfW8k/pub?w=414&h=268)
 
 Now when I read and re-read the docs, they will more sense.
+
+Now I changed 0.1 to 1.0 and let it run for a while and I get this nice flat line. 
+
 ![graphite4](https://docs.google.com/drawings/d/1PdTycbbta5Ttoi1cVb8up2d9sJpZPuUcDFX2zSN5qk0/pub?w=496&h=344)
