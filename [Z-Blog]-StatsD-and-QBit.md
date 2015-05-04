@@ -42,5 +42,41 @@ do
 done
 
 ```
-
+Then you can view the dashboard data at:
 http://192.168.59.103/dashboard
+
+
+#### Note to get the ip address of docker
+```
+$ boot2docker ssh
+$ ifconfig 
+eth1      Link encap:Ethernet  HWaddr 08:00:27:E1:F5:54  
+          inet addr:192.168.59.103  Bcast:192.168.59.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fee1:f554/64 Scope:Link
+```
+
+#### Note to get the ip address of the container running statsd
+
+First find the container id.
+
+```
+$ docker ps
+
+```
+
+Then use the id to look up the container.
+
+```
+$ docker inspect --format '{{ .NetworkSettings.IPAddress }}' <CONTAINER ID FROM LAST STEP>
+```
+
+
+```
+$ docker ps
+CONTAINER ID        IMAGE                            COMMAND             CREATED             STATUS              PORTS                                                                NAMES
+9183f205a3aa        hopsoft/graphite-statsd:latest   "/sbin/my_init"     About an hour ago   Up About an hour    0.0.0.0:80->80/tcp, 0.0.0.0:2003->2003/tcp, 0.0.0.0:8125->8125/udp   graphite   
+
+$ docker inspect --format '{{ .NetworkSettings.IPAddress }}' 9183f205a3aa
+172.17.0.1
+```
+
