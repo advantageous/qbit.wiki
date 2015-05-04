@@ -199,6 +199,7 @@ A good description of the wire protocol in more of a tutorial form can be found 
 
 https://www.digitalocean.com/community/tutorials/how-to-configure-statsd-to-collect-arbitrary-stats-for-graphite-on-ubuntu-14-04
 
+
 StatsD was written to work with Graphite. Graphite is used to visualize the state of microservices. Graphite is made up of Graphite-Web that renders graphs and dashboards, Carbon metric processing daemons, and Whisper which is a time-series database library.
 
 When you send a stat, you send these basic types:
@@ -221,4 +222,10 @@ With sets, you send a bunch of values and StatsD and it will count the number of
 
 #### Time Span
 With time spans, you can send StatsD timing values. StatsD the values to Carbon which calculates averages, percentiles, standard deviation, sum, etc. 
+
+
+A good description of using StatsD/Graphite:
+
+https://www.digitalocean.com/community/tutorials/an-introduction-to-tracking-statistics-with-graphite-statsd-and-collectd
+
 
