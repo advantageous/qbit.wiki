@@ -111,3 +111,5 @@ I don't really understand what I am seeing but there is a graph that goes from 0
 It can even go all the way up to 30.
 
 ![graphite2](https://docs.google.com/drawings/d/1Us0FXJLjFByXGJmGVFE3mfWsPP_1Danhzbla_WhLnBI/pub?w=468&h=557)
+
+Changing the sleep to 100 ms instead of 1000 should yield some different results. I hope.
