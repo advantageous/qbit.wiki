@@ -8,8 +8,10 @@ Simple Service
 package io.advantageous.qbit.servlet.integrationproto;
 import io.advantageous.qbit.annotation.RequestMapping;
 import io.advantageous.qbit.http.HttpServer;
-import io.advantageous.qbit.server.ServiceServer;
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 
 /**
  * Created by rhightower on 2/12/15.
@@ -24,7 +26,9 @@ public class MyServiceModule {
         }
     }
 
-    public static ServiceServer configureApp(final HttpServer server) {
+    public static ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer configureApp(final HttpServer server) {
         return serviceServerBuilder().setHttpServer(server)
                 .build().initServices(new PingService()).startServer();
     }
@@ -41,7 +45,9 @@ Then to bind it into a Servlet engine for testing, I use Jetty because Jetty is 
 ```java
 package io.advantageous.qbit.servlet.integrationproto;
 import io.advantageous.qbit.http.HttpServer;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.servlet.QBitHttpServlet;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletContextHandler;
@@ -53,20 +59,28 @@ import javax.servlet.ServletConfig;
 public class QBitPlusJettyPrototype {
 
     public static class MyQBitServlet extends QBitHttpServlet {
-        public static final String QBIT_SERVICE_SERVER_SERVER = "QBit.ServiceServer.server";
+        public static final String QBIT_SERVICE_SERVER_SERVER = "QBit.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer.server";
         private ServletConfig config;
 
         @Override
         protected void wireHttpServer(final HttpServer httpServer, final ServletConfig config) {
-            final ServiceServer server = MyServiceModule.configureApp(httpServer);
+            final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = MyServiceModule.configureApp(httpServer);
             config.getServletContext().setAttribute(QBIT_SERVICE_SERVER_SERVER, server);
             this.config = config;
         }
 
         @Override
         protected void stop() {
-            final ServiceServer server =
-                    (ServiceServer)
+            final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server =
+                    (ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer)
                             config.getServletContext().getAttribute(QBIT_SERVICE_SERVER_SERVER);
             server.stop();
         }

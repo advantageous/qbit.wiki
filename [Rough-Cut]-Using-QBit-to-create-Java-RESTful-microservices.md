@@ -399,19 +399,25 @@ public class PongService {
 
 The @RequestMapping defines the service as one that responsds to an HTTP call. If you do not specify the path, then the lower case name of the class and the lower case name of the method becomes the path. Thus PongService.ping() becomes /pongservice/ping. To bind this service to a port we use a service server. A service server is a server that hosts services like our pong service. 
 
-Change the Main class to use the ServiceServer as follows:
+Change the Main class to use the ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer as follows:
 
 #### Using main class to bind in service to a port
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setPort(9090).build();
         serviceServer.initServices(new PongService());
@@ -426,7 +432,9 @@ Notice we pass an instance of the PongService to the initServices of the service
 #### Changing the root URI of the service server
 
 ```java
-       final ServiceServer serviceServer = ServiceServerBuilder
+       final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -476,13 +484,17 @@ http://localhost:9090/main/my/service/add?a=1&b=2. QBit will use 1 for argument 
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -1203,13 +1215,17 @@ public class SimpleService {
 package io.advantageous.examples;
 
 import io.advantageous.examples.employees.EmployeeDirectoryService;
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();

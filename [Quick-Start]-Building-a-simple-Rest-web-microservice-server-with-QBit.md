@@ -54,8 +54,10 @@ package io.advantageous.qbit.examples;
 
 import io.advantageous.qbit.annotation.RequestMapping;
 import io.advantageous.qbit.queue.QueueBuilder;
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 import org.boon.Boon;
 
 import java.util.Collections;
@@ -92,7 +94,9 @@ public class SimpleRestServer {
     public static void main(String... args) throws Exception {
 
 
-        final ServiceServer serviceServer = new ServiceServerBuilder().setPort(6060).setQueueBuilder(
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = new EndpointServerBuilder().setPort(6060).setQueueBuilder(
                 new QueueBuilder().setLinkTransferQueue().setTryTransfer(true).setBatchSize(10).setPollWait(10)
         ).setNumberOfOutstandingRequests(1000000).setTimeoutSeconds(40)
                 .build();

@@ -137,11 +137,13 @@ If you are comparing it to a MVC system this this like the controller (C).
 package io.advantageous.qbit.example.hello;
 
 import io.advantageous.qbit.http.HttpServer;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.http.HttpServerBuilder.httpServerBuilder;
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 import static org.boon.Boon.resource;
 
 /**
@@ -176,7 +178,9 @@ public class HelloWorldRestServer {
 
 
         /* Start the service. */
-        final ServiceServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new HelloService()).startServer();
 
         /* Wait for the service to shutdown. */

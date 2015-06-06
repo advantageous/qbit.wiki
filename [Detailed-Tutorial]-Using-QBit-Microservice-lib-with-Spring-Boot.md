@@ -299,14 +299,16 @@ public class Application extends SpringBootServletInitializer {
 package io.advantageous.qbit.example;
 
 import io.advantageous.qbit.http.HttpTransport;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.servlet.QBitHttpServlet;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.servlet.ServletConfig;
 
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 
 /**
  * @author Rick Hightower
@@ -322,7 +324,9 @@ public class DispatcherServlet extends QBitHttpServlet {
     //Hit this at http://localhost:8080/services/myapp/helloservice/hello
 
 
-    private ServiceServer serviceServer;
+    private ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer;
 
     public DispatcherServlet() {
 

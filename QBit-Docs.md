@@ -143,8 +143,10 @@ public class TodoService {
 public class TodoServerMain {
 
     public static void main(String... args) {
-        ServiceServer server =
-                  new ServiceServerBuilder().build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server =
+                  new EndpointServerBuilder().build();
         server.initServices(new TodoService());
         server.start();
 
@@ -153,11 +155,13 @@ public class TodoServerMain {
 
 ```
 
-#ServiceServer Builder
+#ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer Builder
 
 ```java
 
-public class ServiceServerBuilder {
+public class EndpointServerBuilder {
 
     private String host = "localhost";
     private int port = 8080;
@@ -168,14 +172,20 @@ public class ServiceServerBuilder {
     private String uri = "/services";
 
 
-    public ServiceServer build() {...
+    public ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer build() {...
 
 ```
 
 
-#ServiceServer Builder
+#ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer Builder
 
-* ServiceServer Builder builds a service server.
+* ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer Builder builds a service server.
 * `flushInterval` is how often you want it to flush queue batches
 * `requestBatchSize` is how large you would like the batch to the queue
 * `uri` is the root URI
@@ -256,7 +266,9 @@ websocket buffer size)
 
 #Websocket client
 
-* Needs builder like ServiceServer.
+* Needs builder like ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer.
 * ClientServiceBuilder will build ServiceClient
 * Creates proxy
 * Proxy allows async callbacks
@@ -335,7 +347,9 @@ public interface Factory {
 
     HttpClient createHttpClient(...);
 
-    ServiceServer createServiceServer(...);
+    ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer createServiceServer(...);
 
 ```
 

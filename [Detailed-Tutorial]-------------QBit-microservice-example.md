@@ -188,8 +188,12 @@ It provides a subset of what Spring MVC provides.
 The **add** method gets called when someone POSTs to the URI /todo. 
 
 
-To run this service, you need to start it up. You do this with a **ServiceServer**.
-Starting up a ServiceServer is easier than you might think. A service bundle can specify different threading models so that all services in the bundle run in the same thread or run in different threads.
+To run this service, you need to start it up. You do this with a **ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer**.
+Starting up a ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer is easier than you might think. A service bundle can specify different threading models so that all services in the bundle run in the same thread or run in different threads.
 
 QBit uses apartment model threading for Services. It uses a very efficient queuing mechanism to limit the amount of handoff between the IO threads and the service threads. 
 
@@ -199,13 +203,17 @@ Main method
 ```java
 package io.advantageous.qbit.examples;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class TodoMain {
 
     public static void main(String... args) {
-        ServiceServer server = new ServiceServerBuilder().build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = new EndpointServerBuilder().build();
         server.initServices(new TodoService());
         server.start();
     }
@@ -214,7 +222,7 @@ public class TodoMain {
 
 ```
 
-**ServiceServerBuilder** allows you to setup properties like PORT and NIC interface that you are binding your service to. It also has tweak-able settings for performance, which will make more sense to cover in and advanced tutorial. 
+**EndpointServerBuilder** allows you to setup properties like PORT and NIC interface that you are binding your service to. It also has tweak-able settings for performance, which will make more sense to cover in and advanced tutorial. 
 
 Services are available over REST and WebSocket. 
 

@@ -95,7 +95,7 @@ Now instead of calling start on each service, we can start them all in the order
 
 ```
 
-This also works for QueueBuilder, HttpServerBuilder, HttpClientBuilder, ServiceBundleBuilder, ServiceBuilder, ServiceServerBuilder.
+This also works for QueueBuilder, HttpServerBuilder, HttpClientBuilder, ServiceBundleBuilder, ServiceBuilder, EndpointServerBuilder.
 
 If we were starting up in a container of some sort Spring of a Servlet engine or Vertx, then we would call 
 ```java

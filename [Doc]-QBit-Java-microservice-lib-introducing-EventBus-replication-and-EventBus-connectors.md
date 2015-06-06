@@ -181,7 +181,9 @@ To make `EventRemoteReplicatorService` easy to use, we added a `EventBusRemoteRe
         EventBusRemoteReplicatorBuilder replicatorBuilder = eventBusRemoteReplicatorBuilder();
         replicatorBuilder.serviceServerBuilder().setPort(9097);
         replicatorBuilder.setEventManager(eventManagerB);
-        ServiceServer serviceServer = replicatorBuilder.build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = replicatorBuilder.build();
 ```
 
 You can pass `EventBusRemoteReplicatorBuilder` a serviceServerBuilder or it will construct one.
@@ -265,7 +267,9 @@ import io.advantageous.qbit.client.Client;
 import io.advantageous.qbit.events.EventManager;
 import io.advantageous.qbit.events.EventManagerBuilder;
 import io.advantageous.qbit.events.spi.EventConnector;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.service.ServiceBundle;
 import io.advantageous.qbit.service.ServiceProxyUtils;
 import io.advantageous.qbit.test.TimedTesting;
@@ -311,7 +315,9 @@ public class EventManagerReplicationOverWebSocket extends TimedTesting {
         EventBusRemoteReplicatorBuilder replicatorBuilder = eventBusRemoteReplicatorBuilder();
         replicatorBuilder.serviceServerBuilder().setPort(9097);
         replicatorBuilder.setEventManager(eventManagerB);
-        ServiceServer serviceServer = replicatorBuilder.build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = replicatorBuilder.build();
 
         EventBusReplicationClientBuilder clientReplicatorBuilder = eventBusReplicationClientBuilder();
         clientReplicatorBuilder.clientBuilder().setPort(9097);

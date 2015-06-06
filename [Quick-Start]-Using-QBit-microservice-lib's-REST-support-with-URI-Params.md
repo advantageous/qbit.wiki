@@ -80,13 +80,15 @@ import io.advantageous.qbit.annotation.PathVariable;
 import io.advantageous.qbit.annotation.RequestMapping;
 import io.advantageous.qbit.client.Client;
 import io.advantageous.qbit.http.client.HttpClient;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.service.Callback;
 import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.client.ClientBuilder.clientBuilder;
 import static io.advantageous.qbit.http.client.HttpClientBuilder.httpClientBuilder;
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 
 /**
  * @author rhightower
@@ -100,7 +102,9 @@ public class SimpleRestServerWithURIParamsMain {
         QBitSystemManager systemManager = new QBitSystemManager();
 
        /* Start Service server. */
-        final ServiceServer server = serviceServerBuilder()
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = serviceServerBuilder()
                 .setSystemManager(systemManager)
                 .setPort(7000).build();
 

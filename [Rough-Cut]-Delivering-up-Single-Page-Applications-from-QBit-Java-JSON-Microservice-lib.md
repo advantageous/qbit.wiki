@@ -29,7 +29,9 @@ public class TodoService  {
 public class TodoServerMain {
 
     public static void main(String... args) {
-        ServiceServer server = new ServiceServerBuilder().setRequestBatchSize(100).build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = new EndpointServerBuilder().setRequestBatchSize(100).build();
         server.initServices(new TodoService());
         server.start();
 
@@ -44,7 +46,9 @@ And waits for the server to shutdown.
 
         QBitSystemManager systemManager = new QBitSystemManager();
 
-        ServiceServer server = serviceServerBuilder()
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = serviceServerBuilder()
                 .setSystemManager(systemManager).build()
                 .initServices(new TodoService()).startServer();
 
@@ -52,7 +56,9 @@ And waits for the server to shutdown.
 ```
 
 
-Now let's see, how do we use a ServiceServer to host our REST and WebSocket and still deliver up a single page app. 
+Now let's see, how do we use a ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer to host our REST and WebSocket and still deliver up a single page app. 
 
 Ok.. let's walk you through another example....
 
@@ -102,8 +108,8 @@ Here is our HTML page. Small and to the point. Just example ware ok.
 The above page sends request (REST/HTTP/GET), and gets back some JSON which is parses and displays the hello property. It is simple and small on purpose. 
 
 
-To deliver up this page, instead of having the ServiceServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. HttpServer uses Java 8 functional interfaces to register event handlers for WebSocket events and HttpRequest events. The special sauce in Java 8 is called a Consumer. 
-The HttpServer also uses a special sauce Java 8 sauce Predicate. With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the ServiceServerBuilder is never called. Then we load the resource "/ui/helloWorld.html". And we deliver that up. All other requests we let go through.
+To deliver up this page, instead of having the EndpointServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. HttpServer uses Java 8 functional interfaces to register event handlers for WebSocket events and HttpRequest events. The special sauce in Java 8 is called a Consumer. 
+The HttpServer also uses a special sauce Java 8 sauce Predicate. With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the EndpointServerBuilder is never called. Then we load the resource "/ui/helloWorld.html". And we deliver that up. All other requests we let go through.
 
 Let's show the code. First the HelloWorld object.
 
@@ -172,7 +178,9 @@ public class HelloWorldRestServer {
 
 
         /* Start the service. */
-        final ServiceServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new HelloService()).startServer();
 
         /* Wait for the service to shutdown. */

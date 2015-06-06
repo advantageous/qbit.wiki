@@ -420,11 +420,13 @@ package io.advantageous.qbit.example.todolistapp;
 
 
 import io.advantageous.qbit.http.server.HttpServer;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.http.server.HttpServerBuilder.httpServerBuilder;
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 import static org.boon.Boon.resource;
 
 /**
@@ -459,7 +461,9 @@ public class TodoRestServer {
 
 
         /* Start the service. */
-        final ServiceServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new TodoService()).startServer();
 
         /* Wait for the service to shutdown. */
@@ -471,11 +475,15 @@ public class TodoRestServer {
 }
 ```
 
-Here we will show how to use a ServiceServer to host The REST and WebSocket and still deliver up a single page app. Instead of having the ServiceServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. We create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java, With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the ServiceServerBuilder is never called. Then we load the resource "/ui/index.html". And we deliver that up to the browser. All other requests we let go through. 
+Here we will show how to use a ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer to host The REST and WebSocket and still deliver up a single page app. Instead of having the EndpointServerBuilder create an HttpServer, we will create one for it, and pass that to the builder. We create the `httpserver` and set its port to 9999, then the predicates are set using Lambda 8 java, With the Predicate callback, you can specify if you want the request to be handled by the consumer or not. This means all we have to do is create a Predicate that handles the request and then return false so the consumer which is wired into the EndpointServerBuilder is never called. Then we load the resource "/ui/index.html". And we deliver that up to the browser. All other requests we let go through. 
 At the end we just start the service and wait for the service to shutdown:
 ```java
   /* Start the service. */
-        final ServiceServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new TodoService()).startServer();
 
         /* Wait for the service to shutdown. */
@@ -535,7 +543,9 @@ idle. You can listen to these events from services that sit behind a queue. You 
 You can use Queue's direct. In QBit, you have sender queues and receivers queues. They are separated to 
 support micro-batching.
 
-**ServiceServer**
+**ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer**
 ServiceBundle that is exposed to REST and WebSocket communication.
 
 **EventBus**

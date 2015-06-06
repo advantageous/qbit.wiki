@@ -85,8 +85,12 @@ Plus consumers.
 ## Documentation roadmap
 
 1. Document how callbacks work (DONE)
-3. Document how you can send non-REST / WebSocket RPC calls with a ServiceServer. ???
-4. Document what a ServiceServer is
+3. Document how you can send non-REST / WebSocket RPC calls with a ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer. ???
+4. Document what a ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer is
 5. Create a TOC for main wiki and man github page DONE
 6. Create a website for the project 
 7. Use EventManager impl to explain QBit

@@ -262,13 +262,17 @@ To bind in the service to a port:
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setPort(9090).build();
         serviceServer.initServices(new PongService());
@@ -280,7 +284,9 @@ public class Main {
 Notice we pass an instance of the PongService to the initServices of the service server. If we want to change the root address from "services" to something else we could do this here it is changed from `services` to `main`:
 
 ```java
- final ServiceServer serviceServer = ServiceServerBuilder
+ final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -323,13 +329,17 @@ To add this new service to main do the following:
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -468,13 +478,17 @@ Add this new service `EmployeeDirectoryService` to main:
 ```java
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -800,13 +814,17 @@ public class EmployeeDirectoryService {
 ```java
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.server.ServiceServer;
-import io.advantageous.qbit.server.ServiceServerBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
+import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceServer serviceServer = ServiceServerBuilder
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .serviceServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();

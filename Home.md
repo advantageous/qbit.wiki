@@ -182,7 +182,9 @@ idle. You can listen to these events from services that sit behind a queue. You 
 You can use Queue's direct. In QBit, you have sender queues and receivers queues. They are separated to 
 support micro-batching.
 
-**ServiceServer**
+**ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer**
 ServiceBundle that is exposed to REST and WebSocket communication.
 
 **EventBus**
@@ -305,7 +307,9 @@ Now just start it up.
 ```java
 
     public static void main(String... args) {
-        ServiceServer server = new ServiceServerBuilder().build();
+        ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer server = new EndpointServerBuilder().build();
         server.initServices(new TodoService());
         server.start();
     }

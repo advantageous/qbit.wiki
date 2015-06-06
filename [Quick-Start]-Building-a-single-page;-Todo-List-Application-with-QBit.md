@@ -250,11 +250,13 @@ package io.advantageous.qbit.example.todolistapp;
 
 
 import io.advantageous.qbit.http.server.HttpServer;
-import io.advantageous.qbit.server.ServiceServer;
+import io.advantageous.qbit.server.ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer;
 import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.http.server.HttpServerBuilder.httpServerBuilder;
-import static io.advantageous.qbit.server.ServiceServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
 import static org.boon.Boon.resource;
 
 /**
@@ -289,7 +291,9 @@ public class TodoRestServer {
 
 
         /* Start the service. */
-        final ServiceServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+        final ServiceEndpointServer
+ServiceEndpointServer
+ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new TodoService()).startServer();
 
         /* Wait for the service to shutdown. */
