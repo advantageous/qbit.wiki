@@ -179,14 +179,14 @@ To make `EventRemoteReplicatorService` easy to use, we added a `EventBusRemoteRe
 ```java
 
         EventBusRemoteReplicatorBuilder replicatorBuilder = eventBusRemoteReplicatorBuilder();
-        replicatorBuilder.serviceServerBuilder().setPort(9097);
+        replicatorBuilder.endpointServerBuilder().setPort(9097);
         replicatorBuilder.setEventManager(eventManagerB);
         ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = replicatorBuilder.build();
 ```
 
-You can pass `EventBusRemoteReplicatorBuilder` a serviceServerBuilder or it will construct one.
+You can pass `EventBusRemoteReplicatorBuilder` a endpointServerBuilder or it will construct one.
 Notice above we call 
 
 
@@ -313,7 +313,7 @@ public class EventManagerReplicationOverWebSocket extends TimedTesting {
         eventManagerB = serviceBundleB.createLocalProxy(EventManager.class, "eventManagerB"); //wire B to Service Bundle
 
         EventBusRemoteReplicatorBuilder replicatorBuilder = eventBusRemoteReplicatorBuilder();
-        replicatorBuilder.serviceServerBuilder().setPort(9097);
+        replicatorBuilder.endpointServerBuilder().setPort(9097);
         replicatorBuilder.setEventManager(eventManagerB);
         ServiceEndpointServer
 ServiceEndpointServer

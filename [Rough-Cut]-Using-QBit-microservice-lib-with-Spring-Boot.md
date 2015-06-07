@@ -102,7 +102,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.servlet.ServletConfig;
 
-import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.endpointServerBuilder;
 
 /**
  * @author Rick Hightower
@@ -134,7 +134,7 @@ ServiceEndpointServer serviceServer;
                                   final ServletConfig servletConfig) {
 
 
-        serviceServer = serviceServerBuilder().setHttpTransport(httpTransport)
+        serviceServer = endpointServerBuilder().setHttpTransport(httpTransport)
                 .setUri(SERVICES_API_PROXY_URI_PREAMBLE)
                 .build().initServices(helloService).startServer();
 

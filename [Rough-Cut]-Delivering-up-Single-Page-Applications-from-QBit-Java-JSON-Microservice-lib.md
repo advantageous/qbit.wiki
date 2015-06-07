@@ -48,7 +48,7 @@ And waits for the server to shutdown.
 
         ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer server = serviceServerBuilder()
+ServiceEndpointServer server = endpointServerBuilder()
                 .setSystemManager(systemManager).build()
                 .initServices(new TodoService()).startServer();
 
@@ -180,7 +180,7 @@ public class HelloWorldRestServer {
         /* Start the service. */
         final ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+ServiceEndpointServer serviceServer = endpointServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new HelloService()).startServer();
 
         /* Wait for the service to shutdown. */

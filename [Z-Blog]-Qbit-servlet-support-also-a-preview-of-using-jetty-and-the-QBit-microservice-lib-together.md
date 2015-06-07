@@ -11,7 +11,7 @@ import io.advantageous.qbit.http.HttpServer;
 import io.advantageous.qbit.server.ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer;
-import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.endpointServerBuilder;
 
 /**
  * Created by rhightower on 2/12/15.
@@ -29,7 +29,7 @@ public class MyServiceModule {
     public static ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer configureApp(final HttpServer server) {
-        return serviceServerBuilder().setHttpServer(server)
+        return endpointServerBuilder().setHttpServer(server)
                 .build().initServices(new PingService()).startServer();
     }
 }

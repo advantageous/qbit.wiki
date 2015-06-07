@@ -426,7 +426,7 @@ ServiceEndpointServer;
 import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.http.server.HttpServerBuilder.httpServerBuilder;
-import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.endpointServerBuilder;
 import static org.boon.Boon.resource;
 
 /**
@@ -463,7 +463,7 @@ public class TodoRestServer {
         /* Start the service. */
         final ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+ServiceEndpointServer serviceServer = endpointServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new TodoService()).startServer();
 
         /* Wait for the service to shutdown. */
@@ -483,7 +483,7 @@ At the end we just start the service and wait for the service to shutdown:
   /* Start the service. */
         final ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer serviceServer = serviceServerBuilder().setSystemManager(systemManager)
+ServiceEndpointServer serviceServer = endpointServerBuilder().setSystemManager(systemManager)
                 .setHttpServer(httpServer).build().initServices(new TodoService()).startServer();
 
         /* Wait for the service to shutdown. */

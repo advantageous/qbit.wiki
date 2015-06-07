@@ -89,7 +89,7 @@ QBitSystemManager systemManager = new QBitSystemManager();
        /* Start Service server. */
         final ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer server = serviceServerBuilder()
+ServiceEndpointServer server = endpointServerBuilder()
                 .setSystemManager(systemManager)
                 .setPort(7000).build();
 
@@ -199,7 +199,7 @@ import io.advantageous.qbit.system.QBitSystemManager;
 
 import static io.advantageous.qbit.client.ClientBuilder.clientBuilder;
 import static io.advantageous.qbit.http.client.HttpClientBuilder.httpClientBuilder;
-import static io.advantageous.qbit.server.EndpointServerBuilder.serviceServerBuilder;
+import static io.advantageous.qbit.server.EndpointServerBuilder.endpointServerBuilder;
 
 /**
  * @author rhightower
@@ -215,7 +215,7 @@ public class SimpleRestServerWithURIParamsMain {
        /* Start Service server. */
         final ServiceEndpointServer
 ServiceEndpointServer
-ServiceEndpointServer server = serviceServerBuilder()
+ServiceEndpointServer server = endpointServerBuilder()
                 .setSystemManager(systemManager)
                 .setPort(7000).build();
 

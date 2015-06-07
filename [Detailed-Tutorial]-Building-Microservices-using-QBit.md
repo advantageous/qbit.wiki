@@ -273,7 +273,7 @@ public class Main {
         final ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = EndpointServerBuilder
-                .serviceServerBuilder()
+                .endpointServerBuilder()
                 .setPort(9090).build();
         serviceServer.initServices(new PongService());
         serviceServer.startServer();
@@ -287,7 +287,7 @@ Notice we pass an instance of the PongService to the initServices of the service
  final ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = EndpointServerBuilder
-                .serviceServerBuilder()
+                .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
         serviceServer.initServices(new PongService());
@@ -340,7 +340,7 @@ public class Main {
         final ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = EndpointServerBuilder
-                .serviceServerBuilder()
+                .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
         serviceServer.initServices(
@@ -489,7 +489,7 @@ public class Main {
         final ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = EndpointServerBuilder
-                .serviceServerBuilder()
+                .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
         serviceServer.initServices(
@@ -825,7 +825,7 @@ public class Main {
         final ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer serviceServer = EndpointServerBuilder
-                .serviceServerBuilder()
+                .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
         serviceServer.initServices(
