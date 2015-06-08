@@ -3,7 +3,7 @@ This example shows how to create in-process services.
 ```java
 package io.advantageous.qbit.example.inproc;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.qbit.service.Service;
 import org.boon.core.Sys;
 

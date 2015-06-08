@@ -137,7 +137,7 @@ So we have a `TodoManager` class, how can we make it a QBit service? Very simple
                 final ServiceQueue service = serviceBuilder()
                 .setQueueBuilder(queueBuilder().setBatchSize(1))
                 .setServiceObject(todoManagerImpl).setInvokeDynamic(false)
-                .build().start();
+                .build().startServiceQueue();
 ```
 Very important to note that you can set the batch size of methods this allows threads to handle many method calls with an access of the queue.
 
@@ -209,7 +209,7 @@ it just prints the todo item posted:
 `src/main/java/io.advantageous.qbit.example.inproc/InProcExample.java`
 
 ```java
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.qbit.service.Service;
 import org.boon.core.Sys;
 
@@ -247,7 +247,7 @@ public class InProcExample {
          */
         final ServiceQueue service = serviceBuilder()
                 .setServiceObject(todoManagerImpl)
-                .build().start();
+                .build().startServiceQueue();
 
 
         /* Create Asynchronous proxy over Synchronous service. */
@@ -310,7 +310,7 @@ public class InProcExample {
         final ServiceQueue service = serviceBuilder()
                 .setQueueBuilder(queueBuilder().setBatchSize(1))
                 .setServiceObject(todoManagerImpl).setInvokeDynamic(false)
-                .build().start();
+                .build().startServiceQueue();
 
 
         /* Create Asynchronous proxy over Synchronous service. */

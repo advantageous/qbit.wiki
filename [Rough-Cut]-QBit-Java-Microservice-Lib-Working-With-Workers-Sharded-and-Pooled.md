@@ -152,7 +152,7 @@ import java.util.List;
 import static io.advantageous.qbit.service.ServiceBuilder.serviceBuilder;
 import static io.advantageous.qbit.service.dispatchers.ServiceWorkers.shardOnFirstArgumentWorkers;
 import static io.advantageous.qbit.service.dispatchers.ServiceWorkers.workers;
-import static org.boon.Lists.list;
+import static org.boon.core.Lists.list;
 
 /**
  * Created by rhightower on 2/20/15.

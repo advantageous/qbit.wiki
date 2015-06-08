@@ -710,7 +710,7 @@ QBit allows for services behind queues to be run in-proc as well.
          */
         final Service service = serviceBuilder()
                 .setServiceObject(todoManagerImpl)
-                .build().start();
+                .build().startServiceQueue();
 
 
         /* Create Asynchronous proxy over Synchronous service. */
@@ -906,8 +906,8 @@ public class RecommendationService {
 #### Queue Callbacks - Simple minded implementation of RecommendationService
 ```java
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     public List<Recommendation> recommend(final String userName) {
         User user = users.get(userName);
@@ -1072,8 +1072,8 @@ the user from its store.
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     private UserDataServiceClient userDataService;
     

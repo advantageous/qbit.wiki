@@ -136,8 +136,8 @@ of POJO and annotated methods and use lambdas, and more, but for now, let's keep
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     public List<Recommendation> recommend(final String userName) {
         User user = users.get(userName);
@@ -387,14 +387,14 @@ package io.advantageous.qbit.example;
 
 
 import org.boon.Lists;
-import org.boon.cache.SimpleCache;
+import org.boon.cache.SimpleLRUCache;
 import java.util.List;
 
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     public List<Recommendation> recommend(final String userName) {
         System.out.println("recommend called");
@@ -426,7 +426,7 @@ public class RecommendationService {
 ```java
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 import java.util.List;
 
@@ -450,7 +450,7 @@ public interface RecommendationServiceClient {
 package io.advantageous.qbit.example;
 
 import io.advantageous.qbit.QBit;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.qbit.service.ServiceProxyUtils;
 import io.advantageous.qbit.service.ServiceQueue;
 import org.boon.Lists;
@@ -462,7 +462,7 @@ import static java.lang.System.out;
 import java.util.List;
 
 import static io.advantageous.qbit.service.ServiceBuilder.serviceBuilder;
-import static org.boon.Lists.list;
+import static org.boon.core.Lists.list;
 
 /**
  * Created by rhightower on 2/20/15.
@@ -479,7 +479,7 @@ public class PrototypeMain {
         /* Wrap the service in a queue. */
         ServiceQueue recommendationServiceQueue = serviceBuilder()
                 .setServiceObject(recommendationServiceImpl)
-                .build().start().startCallBackHandler();
+                .build().startServiceQueue().startCallBackHandler();
 
         /* Create a proxy interface for the service. */
         RecommendationServiceClient recommendationServiceClient =
@@ -700,8 +700,8 @@ the user from its store.
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     private UserDataServiceClient userDataService;
     
@@ -837,7 +837,7 @@ public class User {
 
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 public interface UserDataServiceClient {
 
@@ -857,7 +857,7 @@ package io.advantageous.qbit.example;
 
 import io.advantageous.qbit.annotation.QueueCallback;
 import io.advantageous.qbit.annotation.QueueCallbackType;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import org.boon.core.Sys;
 
 import java.util.ArrayList;
@@ -915,9 +915,9 @@ package io.advantageous.qbit.example;
 
 import io.advantageous.qbit.annotation.QueueCallback;
 import io.advantageous.qbit.annotation.QueueCallbackType;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import org.boon.Lists;
-import org.boon.cache.SimpleCache;
+import org.boon.cache.SimpleLRUCache;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -929,8 +929,8 @@ import static io.advantageous.qbit.service.ServiceProxyUtils.flushServiceProxy;
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
 
     private BlockingQueue<Runnable> callbacks = new ArrayBlockingQueue<Runnable>(10_000);
@@ -1014,7 +1014,7 @@ import static io.advantageous.qbit.service.ServiceProxyUtils.flushServiceProxy;
 import java.util.List;
 
 import static io.advantageous.qbit.service.ServiceBuilder.serviceBuilder;
-import static org.boon.Lists.list;
+import static org.boon.core.Lists.list;
 
 /**
  * Created by rhightower on 2/20/15.
@@ -1028,7 +1028,7 @@ public class PrototypeMain {
         /* Create user data service and client proxy. */
         ServiceQueue userDataService = serviceBuilder()
                                     .setServiceObject(new UserDataService())
-                                    .build().start();
+                                    .build().startServiceQueue();
         userDataService.startCallBackHandler();
         UserDataServiceClient userDataServiceClient = userDataService
                                 .createProxy(UserDataServiceClient.class);
@@ -1040,7 +1040,7 @@ public class PrototypeMain {
                 new RecommendationService(userDataServiceClient);
         ServiceQueue recommendationServiceQueue = serviceBuilder()
                 .setServiceObject(recommendationServiceImpl)
-                .build().start().startCallBackHandler();
+                .build().startServiceQueue().startCallBackHandler();
 
         RecommendationServiceClient recommendationServiceClient =
                 recommendationServiceQueue.createProxy(RecommendationServiceClient.class);

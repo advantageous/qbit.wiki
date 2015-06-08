@@ -92,7 +92,7 @@ This is the `/TodoServiceClientInterface`:
 ```java
 package io.advantageous.qbit.examples.client;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 import java.util.List;
 

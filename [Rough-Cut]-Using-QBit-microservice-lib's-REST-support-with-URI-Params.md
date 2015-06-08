@@ -143,7 +143,7 @@ import io.advantageous.qbit.http.request.HttpResponse;
 import io.advantageous.qbit.server.ServiceEndpointServer
 ServiceEndpointServer
 ServiceEndpointServer;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.qbit.system.QBitSystemManager;
 import org.boon.core.Sys;
 

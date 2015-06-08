@@ -204,10 +204,10 @@ package io.advantageous.qbit.example.recommendationengine;
 
 
 import io.advantageous.boon.Lists;
-import io.advantageous.boon.cache.SimpleCache;
+import io.advantageous.boon.cache.SimpleLRUCache;
 import io.advantageous.qbit.annotation.QueueCallback;
 import io.advantageous.qbit.annotation.QueueCallbackType;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -218,8 +218,8 @@ import static io.advantageous.qbit.service.ServiceProxyUtils.flushServiceProxy;
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
 
     private BlockingQueue<Runnable> callbacks = new ArrayBlockingQueue<Runnable>(10_000);
@@ -298,7 +298,7 @@ package io.advantageous.qbit.example.recommendationengine;
 
 import io.advantageous.qbit.annotation.QueueCallback;
 import io.advantageous.qbit.annotation.QueueCallbackType;
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.boon.core.Sys;
 
 import java.util.ArrayList;
@@ -354,7 +354,7 @@ The `ServiceQueue` manages threads/queues for a Service implementation so the se
 ```java
 package io.advantageous.qbit.example.recommendationengine;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 public interface UserDataServiceClient {
 
@@ -368,7 +368,7 @@ public interface UserDataServiceClient {
 ```java
 package io.advantageous.qbit.example.recommendationengine;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 import java.util.List;
 
@@ -396,7 +396,7 @@ import io.advantageous.qbit.service.ServiceQueue;
 
 import java.util.List;
 
-import static io.advantageous.boon.Lists.list;
+import static io.advantageous.boon.core.Lists.list;
 import static io.advantageous.qbit.service.ServiceBuilder.serviceBuilder;
 import static io.advantageous.qbit.service.ServiceProxyUtils.flushServiceProxy;
 
@@ -412,7 +412,7 @@ public class PrototypeMain {
         /* Create user data service and client proxy. */
         ServiceQueue userDataService = serviceBuilder()
                 .setServiceObject(new UserDataService())
-                .build().start();
+                .build().startServiceQueue();
         userDataService.startCallBackHandler();
         UserDataServiceClient userDataServiceClient = userDataService
                 .createProxy(UserDataServiceClient.class);
@@ -424,7 +424,7 @@ public class PrototypeMain {
                 new RecommendationService(userDataServiceClient);
         ServiceQueue recommendationServiceQueue = serviceBuilder()
                 .setServiceObject(recommendationServiceImpl)
-                .build().start().startCallBackHandler();
+                .build().startServiceQueue().startCallBackHandler();
 
         RecommendationServiceClient recommendationServiceClient =
                 recommendationServiceQueue.createProxy(RecommendationServiceClient.class);

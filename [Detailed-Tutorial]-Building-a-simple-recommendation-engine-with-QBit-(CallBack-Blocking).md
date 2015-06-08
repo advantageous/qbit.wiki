@@ -91,14 +91,14 @@ package io.advantageous.qbit.example.recommendationengine;
 
 
 import io.advantageous.boon.Lists;
-import io.advantageous.boon.cache.SimpleCache;
+import io.advantageous.boon.cache.SimpleLRUCache;
 import java.util.List;
 
 public class RecommendationService {
 
 
-    private final SimpleCache<String, User> users =
-            new SimpleCache<>(10_000);
+    private final SimpleLRUCache<String, User> users =
+            new SimpleLRUCache<>(10_000);
 
     public List<Recommendation> recommend(final String userName) {
         System.out.println("recommend called");
@@ -145,7 +145,7 @@ The `ServiceQueue` manages threads/queues for a Service implementation so the se
 ```java
 package io.advantageous.qbit.example.recommendationengine;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 
 import java.util.List;
 
@@ -231,7 +231,7 @@ Then wrap the service in a queue that manages threads so the service can be thre
  /* Wrap the service in a queue. */
         ServiceQueue recommendationServiceQueue = serviceBuilder()
                 .setServiceObject(recommendationServiceImpl)
-                .build().start().startCallBackHandler();
+                .build().startServiceQueue().startCallBackHandler();
 ```
 
 Create a proxy interface:
@@ -293,7 +293,7 @@ import io.advantageous.qbit.service.ServiceQueue;
 
 import java.util.List;
 
-import static io.advantageous.boon.Lists.list;
+import static io.advantageous.boon.core.Lists.list;
 import static io.advantageous.qbit.service.ServiceBuilder.serviceBuilder;
 import static io.advantageous.qbit.service.ServiceProxyUtils.flushServiceProxy;
 import static java.lang.System.out;
@@ -313,7 +313,7 @@ public class PrototypeMain {
         /* Wrap the service in a queue. */
         ServiceQueue recommendationServiceQueue = serviceBuilder()
                 .setServiceObject(recommendationServiceImpl)
-                .build().start().startCallBackHandler();
+                .build().startServiceQueue().startCallBackHandler();
 
         /* Create a proxy interface for the service. */
         RecommendationServiceClient recommendationServiceClient =

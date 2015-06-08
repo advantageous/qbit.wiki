@@ -117,7 +117,7 @@ Once this is done you can __test the service__, let's first explain the process:
 
 package io.advantageous.qbit.example.inproc;
 
-import io.advantageous.qbit.service.Callback;
+import io.advantageous.qbit.reactive.Callback;
 import io.advantageous.qbit.service.Service;
 import org.boon.core.Sys;
 
@@ -155,7 +155,7 @@ public class InProcExample {
          */
         final ServiceQueue service = serviceBuilder()
                 .setServiceObject(todoManagerImpl)
-                .build().start();
+                .build().startServiceQueue();
 
 
         /* Create Asynchronous proxy over Synchronous service. */
@@ -217,7 +217,7 @@ public class InProcExample {
         final ServiceQueue service = serviceBuilder()
                 .setQueueBuilder(queueBuilder().setBatchSize(1))
                 .setServiceObject(todoManagerImpl).setInvokeDynamic(false)
-                .build().start();
+                .build().startServiceQueue();
 
 
         /* Create Asynchronous proxy over Synchronous service. */
