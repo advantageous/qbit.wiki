@@ -1,12 +1,13 @@
 First question people usually ask me.
 How does QBit compare to X? 
 
-Where X is the favorite framework of the person.
+Where X is the favorite framework of the person or something they once read an article about.
 
 Often times that X is Spring Boot.
 
 So how does QBit compare, keep in mind, we have not done any serious perf tuning of QBit.
-We are more focused on features, and you could use QBit on a Spring project.
+We are more focused on features, and you could use QBit on a Spring project. 
+(I have used QBit running inside of Spring Boot, with Guice, running inside of Vert.x and raw.)
 
 Out of the box QBit REST compares to out of the box Spring REST as follows:
 
