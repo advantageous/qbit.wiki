@@ -7,7 +7,9 @@ Often times that X is Spring Boot.
 
 So how does QBit compare, keep in mind, we have not done any serious perf tuning of QBit.
 We are more focused on features, and you could use QBit on a Spring project. 
-(I have used QBit running inside of Spring Boot, with Guice, running inside of Vert.x and raw.)
+I have used QBit running inside of Spring Boot.
+QBit is a lib. It can run anywhere.
+QBit can run with Guice. You can run QBit inside of Vert.x.
 
 Out of the box QBit REST compares to out of the box Spring REST as follows:
 
@@ -160,5 +162,10 @@ QBit has a health system, a stats system, integrates with Consul, integrates wit
 * You can tweak QBit's queuing system to handle 200M+ TPS internal queuing. 
 * QBit has a high-speed, type safe event bus which can connect to other systems or just run really fast in the same process. 
 
+
+It is no mistake that QBit annotations look a lot like Spring MVC annotations.
+I spent a lot of years using Spring and Spring MVC. I like it.
+
+It also no mistake that you do not need Spring to run QBit. This allows QBit to be used in projects that are not using Spring (they do exist). 
 
 
