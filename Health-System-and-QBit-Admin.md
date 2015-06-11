@@ -53,7 +53,7 @@ You can also register for service queue health checks.
         final ServiceBuilder serviceBuilder = ServiceBuilder.serviceBuilder();
 
         final AdminBuilder qbitAdminBuilder = applicationContext.getBean("qbitAdminBuilder", AdminBuilder.class);
-        this.registerHealthChecksWithTTLInSeconds(qbitAdminBuilder.getHealthService(), longName,
+        serviceBuilder.registerHealthChecksWithTTLInSeconds(qbitAdminBuilder.getHealthService(), longName,
                 healthCheckTTL == null ? 5 : healthCheckTTL);
 
 ....
@@ -142,3 +142,23 @@ curl http://localhost:6001/services/qbit-admin/load-nodes
     }
 ]
 ```
+
+Registering for health checks can be done with the service bundle builder and the service endpoint server builder as well:
+
+```java
+
+
+        final ServiceBundleBuilder.serviceBundleBuilder = 
+                ServiceBundleBuilder.serviceBundleBuilder().getRequestQueueBuilder();
+
+        final ServiceBundle serviceBundle = serviceBundleBuilder
+                .setStatsCollector(statsCollector)
+                .build();
+
+        serviceBundle.start();
+
+        serviceBundle.addService(new MyService());
+
+```
+
+Every service added to the bundle will get stats support. 
