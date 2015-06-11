@@ -71,6 +71,8 @@ You can also register for stats health checks
 ```
 
 
+Once you do this, then you can query for health status.
+
 ```bash
 curl http://localhost:6001/services/qbit-admin/ok 
 ```
