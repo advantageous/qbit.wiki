@@ -1,5 +1,75 @@
 You can use AdminBuilder to create an admin utils.
 
+```java
+
+        final AdminBuilder adminBuilder = AdminBuilder.adminBuilder();
+
+        final ServiceEndpointServer adminServer =
+                adminBuilder.build();
+
+        adminServer.startServer();
+
+        final HealthServiceAsync healthService = adminBuilder.getHealthService();
+        healthService.register("foo", 1, TimeUnit.DAYS);
+        healthService.checkInOk("foo");
+        healthService.register("bar", 1, TimeUnit.DAYS);
+        healthService.checkInOk("bar");
+```
+
+You can also register for service queue health checks.
+
+```java
+
+    @Bean
+    public AdminBuilder qbitAdminBuilder() {
+
+        final int port = environment.getProperty("qbit.admin.server.port", Integer.class);
+        final String host = environment.getProperty("qbit.admin.server.host", String.class);
+
+
+        final AdminBuilder adminBuilder = AdminBuilder.adminBuilder()
+                .setPort(port).setHost(host);
+
+        return adminBuilder;
+    }
+
+
+    @Bean
+    public ServiceEndpointServer adminServiceEndpointServer(
+            final AdminBuilder adminBuilder) {
+        final ServiceEndpointServer adminServer =
+                adminBuilder.build();
+
+        adminServer.startServer();
+        return adminServer;
+
+    }
+
+....
+
+        final Integer healthCheckTTL = env.getProperty("qbit.app.healthCheckTTLSeconds", Integer.class);
+...
+
+        final ServiceBuilder serviceBuilder = ServiceBuilder.serviceBuilder();
+
+        final AdminBuilder qbitAdminBuilder = applicationContext.getBean("qbitAdminBuilder", AdminBuilder.class);
+        this.registerHealthChecksWithTTLInSeconds(qbitAdminBuilder.getHealthService(), longName,
+                healthCheckTTL == null ? 5 : healthCheckTTL);
+
+....
+```
+
+You can also register for stats health checks
+```java
+
+        final ServiceBuilder serviceBuilder = ServiceBuilder.serviceBuilder();
+...
+        final StatsCollector statsCollector = applicationContext.getBean("qbitStatsCollector", StatsCollector.class);
+
+        serviceBuilder.registerStatsCollections(longName, statsCollector, flushTimeSeconds, sampleEvery );
+
+```
+
 
 ```bash
 curl http://localhost:6001/services/qbit-admin/ok 
