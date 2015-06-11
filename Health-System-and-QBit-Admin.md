@@ -52,7 +52,11 @@ You can also register for service queue health checks.
 
         final ServiceBuilder serviceBuilder = ServiceBuilder.serviceBuilder();
 
-        final AdminBuilder qbitAdminBuilder = applicationContext.getBean("qbitAdminBuilder", AdminBuilder.class);
+        final AdminBuilder qbitAdminBuilder = 
+                 applicationContext.getBean("qbitAdminBuilder", AdminBuilder.class);
+        final HealthServiceAsync healthServiceAsync = 
+               qbitAdminBuilder.getHealthServiceBuilder().buildHealthSystemReporter();
+
         serviceBuilder.registerHealthChecksWithTTLInSeconds(qbitAdminBuilder.getHealthService(), longName,
                 healthCheckTTL == null ? 5 : healthCheckTTL);
 
