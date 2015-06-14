@@ -276,7 +276,9 @@ Now to test this example we need to wire up the services this is done as follows
 
 ```java
  /* Create you own private event bus. */
-EventManager privateEventBus = QBit.factory().createEventManager();
+EventManager privateEventBus =
+ EventManagerBuilder.eventManagerBuilder()
+ .setName("foo").build();
 final EventBusProxyCreator eventBusProxyCreator =
                 QBit.factory().eventBusProxyCreator();
 
@@ -341,7 +343,7 @@ employeeHiringServiceQueue.start();
 volunteeringServiceQueue.start();
 payrollServiceQueue.start();
 employeeBenefitsServiceQueue.start();
-``` 
+```
 
 -Create the __EmployeeHiringServiceClient__ proxy so we can hire a new employee to fire off the other services:
 
@@ -423,7 +425,10 @@ public class EmployeeEventExampleUsingChannelsToSendEvents {
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus =
+           EventManagerBuilder
+           .eventManagerBuilder().setName("foo")
+           .build();
 
         /* Create a service queue for this event bus. */
         ServiceQueue privateEventBusServiceQueue = serviceBuilder()

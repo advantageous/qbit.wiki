@@ -1,4 +1,4 @@
-This is the second part of this [Rough Cut on event bus for microservices](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus). 
+This is the second part of this [Rough Cut on event bus for microservices](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus).
 
 
 So I said this before and I will say this again.
@@ -6,7 +6,7 @@ QBit is a lib not a framework.
 You can use it with Spring, Vertx, Jetty, etc.
 It does not want to take over your world.
 
-QBit services and busses were designed to be composable. You can wire in QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else. 
+QBit services and busses were designed to be composable. You can wire in QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else.
 
 But if you look at the last example, with the system event bus, it is starting to look a lot like EJB. WHICH IS NOT A GOOD THING FOR QBIT. Well, you don't have to use the system event bus. QBit aint EJB.
 
@@ -20,7 +20,7 @@ You can develop QBit services in standalone jar files that do not have any compi
 
 Ok.. Enough monologue, let's get cracking.
 
-Continuing our last [last example of the event bus](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus). 
+Continuing our last [last example of the event bus](https://github.com/advantageous/qbit/wiki/%5BRough-Cut%5D-Working-with-event-bus).
 
 First step define your own interface to QBit event bus
 
@@ -38,7 +38,7 @@ First step define your own interface to QBit event bus
 
 Proxy client interfaces are by convention. If the interface matches, then it works. The method **clientProxyFlush** is a special method that will flush the events. When you do things by convention instead of my interface, then it is easier to mix and match different versions of jars. I learned this trick from Go. Go is strongly typed but supports interfaces. QBit and Boon do the same thing but for Java.
 
-To get this example to work, we only have to change one class and then we have to do some wiring to let the private bus know about the other services. QBit services and busses were designed to be composable. You can wire in QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else. 
+To get this example to work, we only have to change one class and then we have to do some wiring to let the private bus know about the other services. QBit services and busses were designed to be composable. You can wire in QBit Services into many event bus systems. This makes it easy to wire a service to listen to events coming from Kafka, RabbitMQ or something else.
 
 
 ```java
@@ -79,7 +79,7 @@ To get this example to work, we only have to change one class and then we have t
 ```
 
 We added an **EventManagerClient** and we use it to send messages. Your code it not tied to QBit at all.
-This code could work somewhere else. 
+This code could work somewhere else.
 
 
 QBit has callbacks for Queue events like queue is idle, queue just received a bunch of messages, queue is busy, queue reached its batch limit, queue is shutdown, queue ate my cat (just seeing if you are paying attention).
@@ -123,7 +123,7 @@ To add to the "Don't add compile time dependencies to QBit", I added an annotati
 
 ```
 
-The last example used the OnEvent from QBit, this example defines its own. So now our services truly are QBit agnostic. They don't care if QBit adds more callbacks or more annotations. It all works by convention. 
+The last example used the OnEvent from QBit, this example defines its own. So now our services truly are QBit agnostic. They don't care if QBit adds more callbacks or more annotations. It all works by convention.
 
 Next we create our own event bus:
 
@@ -131,7 +131,11 @@ Next we create our own event bus:
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus =
+           EventManagerBuilder
+           .eventManagerBuilder()
+           .setName("foo")
+           .build();
 
 ```
 
@@ -238,7 +242,7 @@ output
 Hired employee Employee{firstName='Rick', employeeId=1}
 Employee will be invited to the community outreach program Rick 1
 Employee added to payroll  Rick 1 100
-Employee enrolled into benefits system employee Rick 1 
+Employee enrolled into benefits system employee Rick 1
 ```
 
 ##Full code listing
@@ -405,7 +409,11 @@ public class EmployeeEventExampleUsingStandaloneEventBus {
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus =
+                      EventManagerBuilder
+                          .eventManagerBuilder()
+                          .setName("foo")
+                          .build();
 
         /* Create a service queue for this event bus. */
         ServiceQueue privateEventBusService = serviceBuilder()

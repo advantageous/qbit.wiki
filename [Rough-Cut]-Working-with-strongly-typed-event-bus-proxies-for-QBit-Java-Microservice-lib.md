@@ -6,7 +6,7 @@ Tutorials are classified:
 * Quick Start - Code centric tutorial focusing more on code then explanation
 * Detailed Tutorial - A lot of theory, explanation and background with some hand holding.
 
-Rough cuts will one day be a Quick Start or even a Detailed Tutorial, but right now. It is documentation. 
+Rough cuts will one day be a Quick Start or even a Detailed Tutorial, but right now. It is documentation.
 
 In the last example we used the event bus to "call" OnEvent methods on other services - sort of. We had to employ an event manager, and even though it was our event manager interface, we had weird method names to use like send and sendArray. Also we had to pass around event channel names which felt icky. It all worked fine, but wouldn't it be nice to not have our code tied to an event manager per se. We can still have callbacks/events, which just don't need to know that we are using an event manager.
 
@@ -28,7 +28,7 @@ In this example, we are going to do things a bit different. We are going to defi
     }
 ```
 
-Now we are sending out events with methods that abstract our use of an event manager. 
+Now we are sending out events with methods that abstract our use of an event manager.
 
 
 #### Using Strongly typed interface to event manager
@@ -36,7 +36,7 @@ Now we are sending out events with methods that abstract our use of an event man
 ```java
     public static class EmployeeHiringService {
 
-        final EmployeeEventManager eventManager;// <----------- Notice we use 
+        final EmployeeEventManager eventManager;// <----------- Notice we use
                                                 // EmployeeEventManager which is strongly typed
 
         public EmployeeHiringService (
@@ -62,9 +62,9 @@ Now we are sending out events with methods that abstract our use of an event man
             //Does stuff to hire employee
 
 
-            eventManager.sendNewEmployee( employee); // <------------------ 
+            eventManager.sendNewEmployee( employee); // <------------------
                                                      //  Strongly typed method call
-            eventManager.sendSalaryChange( employee, salary );// <------------------ 
+            eventManager.sendSalaryChange( employee, salary );// <------------------
                                                               // Strongly typed method call
 
         }
@@ -72,7 +72,7 @@ Now we are sending out events with methods that abstract our use of an event man
     }
 ```
 
-#### To wire this in do this 
+#### To wire this in do this
 
 ```java
 
@@ -94,7 +94,7 @@ Now we are sending out events with methods that abstract our use of an event man
         ServiceQueue employeeHiringService = serviceBuilder()
                 .setServiceObject(employeeHiring)
                 .setInvokeDynamic(false).build();
-      
+
 
         /* Now wire in the event bus so it can fire events into the service queues. */
         privateEventBus.joinService(payrollService);
@@ -115,7 +115,7 @@ Now we are sending out events with methods that abstract our use of an event man
 ```
 
 
-I also included strongly typed (no magic method) queue listener callbacks. 
+I also included strongly typed (no magic method) queue listener callbacks.
 
 ```java
         @QueueCallback(QueueCallbackType.EMPTY)
@@ -133,7 +133,7 @@ I also included strongly typed (no magic method) queue listener callbacks.
 As before and always, you can use your own annotations and enums or use the ones that ship with QBit.
 
 
-Now we can have a service that can have 0 tie to QBit. You could with some elbow grease use your implementation in Akka and QBit. I hate framework tie-in which is why QBit is a lib not a framework. Use it how, when you want. 
+Now we can have a service that can have 0 tie to QBit. You could with some elbow grease use your implementation in Akka and QBit. I hate framework tie-in which is why QBit is a lib not a framework. Use it how, when you want.
 
 #### Complete Example
 
@@ -293,7 +293,9 @@ public class EmployeeEventExampleUsingEventProxyToSendEvents {
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus =
+                    EventManagerBuilder.eventManagerBuilder()
+                      .setName("foo").build();
 
         /* Create a service queue for this event bus. */
         ServiceQueue privateEventBusService = serviceBuilder()

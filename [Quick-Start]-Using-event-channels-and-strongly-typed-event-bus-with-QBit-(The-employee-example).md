@@ -93,7 +93,11 @@ public class EmployeeEventExampleUsingChannelsToSendEvents {
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus =
+            EventManagerBuilder
+            .eventManagerBuilder()
+            .setName("foo")
+            .build();
 
         /* Create a service queue for this event bus. */
         ServiceQueue privateEventBusServiceQueue = serviceBuilder()

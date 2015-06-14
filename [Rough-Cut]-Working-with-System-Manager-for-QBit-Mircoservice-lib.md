@@ -1,6 +1,6 @@
-The name system event manager sounds scary. 
-It seems like this might be a container or something. 
-It is not. 
+The name system event manager sounds scary.
+It seems like this might be a container or something.
+It is not.
 
 A **SystemManager** is a manager that manages the start and shutdown of QBit Services, Servers, and Queues.
 You register the top level areas in your module. Then you await their being shutdown.
@@ -97,7 +97,7 @@ Now instead of calling start on each service, we can start them all in the order
 
 This also works for QueueBuilder, HttpServerBuilder, HttpClientBuilder, ServiceBundleBuilder, ServiceBuilder, EndpointServerBuilder.
 
-If we were starting up in a container of some sort Spring of a Servlet engine or Vertx, then we would call 
+If we were starting up in a container of some sort Spring of a Servlet engine or Vertx, then we would call
 ```java
 
         systemManager.shutDown();
@@ -111,10 +111,10 @@ If we were writing a standalone app with QBit (which you can do), and we wanted 
 ```java
 
         systemManager.waitForShutdown();
-        
+
 ```
 
-The waitForShutdown() method uses a countdown latch and will wait for each service that is started to shutdown. 
+The waitForShutdown() method uses a countdown latch and will wait for each service that is started to shutdown.
 
 
 If let's say we were writing a test or an example, and we wanted shutdown everything after 6 seconds and we wanted to see waitForShutdown work we could do this (turn log debugging on):
@@ -138,23 +138,23 @@ If let's say we were writing a test or an example, and we wanted shutdown everyt
 With debug log turned on, we will get:
 
 ```java
-registerService Service{debug=false, service=BoonEventManager} 
-registerService Service{debug=false, service=EmployeeHiringService} 
-registerService Service{debug=false, service=PayrollService} 
-registerService Service{debug=false, service=BenefitsService} 
-registerService Service{debug=false, service=VolunteerService} 
-startAll 5 
-startAll 5 
+registerService Service{debug=false, service=BoonEventManager}
+registerService Service{debug=false, service=EmployeeHiringService}
+registerService Service{debug=false, service=PayrollService}
+registerService Service{debug=false, service=BenefitsService}
+registerService Service{debug=false, service=VolunteerService}
+startAll 5
+startAll 5
 Hired employee Employee{firstName='Rick', employeeId=1}
 Employee added to payroll  Rick 1 100
 Employee enrolled into benefits system employee Rick 1
 Employee will be invited to the community outreach program Rick 1
-serviceShutDown 4 
-serviceShutDown 3 
-serviceShutDown 2 
-serviceShutDown 1 
-serviceShutDown Shutdown complete! 
-0 
+serviceShutDown 4
+serviceShutDown 3
+serviceShutDown 2
+serviceShutDown 1
+serviceShutDown Shutdown complete!
+0
 Shutdown complete from my sample
 ```
 
@@ -187,8 +187,8 @@ Employee enrolled into benefits system employee Rick 1
 Employee added to payroll  Rick 1 100
 Calling shutdown
 
- 
-Shutdown complete from my sample 
+
+Shutdown complete from my sample
 
 ```
 
@@ -350,7 +350,9 @@ public class UsingShutDown {
 
 
         /* Create you own private event bus. */
-        EventManager privateEventBus = QBit.factory().createEventManager();
+        EventManager privateEventBus = EventManagerBuilder
+        .eventManagerBuilder()
+        .setName("foo").build();
 
 
         final EventBusProxyCreator eventBusProxyCreator =
