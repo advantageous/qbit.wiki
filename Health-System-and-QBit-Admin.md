@@ -52,9 +52,9 @@ You can also register for service queue health checks.
 
         final ServiceBuilder serviceBuilder = ServiceBuilder.serviceBuilder();
 
-        final AdminBuilder qbitAdminBuilder = 
+        final AdminBuilder qbitAdminBuilder =
                  applicationContext.getBean("qbitAdminBuilder", AdminBuilder.class);
-        final HealthServiceAsync healthServiceAsync = 
+        final HealthServiceAsync healthServiceAsync =
                qbitAdminBuilder.getHealthServiceBuilder().buildHealthSystemReporter();
 
         serviceBuilder.registerHealthChecksWithTTLInSeconds(qbitAdminBuilder.getHealthService(), longName,
@@ -78,7 +78,7 @@ You can also register for stats health checks
 Once you do this, then you can query for health status.
 
 ```bash
-curl http://localhost:6001/services/qbit-admin/ok 
+curl http://localhost:6001/services/qbit-admin/ok
 ```
 
 Returns true if all internal service queues are running.
@@ -152,7 +152,7 @@ Registering for health checks can be done with the service bundle builder and th
 ```java
 
 
-        final ServiceBundleBuilder.serviceBundleBuilder = 
+        final ServiceBundleBuilder.serviceBundleBuilder =
                 ServiceBundleBuilder.serviceBundleBuilder().getRequestQueueBuilder();
 
         final ServiceBundle serviceBundle = serviceBundleBuilder
@@ -165,4 +165,4 @@ Registering for health checks can be done with the service bundle builder and th
 
 ```
 
-Every service added to the bundle will get stats support. 
+Every service added to the bundle will get stats support.

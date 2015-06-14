@@ -29,7 +29,7 @@ Microservices is now a very popular term. Microservices as of now has no solid d
 -You use a fatjar that is runnable as a process (or sharded services)
 Or you use gradle distZip or distTar
 
--Your code is non-blocking. If you have to use a blocking API for integration, you do it from a non-blocking worker pool. 
+-Your code is non-blocking. If you have to use a blocking API for integration, you do it from a non-blocking worker pool.
 
 ## Building Microservices using QBit.
 This wiki will walk trough the process of building simple microservices using QBit in baby steps.  
@@ -69,7 +69,7 @@ and when we load:
 ```bash
 http://localhost:9090/main/my/service/add2/3/4
 ```
- 
+
 we get:
 
 ```bash
@@ -86,8 +86,8 @@ curl -X POST http://localhost:9090/main/dir/department/?departmentId=1&name=Engi
 add an employee:
 ```bash
 curl -H "Content-Type: application/json" -X POST /
--d '{"firstName":"Rick","lastName":"Hightower", "id": 1}'  / 
-http://localhost:9090/main/dir/department/employee/?departmentId=1          
+-d '{"firstName":"Rick","lastName":"Hightower", "id": 1}'  /
+http://localhost:9090/main/dir/department/employee/?departmentId=1
 ```
 
 To list the employee:
@@ -177,7 +177,7 @@ gradle clean build
 
 To run it simply:
 
-```bash 
+```bash
 gradle run
 ```
 
@@ -204,7 +204,7 @@ $ find . -name "*.zip"
 
 Unzip the file and store it wherever you like:
 ```bash
-unzip ./build/distributions/restful-qbit-1.0.zip -d /opt/example/ 
+unzip ./build/distributions/restful-qbit-1.0.zip -d /opt/example/
 ```
 here it is stored under `~/opt/example`. Now we can run this simple `Hello World` example from the installed directory:
 
@@ -262,17 +262,13 @@ To bind in the service to a port:
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
 import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer serviceServer = EndpointServerBuilder
+        final ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .endpointServerBuilder()
                 .setPort(9090).build();
         serviceServer.initServices(new PongService());
@@ -284,9 +280,7 @@ ServiceEndpointServer serviceServer = EndpointServerBuilder
 Notice we pass an instance of the PongService to the initServices of the service server. If we want to change the root address from "services" to something else we could do this here it is changed from `services` to `main`:
 
 ```java
- final ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer serviceServer = EndpointServerBuilder
+ final ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -329,17 +323,13 @@ To add this new service to main do the following:
 ```java
 package io.advantageous.examples;
 
-import io.advantageous.qbit.server.ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
 import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer serviceServer = EndpointServerBuilder
+        final ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -424,7 +414,7 @@ To list a department:
     }
 ```
  To remove an employee; here it find the employee in which department resides and removes it:
-```java 
+```java
 @RequestMapping(value = "/employee", method = RequestMethod.DELETE)
     public boolean removeEmployee(@RequestParam("id") final long employeeId) {
 
@@ -478,17 +468,13 @@ Add this new service `EmployeeDirectoryService` to main:
 ```java
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.server.ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
 import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer serviceServer = EndpointServerBuilder
+        final ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -504,7 +490,7 @@ Before we test these examples let's list the entire code for these examples:
 
 ##The Full Code Listings
 
-####Employee.java Listing 
+####Employee.java Listing
 
 `~/src/main/java/io.advantageous.qbit.example/Employee.java`
 
@@ -814,17 +800,13 @@ public class EmployeeDirectoryService {
 ```java
 package io.advantageous.qbit.example;
 
-import io.advantageous.qbit.server.ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
 import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class Main {
 
     public static void main(String... args) {
-        final ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer serviceServer = EndpointServerBuilder
+        final ServiceEndpointServer serviceServer = EndpointServerBuilder
                 .endpointServerBuilder()
                 .setUri("/main")
                 .setPort(9090).build();
@@ -839,7 +821,7 @@ ServiceEndpointServer serviceServer = EndpointServerBuilder
 
 ####build.gradle Listing
 
-```gradle 
+```gradle
 
 group = 'io.advantageous.qbit'
 apply plugin: 'idea'
@@ -906,7 +888,7 @@ idea {
 
 ##Testing The examples
 
-With your terminal `cd microservices-using-qbit` 
+With your terminal `cd microservices-using-qbit`
 
 ####Test the First example
 
@@ -944,7 +926,7 @@ BUILD SUCCESSFUL
 ```
 
 ####Testing the second example
- 
+
 `gradle runMain` keep this terminal window running for the remaining examples, then open up another terminal window.
 
 Then `curl http://localhost:9090/main/pongservice/ping` you should get the following:
@@ -982,14 +964,14 @@ If terminal asks you if it is true press enter and your department will be added
 To add employees to the departments:
 ```bash
 curl -H "Content-Type: application/json" -X POST /
--d '{"firstName":"Rick","lastName":"Hightower", "id": 1}'  / 
+-d '{"firstName":"Rick","lastName":"Hightower", "id": 1}'  /
 http://localhost:9090/main/dir/departme\
-nt/employee/?departmentId=1                                                                                                                          
+nt/employee/?departmentId=1
 
 curl -H "Content-Type: application/json" -X POST  /
 -d '{"firstName":"Diana","lastName":"Hightower", "id": 2}'  /
 http://localhost:9090/main/dir/departm\
-ent/employee/?departmentId=2                                                                                                                         
+ent/employee/?departmentId=2
 ```
 
 To list employees do the following:
@@ -1019,12 +1001,12 @@ curl http://localhost:9090/main/dir/department/1
 ```
 
 you should get:
-```bash 
+```bash
 {"id":1,"employees":[{"firstName":"Rick","lastName":"Hightower","id":1}]}
 ```
 
 To delete an employee:
-```bash 
+```bash
 curl -H "Content-Type: application/json" -X DELETE  /
 http://localhost:9090/main/dir/employee?id=2
 ```
@@ -1037,11 +1019,11 @@ curl http://localhost:9090/main/dir/employee/2
 this time it won't return `{"firstName":"Diana","lastName":"Hightower","id":2}` like it did before.
 
 You can also delete an employee from a specific department:
-```bash 
+```bash
 curl -H "Content-Type: application/json" -X DELETE  \
 http://localhost:9090/main/dir/department/1/employee?id=2
 ```
 That is it we are done...
 
 ##Summary
-In this wiki we went over four simple examples to demonstrate how to build Microservices using QBit and we also tested them, see you in the next tutorial! 
+In this wiki we went over four simple examples to demonstrate how to build Microservices using QBit and we also tested them, see you in the next tutorial!

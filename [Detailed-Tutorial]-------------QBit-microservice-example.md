@@ -1,10 +1,10 @@
 ### Overview
-QBit is a micro service framework. 
-Let's create a simple QBit example. 
-We will create a TODO example with QBit and gradle. 
+QBit is a micro service framework.
+Let's create a simple QBit example.
+We will create a TODO example with QBit and gradle.
 Later examples will show how to do this with maven and QBit.
 
-QBit is very fast. The programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more details in future tutorials. This tutorial is to break the ice. 
+QBit is very fast. The programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more details in future tutorials. This tutorial is to break the ice.
 
 The example we create will be available via REST/JSON.
 We will make it a standalone application using Gradle.
@@ -21,7 +21,7 @@ curl localhost:8080/services/todo-service/todo/count
 To add a new TODO item.
 
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"name":"xyz","decription":"xyz"}' http://localhost:8080/services/todo-service/todo 
+curl -X POST -H "Content-Type: application/json" -d '{"name":"xyz","decription":"xyz"}' http://localhost:8080/services/todo-service/todo
 ```
 
 To get a list of TODO items
@@ -182,20 +182,16 @@ public class TodoService {
 
 ### Main method to run service
 
-Notice the use of **RequestMapping**, it works in much the same way as the Spring MVC REST annotations. 
-It provides a subset of what Spring MVC provides. 
+Notice the use of **RequestMapping**, it works in much the same way as the Spring MVC REST annotations.
+It provides a subset of what Spring MVC provides.
 
-The **add** method gets called when someone POSTs to the URI /todo. 
+The **add** method gets called when someone POSTs to the URI /todo.
 
 
-To run this service, you need to start it up. You do this with a **ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer**.
-Starting up a ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer is easier than you might think. A service bundle can specify different threading models so that all services in the bundle run in the same thread or run in different threads.
+To run this service, you need to start it up. You do this with a **ServiceEndpointServer**.
+Starting up a ServiceEndpointServer is easier than you might think. A service bundle can specify different threading models so that all services in the bundle run in the same thread or run in different threads.
 
-QBit uses apartment model threading for Services. It uses a very efficient queuing mechanism to limit the amount of handoff between the IO threads and the service threads. 
+QBit uses apartment model threading for Services. It uses a very efficient queuing mechanism to limit the amount of handoff between the IO threads and the service threads.
 
 
 Main method
@@ -203,17 +199,13 @@ Main method
 ```java
 package io.advantageous.qbit.examples;
 
-import io.advantageous.qbit.server.ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
 import io.advantageous.qbit.server.EndpointServerBuilder;
 
 public class TodoMain {
 
     public static void main(String... args) {
-        ServiceEndpointServer
-ServiceEndpointServer
-ServiceEndpointServer server = new EndpointServerBuilder().build();
+        ServiceEndpointServer server = new EndpointServerBuilder().build();
         server.initServices(new TodoService());
         server.start();
     }
@@ -222,11 +214,11 @@ ServiceEndpointServer server = new EndpointServerBuilder().build();
 
 ```
 
-**EndpointServerBuilder** allows you to setup properties like PORT and NIC interface that you are binding your service to. It also has tweak-able settings for performance, which will make more sense to cover in and advanced tutorial. 
+**EndpointServerBuilder** allows you to setup properties like PORT and NIC interface that you are binding your service to. It also has tweak-able settings for performance, which will make more sense to cover in and advanced tutorial.
 
-Services are available over REST and WebSocket. 
+Services are available over REST and WebSocket.
 
-To run this service, you need gradle. 
+To run this service, you need gradle.
 
 Gradle commands you might care about:
 
@@ -246,13 +238,13 @@ The above runs the example from gradle.
 
 ```bash
 gradle distZip
-unzip ./build/distributions/qbit-example-0.1-SNAPSHOT.zip 
+unzip ./build/distributions/qbit-example-0.1-SNAPSHOT.zip
 qbit-example-0.1-SNAPSHOT/bin/qt-example
 
 ```
 
-Since we are using gradle we can easily distribute a zip file (or tar file) with all of the jar files we need to execute our service. 
+Since we are using gradle we can easily distribute a zip file (or tar file) with all of the jar files we need to execute our service.
 
-This concludes our first getting started tutorial. QBit is very fast. But although the programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more in future tutorials. Stay tuned. 
+This concludes our first getting started tutorial. QBit is very fast. But although the programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more in future tutorials. Stay tuned.
 
 If you are in a hurry and want more information, see [More examples of using QBit](https://github.com/advantageous/qbit/wiki/QBit-Docs).
