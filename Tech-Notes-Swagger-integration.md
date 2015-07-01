@@ -4,6 +4,7 @@ We are not there yet.
 But we are working on it. 
 The idea being that we can generate a JSON file that can be imported into Swagger UI and then generate clients for endpoints.
 
+Later we will most likely add support for:
 http://raml.org/
 
 It is not done yet.
@@ -135,3 +136,128 @@ QBit has its own meta that we use to convert to swagger.
 
 See the class `io.advantageous.qbit.meta.swagger.MetaTransformerFromQbitMetaToSwagger` to see progress.
 
+
+Update...
+
+We are able to convert classes into defintions.
+
+Give this.
+
+```java
+
+    public static class Phone {
+
+        String countryCode;
+        String areaCode;
+        String digits;
+    }
+
+    public static class Employee {
+
+        Phone phone;
+        String name;
+        int age;
+        long iq;
+
+        byte byteA;
+        Byte byteB;
+        byte[] byteC;
+        Byte[] byteD;
+
+        float floatA;
+        Float floatB;
+
+        double dA;
+        Double dB;
+
+    }
+
+    public static class Department {
+        List<Employee> employeeList;
+        Employee[] employeeArray;
+    }
+
+```
+
+We can produce this set of definitions.
+
+```javascript
+{
+    "Department": {
+        "properties": {
+            "employeeList": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/definitions/Employee"
+                }
+            },
+            "employeeArray": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/definitions/Employee"
+                }
+            }
+        }
+    },
+    "Employee": {
+        "properties": {
+            "phone": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/definitions/Object"
+                }
+            },
+            "name": {
+                "type": "string"
+            },
+            "age": {
+                "type": "integer",
+                "format": "int32"
+            },
+            "iq": {
+                "type": "integer",
+                "format": "int64"
+            },
+            "byteA": {
+                "type": "string",
+                "format": "byte"
+            },
+            "byteB": {
+                "type": "string",
+                "format": "byte"
+            },
+            "byteC": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "format": "byte"
+                }
+            },
+            "byteD": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "format": "byte"
+                }
+            },
+            "floatA": {
+                "type": "number",
+                "format": "float"
+            },
+            "floatB": {
+                "type": "number",
+                "format": "float"
+            },
+            "dA": {
+                "type": "number",
+                "format": "double"
+            },
+            "dB": {
+                "type": "number",
+                "format": "double"
+            }
+        }
+    },
+    "Object": {}
+}
+```
