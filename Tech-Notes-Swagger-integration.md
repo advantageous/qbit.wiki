@@ -243,11 +243,11 @@ We are able to generate these:
                     },
                     {
                         "name": "arg2",
-                        "in": "body",
+                        "in": "header",
                         "type": "integer"
                     },
                     {
-                        "in": "body",
+                        "in": "THIS QBIT FEATURE URI POSITIONAL PARAM IS NOT SUPPORTED BY SWAGGER",
                         "type": "number"
                     },
                     {
