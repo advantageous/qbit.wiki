@@ -10,6 +10,7 @@ http://raml.org/
 It is not done yet.
 
 
+
 Update....
 
 Given these....
@@ -234,6 +235,27 @@ We are able to generate these:
                 "produces": [
                     "application/json"
                 ],
+                "parameters": [
+                    {
+                        "name": "arg1",
+                        "in": "query",
+                        "type": "string"
+                    },
+                    {
+                        "name": "arg2",
+                        "in": "body",
+                        "type": "integer"
+                    },
+                    {
+                        "in": "body",
+                        "type": "number"
+                    },
+                    {
+                        "name": "arg4",
+                        "in": "path",
+                        "type": "number"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "schema": {
@@ -249,6 +271,13 @@ We are able to generate these:
                 "produces": [
                     "application/json"
                 ],
+                "parameters": [
+                    {
+                        "name": "arg1",
+                        "in": "query",
+                        "type": "string"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "schema": {
@@ -263,6 +292,32 @@ We are able to generate these:
                 "operationId": "method2",
                 "produces": [
                     "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "type": "number"
+                    },
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "type": "number"
+                    }
                 ],
                 "responses": {
                     "200": {
@@ -294,6 +349,16 @@ We are able to generate these:
                 "produces": [
                     "application/json"
                 ],
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/Department"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "schema": {
@@ -305,7 +370,6 @@ We are able to generate these:
         }
     }
 }
-
 ```
 
 
