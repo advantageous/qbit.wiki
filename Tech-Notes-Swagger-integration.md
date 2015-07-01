@@ -204,7 +204,7 @@ We can produce this set of definitions.
             "phone": {
                 "type": "array",
                 "items": {
-                    "$ref": "#/definitions/Object"
+                    "$ref": "#/definitions/Phone"
                 }
             },
             "name": {
@@ -258,6 +258,6 @@ We can produce this set of definitions.
             }
         }
     },
-    "Object": {}
+    "Phone": {...}
 }
 ```
