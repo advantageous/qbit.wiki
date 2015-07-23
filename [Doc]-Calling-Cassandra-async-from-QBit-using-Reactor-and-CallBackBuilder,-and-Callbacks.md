@@ -67,7 +67,7 @@ public class CassandraService {
 
 ```
 
-Note that `Futures` comes from the Guava library from google. [Data stax has a nice tutorial on using Cassandra async API with Guava](http://www.datastax.com/dev/blog/java-driver-async-queries).
+Note that `Futures` from Cassandra driver support comes from the Guava library from google. [DataStax has a nice tutorial on using Cassandra async API with Guava](http://www.datastax.com/dev/blog/java-driver-async-queries).
 
 In this example we have a service called `EventStorageService` which endeavors to store an event into Cassandra. Most of the plumbing and tables DDL for the Event have been omitted. This is not a Cassandra tutorial by any means.
 
@@ -117,6 +117,8 @@ public class EventStorageService {
 
 	}
 
+
+
 ```
 
 Note that QBit uses a `callbackBuilder` so the constituent parts of a callback can be lambda expressions.
@@ -147,7 +149,15 @@ We initialize the `Reactor` in the constructor of the `EventStorageService` as s
 
 To enable the reactor, we must call it from service queue callback method of idle, limit and empty. One merely needs to call `reactor.process` from the callback, and it will periodically check for timeouts and such.
 
+#### Calling reactor process to process callbacks and handle timeouts
 ```java
+	@QueueCallback({
+			QueueCallbackType.LIMIT, 
+			QueueCallbackType.IDLE,
+			QueueCallbackType.EMPTY})
+	public void process() {
+		reactor.process();
+	}
 
 ```
 
