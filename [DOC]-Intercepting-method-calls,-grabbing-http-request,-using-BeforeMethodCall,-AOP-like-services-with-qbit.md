@@ -259,3 +259,37 @@ public class TestMain {
 ```
 
 There was a slight [bug](https://github.com/advantageous/qbit/issues/314) in the `ServiceBuilder`. It was not passing the `BeforeMethodCall` to the service queue. It has been remedied and will be in the 0.8.16-RELEASE. 
+
+Now you can take this example a step further.
+
+Let's say you want to return something other than JSON. Perhaps, God forbid, XML.
+
+
+
+You create a callback, but never call it. 
+
+Then you grab the request object. Output whatever you want with no worry about JSON encoding.
+Mark the request as handled, and you are off to the races.
+
+
+
+```java
+@RequestMapping(value = "/event", method = RequestMethod.POST)
+public void event(final Callback<Boolean> callback, final Event event) {
+
+    final HttpRequest httpRequest = currentRequest.get();
+
+    System.out.println(httpRequest.address());
+
+    System.out.println(httpRequest.params().baseMap());
+    //storeServiceClient.addEvent(callback, event);
+
+    httpRequest.getReceiver().respond(200, "blue"); //do whatever you want, it will not escape it further.
+    httpRequest.handled();
+
+}
+```
+
+The key here is don’t call the callback. And remember to mark the request as handled, then you can do whatever you want. 
+
+Send whatever text that you want. In the case of SOLR query that get JSON from SOLR that you do not want to double JSON encode, it will not double encode SOLR JSON string.
