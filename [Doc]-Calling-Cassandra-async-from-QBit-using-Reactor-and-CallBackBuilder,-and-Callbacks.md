@@ -118,18 +118,18 @@ public class EventStorageService {
 
 
 
-	private ResultSet add (EventStorageRecord storageRec) {
-		logger.info("Storing  the record with storage-key {} ", storageRec.getStorageKey());
-		
-		ResultSet resultSet = null;
+
+	public void addEventStorageRecordAsync (final Callback<ResultSet> callback, 
+											final EventStorageRecord storageRec) {
+		logger.info("Storing  the record with storage-key {} async  ", storageRec.getStorageKey());
+
 		if(storageRec != null) {
 
 			SimpleStatement simpleStatement = ...;
-			resultSet = cassandraService.execute(simpleStatement);
+			cassandraService.executeAsync(callback, simpleStatement);
 
 		}
 
-		return (resultSet ) ;
 
 	}
 
