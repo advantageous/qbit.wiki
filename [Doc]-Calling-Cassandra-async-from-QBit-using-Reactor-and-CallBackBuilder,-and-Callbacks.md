@@ -100,7 +100,6 @@ public class EventStorageService {
 
 
 	@RequestMapping(value = "/event", method = RequestMethod.POST)
-	@OnEvent(IngestionService.NEW_EVENT_CHANNEL)
 	public void addEventAsync (final Callback<Boolean> statusCallback, final Event event) {
 		logger.debug("Storing Event  async {} " , event);
 		final EventStorageRecord storageRec = EventConverter.toStorageRec(event);
@@ -117,6 +116,22 @@ public class EventStorageService {
 
 	}
 
+
+
+	private ResultSet add (EventStorageRecord storageRec) {
+		logger.info("Storing  the record with storage-key {} ", storageRec.getStorageKey());
+		
+		ResultSet resultSet = null;
+		if(storageRec != null) {
+
+			SimpleStatement simpleStatement = ...;
+			resultSet = cassandraService.execute(simpleStatement);
+
+		}
+
+		return (resultSet ) ;
+
+	}
 
 
 ```
@@ -221,4 +236,3 @@ public interface AsyncFutureCallback<T> extends Runnable, Callback<T>, Future<T>
 }
 
 ```
-
