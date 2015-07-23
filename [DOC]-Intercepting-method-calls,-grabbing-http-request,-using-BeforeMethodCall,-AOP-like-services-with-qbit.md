@@ -22,7 +22,7 @@ public interface BeforeMethodCall {
 
 ```
 
-With this interface you can intercept a method call. If you register it with a `ServiceQueue` via the `ServiceBuilder` then the method interception happens in the same thread as the service queue method calls.
+With this `BeforeMethodCall` interface you can intercept a method call. If you register it with a `ServiceQueue` via the `ServiceBuilder` then the method interception happens in the same thread as the service queue method calls.
 
 If you return false from the before method then the call will not be made. You can also intercept calls at the `ServiceBundle` and the `ServiceEndpointServer` levels using the `EndpointServerBuilder` and the `ServiceBundleBuilder`. When you register a `BeforeMethodCall` with a service bundle or and server end point, it gets called before the method is enqueued to the actual service queue. When you register a `BeforeMethodCall` with a service queue, it gets called right before the method gets invoked in the same thread as the service queue, i.e., in the service thread, which is most useful for capturing the `HttpRequest`.
 
@@ -61,6 +61,8 @@ public class PushService {
 
 Now in the main method, we will need to construct the service and then register the service with the endpoint.
 
+Notice the `private final ThreadLocal<HttpRequest> currentRequest;` because we will use that to store the current http request.
+
 #### Register a ServiceQueue with an end point server
 ```java
 final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
@@ -97,3 +99,163 @@ When we create the service queue (`pushServiceQueue`) for `pushService`, we want
                 .buildAndStart();
 
 ```
+
+The full example is a bit longer as it has some other things not mentioned in this article. 
+
+```java
+
+public class Event {
+
+    private final String name;
+
+    public Event(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+}
+
+....
+
+
+import io.advantageous.qbit.annotation.*;
+import io.advantageous.qbit.admin.ManagedServiceBuilder;
+import io.advantageous.qbit.http.request.HttpRequest;
+import io.advantageous.qbit.reactive.Callback;
+import io.advantageous.qbit.reactive.Reactor;
+import io.advantageous.qbit.reactive.ReactorBuilder;
+import io.advantageous.qbit.server.ServiceEndpointServer;
+import io.advantageous.qbit.service.ServiceQueue;
+
+import java.util.concurrent.TimeUnit;
+
+
+
+/**
+ * Created by rhightower.
+ */
+@RequestMapping("/api")
+public class PushService {
+
+
+    private final Reactor reactor;
+    private final StoreServiceClient storeServiceClient;
+
+    private final ThreadLocal<HttpRequest> currentRequest;
+
+    public PushService(final Reactor reactor,
+                       final StoreServiceClient storeServiceClient) {
+        this.reactor = reactor;
+        this.storeServiceClient = storeServiceClient;
+        this.currentRequest = new ThreadLocal<>();
+    }
+
+    @RequestMapping("/hi")
+    public String sayHi() {
+        return "hi";
+    }
+
+    @RequestMapping(value = "/event", method = RequestMethod.POST)
+    public void event(final Callback<Boolean> callback, final Event event) {
+
+        final HttpRequest httpRequest = currentRequest.get();
+
+        System.out.println(httpRequest.address());
+
+        System.out.println(httpRequest.params().baseMap());
+        storeServiceClient.addEvent(callback, event);
+
+    }
+
+    @QueueCallback({QueueCallbackType.LIMIT, QueueCallbackType.EMPTY, QueueCallbackType.IDLE})
+    public void load() {
+
+        reactor.process();
+    }
+
+
+    public static void main(String... args) {
+
+
+        /* Using new snapshot 2. */
+        final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
+
+        final StoreService storeService = new StoreService();
+
+
+        final ServiceQueue serviceQueue = managedServiceBuilder.createServiceBuilderForServiceObject(storeService)
+                .buildAndStartAll();
+
+        final StoreServiceClient storeServiceClient = serviceQueue.createProxyWithAutoFlush(StoreServiceClient.class,
+                100, TimeUnit.MILLISECONDS);
+
+
+        final PushService pushService = new PushService(ReactorBuilder.reactorBuilder().build(),
+                storeServiceClient);
+
+        final ServiceEndpointServer serviceEndpointServer = managedServiceBuilder.getEndpointServerBuilder()
+                .setUri("/")
+                .build();
+
+        final ServiceQueue pushServiceQueue = managedServiceBuilder
+                .createServiceBuilderForServiceObject(pushService)
+                .setResponseQueue(serviceEndpointServer.serviceBundle().responses())
+                .setBeforeMethodCall(call -> {
+
+                    pushService.currentRequest.set((HttpRequest) call.originatingRequest());
+                    return true;
+                })
+                .buildAndStart();
+
+        serviceEndpointServer.addServiceQueue("/api/pushservice", pushServiceQueue);
+
+
+        serviceEndpointServer.startServer();
+
+        /* Wait for the service to shutdown. */
+        managedServiceBuilder.getSystemManager().waitForShutdown();
+
+    }
+
+}
+...
+
+public class StoreService {
+
+    public boolean addEvent(final Event event) {
+
+        return true;
+    }
+
+}
+...
+
+import io.advantageous.qbit.reactive.Callback;
+
+public interface StoreServiceClient {
+
+    void addEvent(final Callback<Boolean> callback, final Event event);
+}
+...
+import io.advantageous.boon.json.JsonFactory;
+import io.advantageous.qbit.http.HTTP;
+
+import static io.advantageous.boon.core.IO.puts;
+
+public class TestMain {
+
+    public static void main(final String... args) throws Exception {
+
+
+        HTTP.Response hello = HTTP.jsonRestCallViaPOST("http://localhost:9090/api/event", JsonFactory.toJson(new Event("hello")));
+
+        puts(hello.body(), hello.status());
+    }
+}
+
+```
+
+There was a slight [bug](https://github.com/advantageous/qbit/issues/314) in the `ServiceBuilder`. It was not passing the `BeforeMethodCall` to the service queue. It has been remedied and will be in the 0.8.16-RELEASE. 
