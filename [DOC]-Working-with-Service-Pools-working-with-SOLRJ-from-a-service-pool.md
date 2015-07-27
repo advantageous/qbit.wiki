@@ -125,41 +125,42 @@ To do this we will use a `RoundRobinServiceWorkerBuilder` which creates a `Round
 
 A `RoundRobinServiceWorker` is a start-able service dispatcher (`Startable`, `ServiceMethodDispatcher`) which can be registered with a `ServiceBundle`. A `ServiceMethodDispatcher` is an object that can dispatch method calls to a service. 
 
-```
+```java
 
-        final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
+final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
 
-        final CassandraService cassandraService = new CassandraService(config.cassandra);
+final CassandraService cassandraService = new CassandraService(config.cassandra);
 
 
-        /* Create the round robin dispatcher with 16 threads. */
-        final RoundRobinServiceWorkerBuilder roundRobinServiceWorkerBuilder = RoundRobinServiceWorkerBuilder
+/* Create the round robin dispatcher with 16 threads. */
+final RoundRobinServiceWorkerBuilder roundRobinServiceWorkerBuilder = RoundRobinServiceWorkerBuilder
                 .roundRobinServiceWorkerBuilder().setWorkerCount(16);
 
-        /* Register a callback to create instances. */
-        roundRobinServiceWorkerBuilder.setServiceObjectSupplier(() -> new SolrServiceImpl(config.solr));
+/* Register a callback to create instances. */
+roundRobinServiceWorkerBuilder.setServiceObjectSupplier(() 
+        -> new SolrServiceImpl(config.solr));
 
-        /* Build and start the dispatcher. */
-        final ServiceMethodDispatcher serviceMethodDispatcher = roundRobinServiceWorkerBuilder.build();
-        serviceMethodDispatcher.start();
+/* Build and start the dispatcher. */
+final ServiceMethodDispatcher serviceMethodDispatcher = roundRobinServiceWorkerBuilder.build();
+serviceMethodDispatcher.start();
 
-        /* Create a service bundle and register the serviceMethodDispatcher with the bundle. */
-        final ServiceBundle bundle = managedServiceBuilder.createServiceBundleBuilder().setAddress("/").build();
-        bundle.addServiceConsumer("/solrWorkers", serviceMethodDispatcher);
-        final SolrService solrWorkers = bundle.createLocalProxy(SolrService.class, "/solrWorkers");
-        bundle.start();
+/* Create a service bundle and register the serviceMethodDispatcher with the bundle. */
+final ServiceBundle bundle = managedServiceBuilder.createServiceBundleBuilder().setAddress("/").build();
+bundle.addServiceConsumer("/solrWorkers", serviceMethodDispatcher);
+final SolrService solrWorkers = bundle.createLocalProxy(SolrService.class, "/solrWorkers");
+bundle.start();
 
-        /* Create end points and register them with service endpoint server. */
-        final SolrServiceEndpoint solrServiceEndpoint = new SolrServiceEndpoint(solrWorkers);
-        final EventStorageService eventStorageService = new EventStorageService(cassandraService);
+/* Create other end points and register them with service endpoint server. */
+final SolrServiceEndpoint solrServiceEndpoint = new SolrServiceEndpoint(solrWorkers);
+final EventStorageService eventStorageService = new EventStorageService(cassandraService);
 
-        //final EventManager eventManager = managedServiceBuilder.getEventManager(); In 0.8.16+
-        final EventManager eventManager = QBit.factory().systemEventManager();
-        final IngestionService ingestionService = new IngestionService(eventManager);
+//final EventManager eventManager = managedServiceBuilder.getEventManager(); In 0.8.16+
+final EventManager eventManager = QBit.factory().systemEventManager();
+final IngestionService ingestionService = new IngestionService(eventManager);
 
 
 
-        managedServiceBuilder.getEndpointServerBuilder().setUri("/").build()
+managedServiceBuilder.getEndpointServerBuilder().setUri("/").build()
                 .initServices( cassandraService,
                 			   eventStorageService,
                 			   ingestionService,
@@ -171,6 +172,7 @@ A `RoundRobinServiceWorker` is a start-able service dispatcher (`Startable`, `Se
 
 Notice this code that creates a `RoundRobinServiceWorkerBuilder`.
 
+#### Working with RoundRobinServiceWorkerBuilder
 ```java
 
 
@@ -181,18 +183,23 @@ Notice this code that creates a `RoundRobinServiceWorkerBuilder`.
 ```
 
 Above we are creating the builder and setting the number of workers for the round robin dispatcher.
+The default is to set the number equal to the number of available CPUs.
 Next we need to tell the builder how to create the service impl objects as follows:
 
+
+#### Registering a callback to create instance of the service.
 ```java
         /* Register a callback to create instances. */
-        roundRobinServiceWorkerBuilder.setServiceObjectSupplier(() -> new SolrServiceImpl(config.solr));
+        roundRobinServiceWorkerBuilder.setServiceObjectSupplier(() 
+              -> new SolrServiceImpl(config.solr));
 
 ```
 
-Note that you use `RoundRobinServiceWorkerBuilder` when the services are stateless (other than connection state) and you use `ShardedServiceWorkerBuilder` if you must maintain sharded state (caches or some such).
+**NOTE**: Note that you use `RoundRobinServiceWorkerBuilder` when the services are stateless (other than connection state) and you use `ShardedServiceWorkerBuilder` if you must maintain sharded state (caches or some such).
 
 A `ServiceBundle` knows how to deal with a collection of addressable `ServiceMethodDispatcher`s. Thus to use the `RoundRobinServiceWorker` we need to use a service bundle. Therefore, we create a service bundle and register the service worker with it.
 
+#### Registering the roundRobinServiceWorker with a service bundle
 ```java
 
         /* Build and start the dispatcher. */
@@ -209,6 +216,7 @@ A `ServiceBundle` knows how to deal with a collection of addressable `ServiceMet
 
 Service bundles do not auto flush, and we are using an interface from a service bundle from our `SolrServiceEndpoint` instance. Therefore, we should use a `Reactor`. A QBit `Reactor` is owned by a service that is siting behind a service queue (`ServiceQueue`). You can register services to be flushed with a `reactor`, you can register for repeating jobs with the `reactor`, and you can coordinate callbacks with the `reactor`. The `reactor` has a process method that needs to be periodically called during idle times, when batch limits (queue is full) are met and when the queue is empty. We do that by calling the process method as follows:
 
+#### SolrServiceEndpoint using a reactor object to manage callbacks and flushes
 ```java
 
 
@@ -258,6 +266,7 @@ public class SolrServiceEndpoint {
 
 Notice that the `process` method of `SolrServiceEndpoint` uses the `QueueCallBack` annotation and enums (`@QueueCallback({QueueCallbackType.EMPTY, QueueCallbackType.IDLE, QueueCallbackType.LIMIT}`), and then all it does it call `reactor.process`. In the constructor, we registered the `solrService` service proxy with the `reactor`.
 
+#### Registering the solrService with the reactor
 ```java
  public SolrServiceEndpoint(final SolrService solrService) {
         this.solrService = solrService;
