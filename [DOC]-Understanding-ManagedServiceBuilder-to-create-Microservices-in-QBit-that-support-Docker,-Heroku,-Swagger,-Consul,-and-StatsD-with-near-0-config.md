@@ -1,10 +1,17 @@
 QBit integrates easily with [Consul](https://www.consul.io/), [StatsD](https://github.com/etsy/statsd) and [Swagger](http://swagger.io/). In addition QBit has its own health system, stats engine, and meta-data engine. 
 
+
+Swagger is for code generations of REST clients in Python, Java, Ruby, Scala, etc.
+Consul is for health monitoring and service discovery (among other things).
+StatsD is for microservice health monitoring.
+
 To make configuring QBit easier we did two things: 1) we added support for Spring Boot (which we have not released yet), and 2) we created the `ManagedServiceBuilder`, which we will show below.
 
 The `ManagedServiceBuilder` simplifies construction of QBit endpoints by registering all services and endpoints with the system service so that they are shut down correctly when you CTRL-C or `kill` an app gracefully.
 
 In addition  `ManagedServiceBuilder` allows enabling of **StatsD**, **Swagger**, and **Consul** in one simple step. By default, `ManagedServiceBuilder` is configured to run in an environment like [Docker](https://www.docker.com/) or [Heroku](https://www.heroku.com/).
+
+
 
 Let's show a simple example:
 
