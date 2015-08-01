@@ -1,3 +1,10 @@
+This will be in the next release of QBit.
+We have come pretty far along.
+
+These are just notes and they are outdated. 
+
+
+
 Swagger integration is not done. It is in progress..
 We are working on some swagger integration.
 We are not there yet.
