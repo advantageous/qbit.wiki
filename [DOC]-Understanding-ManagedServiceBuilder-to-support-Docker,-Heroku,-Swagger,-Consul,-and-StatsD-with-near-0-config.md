@@ -138,7 +138,7 @@ $ curl http://localhost:8080/root/hello/hello
 "hello 1438470713526"
 ```
 
-#### Swagger support
+#### Swagger meta endpoint
 ```json
 $ curl http://localhost:7777/__admin/meta/
 {
@@ -196,7 +196,7 @@ You can import the above into the Swagger editor and generate clients in Python,
 
 There is a health endpoint to make working in ***Docker*** and ***Heroku*** easy or other similar cloud environments (EC2, VMWare cloud, OpenStack).
 
-#### Health
+#### Health system endpoint
 ```java
 $ curl http://localhost:8080/__health
 "ok"
@@ -205,4 +205,83 @@ $ curl http://localhost:8080/__health
 This deceptively easy end-point will check every endpoint server, service, service queue, etc. to see if they are healthy and you can register your own health checks. This is not just your REST services but all of the IO services, nano services, etc. that they depend on. We could write a whole article on just the `HealthService`, which is preconfigured with `ManagedServiceBuilder`.
 
 
+### Other end points of note
 
+#### Admin Endpoint ok
+```bash
+ $ curl http://localhost:7777/__admin/ok
+
+``` 
+The above Returns `true` if all registered health systems are healthy.
+
+A node is a service, service bundle, queue, or server endpoint that is being monitored.
+
+#### All nodes by name (health and unhealthy)
+
+```bash
+    $ curl http://localhost:7777/__admin/all-nodes/
+```
+ 
+
+#### List healthy nodes by name
+ 
+```bash
+
+ $ curl http://localhost:7777/__admin/healthy-nodes/
+```
+
+
+### List complete node information 
+
+```bash
+$ curl http://localhost:7777/__admin/load-nodes/
+
+```
+
+### List stats information for Heroku and Docker style environments
+```bash
+ $ curl http://localhost:8080/__stats/instance
+```
+
+
+## Consul
+
+Let's say you want to use Consul. There is one method to enable it. 
+
+#### Enabling Consul
+```java
+
+        managedServiceBuilder.enableConsulServiceDiscovery("dc1", "localhost", 8500);
+```
+
+If you want to use the default host and port:
+
+#### Enabling Consul with on argument
+```java
+
+        managedServiceBuilder.enableConsulServiceDiscovery("dc1");
+```
+
+Just do the above before you create your first endpoint server or service queue.
+The main endpoint will automatically register with Consul and periodically check-in health.
+It will even check with the internal health system to see if all of the nodes (service queues, endpoints etc.) are healthy and pass that information to Consul.
+
+## Enabling StatsD 
+
+Enabling StatsD is also easy
+
+#### Enabling StatsD
+```java
+
+        managedServiceBuilder.getStatsDReplicatorBuilder()
+                      .setHost("somehost").setPort(9000);
+        managedServiceBuilder.setEnableStats(true);
+
+```
+
+
+Just do the above before you create your first endpoint server or service queue.
+There are default stats gathered for all Service Queues and Endpoint servers. 
+
+
+`ManagedServiceBuilder` is one stop shopping to writing a cloud friendly microservices in QBit.
