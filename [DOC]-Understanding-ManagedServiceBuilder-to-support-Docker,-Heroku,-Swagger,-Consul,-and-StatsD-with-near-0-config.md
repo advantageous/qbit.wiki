@@ -134,7 +134,7 @@ Let's look at the endpoints we have exposed so far.
 #### Actual Service end point
 
 ```bash
-$ curl http://localhost:8888/root/hello/hello
+$ curl http://localhost:8080/root/hello/hello
 "hello 1438470713526"
 ```
 
@@ -193,5 +193,16 @@ $ curl http://localhost:7777/__admin/meta/
 ```
 
 You can import the above into the Swagger editor and generate clients in Python, Perl, PHP, Ruby, Java, C# and more. By the way, there are ways to configure all the parameters that say "set me" or some variation of the above. 
+
+There is a health endpoint to make working in ***Docker*** and ***Heroku*** easy or other similar cloud environments (EC2, VMWare cloud, OpenStack).
+
+#### Health
+```java
+$ curl http://localhost:8080/__health
+"ok"
+```
+
+This deceptively easy end-point will check every endpoint server, service, service queue, etc. to see if they are healthy and you can register your own health checks. This is not just your REST services but all of the IO services, nano services, etc. that they depend on. We could write a whole article on just the `HealthService`, which is preconfigured with `ManagedServiceBuilder`.
+
 
 
