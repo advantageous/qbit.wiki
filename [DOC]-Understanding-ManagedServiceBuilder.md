@@ -192,6 +192,6 @@ $ curl http://localhost:7777/__admin/meta/
 }
 ```
 
-You can import the above into the Swagger editor and generate clients in Python, Perl, PHP, Ruby, Java, C# and more. 
+You can import the above into the Swagger editor and generate clients in Python, Perl, PHP, Ruby, Java, C# and more. By the way, there are ways to configure all the parameters that say "set me" or some variation of the above. 
 
 
