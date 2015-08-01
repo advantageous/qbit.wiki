@@ -138,7 +138,7 @@ $ curl http://localhost:8888/root/hello/hello
 "hello 1438470713526"
 ```
 
-####
+#### Swagger support
 ```json
 $ curl http://localhost:7777/__admin/meta/
 {
@@ -191,4 +191,7 @@ $ curl http://localhost:7777/__admin/meta/
     }
 }
 ```
+
+You can import the above into the Swagger editor and generate clients in Python, Perl, PHP, Ruby, Java, C# and more. 
+
 
