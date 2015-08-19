@@ -1,4 +1,7 @@
 We added support for doing things that you would normally do in a `ServletFilter` or its ilk.
+We had the hook there already and the `Predicate` already allowed you to chain `Predicates` but
+this did not address that we started to use `Predicate`s to wire in health checks and stat check 
+endpoints. We added a mechanism to create chains of predicates. The first one that returns false, the chain stops processing. 
 
 See 
 https://github.com/advantageous/qbit/pull/357/files for the pull request.
