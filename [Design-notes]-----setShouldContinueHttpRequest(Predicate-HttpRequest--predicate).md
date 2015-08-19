@@ -18,7 +18,7 @@ The HttpServerBuilder will keep a list of predicates, and register them with the
 You can add your own predicates or replace the default predicate mechanism.
 
 #### HttpServerBuilder
-```
+```java
     private RequestContinuePredicate requestContinuePredicate = null;
 
     public RequestContinuePredicate getRequestContinuePredicate() {
