@@ -8,8 +8,9 @@ The predicate allows for things like security interception.
 Look for an auth header.
 Reject request if auth header is not in place.
 
-
 Predicates are nest-able.
+
+It is often the case, that you will want to run more than one predicate.
 
 To support this, we added `addShouldContinueHttpRequestPredicate(final Predicate<HttpRequest> predicate)` to the HttpServerBuilder.
 
