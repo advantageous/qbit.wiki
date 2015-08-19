@@ -1,3 +1,10 @@
+We added support for doing things that you would normally do in a `ServletFilter` or its ilk.
+
+See 
+https://github.com/advantageous/qbit/pull/357/files for the pull request.
+https://github.com/advantageous/qbit/issues/355 for issue 
+
+
 The HTTP server allows you to pass a predicate.
 
 ```java
