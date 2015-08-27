@@ -26,3 +26,27 @@ Total number of commits: 939
 
 
 ```
+
+QBit Boon is a forked version of Boon. QBit relies heavily on Boon.
+
+```
+git fame
+Blame:         100% |oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo| Time:   0:00:11
+
+Total number of files: 360
+Total number of lines: 402,452
+Total number of commits: 534
++-------------------+---------+---------+-------+---------------------+
+| name              | loc     | commits | files | distribution        |
++-------------------+---------+---------+-------+---------------------+
+| Richard Hightower | 402,279 | 401     | 351   | 100.0 / 75.1 / 97.5 |
+| sailorgeoffrey    | 90      | 27      | 2     | 0.0 / 5.1 / 0.6     |
+| Geoffrey Chandler | 66      | 45      | 4     | 0.0 / 8.4 / 1.1     |
+| javaboon          | 9       | 50      | 2     | 0.0 / 9.4 / 0.6     |
+| Stephane Landelle | 8       | 9       | 1     | 0.0 / 1.7 / 0.3     |
+| Damian Hites      | 0       | 1       | 0     | 0.0 / 0.2 / 0.0     |
+| fadihub           | 0       | 1       | 0     | 0.0 / 0.2 / 0.0     |
++-------------------+---------+---------+-------+---------------------+
+7 rows in set
+
+```
