@@ -236,3 +236,6 @@ public interface AsyncFutureCallback<T> extends Runnable, Callback<T>, Future<T>
 }
 
 ```
+
+To learn more about QBit's async support and the Reactor see [Reactively handling Async Calls with QBit Microservices Reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices).
+
