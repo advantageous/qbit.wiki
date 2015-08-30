@@ -1,3 +1,5 @@
+Note this is a good tutorial, but if you want more information and more examples see [QBit Microservices Tutoiral Series](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservice-Lib) and [QBit Microservices Lib Examples](https://github.com/MammatusTech/qbit-microservices-examples).
+
 ### Overview
 QBit is a micro service framework.
 Let's create a simple QBit example.
