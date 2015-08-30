@@ -250,3 +250,5 @@ Since we are using gradle we can easily distribute a zip file (or tar file) with
 This concludes our first getting started tutorial. QBit is very fast. But although the programming model seems easy, there is some powerful things going on underneath the covers. QBit enables development of async services and in-memory services. We will cover more in future tutorials. Stay tuned.
 
 If you are in a hurry and want more information, see [More examples of using QBit](https://github.com/advantageous/qbit/wiki/QBit-Docs).
+
+Note this is a good tutorial, but if you want more information and more examples see [QBit Microservices Tutoiral Series](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservice-Lib) and [QBit Microservices Lib Examples](https://github.com/MammatusTech/qbit-microservices-examples).
