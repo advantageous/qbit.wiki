@@ -1,4 +1,4 @@
-JSend
+JSend is a spec that has a lot of client library support. QBit supports this out of the box.
 
 [JSend](http://labs.omniti.com/labs/jsend) is a application-level specification covering how JSON responses from REST services should be formatted.  
 
@@ -11,7 +11,8 @@ A basic JSend-compliant response is as simple as this:
 {
     status : "success",
     data : {
-        "blogPost" : { "id" : 1, "title" : "A blog post", "body" : "Some useful content" }
+        "blogPost" : { "id" : 1, "title" : "A blog post", 
+                     "body" : "Some useful content" }
      }
 }
 ```
@@ -25,7 +26,8 @@ There are three status types
 * fail 
 * error
 
-Error means there was an error handling a call. Fail means there was some user data validation issue with the input parameters.
+Error means there was an error handling a call. 
+Fail means there was some user data validation issue with the input parameters.
 
 
 QBit's outputs the following fields for each * denotes optional.
@@ -48,9 +50,22 @@ All other exceptions are considered of type `Error`, and no annotation is needed
 QBit searched for the properties `data`, `message`, `code`, and uses these properties as expected.
 
 
-## Code
+## Code attribute
 
-If you do not specify a code (which you can only do by throwing an exception), the code is the HTTP code of the response.
+If you do not specify a code (which you can only do by throwing an exception), the code is the HTTP code of the response. 
+
+The codes are as follows by default:
+
+** 500 (Server Error) for errors 
+** 412 (precondition failure) for failures. 
+** 200 (Ok) if REST call returns a value and does not throw an exception.
+** 202 (Accepted) if REST call does not return a value. 
+** 404 if service method is not found.
+** 401 Unauthorized access.
+
+If a code from a `failure` or `error` is numeric, and is between 400 and 599 then it will be the HTTP status code that is sent as well as the code of the JSend response. If the `failure` or `error` (denoted by throwing an exception) does not have a code then `412` and `500` will be used respectively.
+
+
 
 
 
