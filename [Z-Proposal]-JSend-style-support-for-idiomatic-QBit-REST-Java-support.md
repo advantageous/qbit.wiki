@@ -59,12 +59,12 @@ If you do not specify a code (which you can only do by throwing an exception), t
 
 The codes are as follows by default:
 
-** 500 (Server Error) for errors 
-** 412 (precondition failure) for failures. 
-** 200 (Ok) if REST call returns a value and does not throw an exception.
-** 202 (Accepted) if REST call does not return a value. 
-** 404 if service method is not found.
-** 401 Unauthorized access.
+* 500 (Server Error) for errors 
+* 412 (precondition failure) for failures. 
+* 200 (Ok) if REST call returns a value and does not throw an exception.
+* 202 (Accepted) if REST call does not return a value. 
+* 404 if service method is not found.
+* 401 Unauthorized access.
 
 If a code from a `failure` or `error` is numeric, and is between 400 and 599 then it will be the HTTP status code that is sent as well as the code of the JSend response. If the `failure` or `error` (denoted by throwing an exception) does not have a code then `412` and `500` will be used respectively.
 
