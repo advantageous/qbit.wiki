@@ -36,6 +36,8 @@ QBit's outputs the following fields for each * denotes optional.
 * fail (status, code, data, *message)
 * error (status, code, message, *data)
 
+QBit sends a small superset of attributes and idiomatically maps to the different exception styles.
+
 If you mark an Exception with an `@Fail` annotation then this exception denotes a `Fail`. If this exception has a `data` property then we will output that `data` property as the `data` attribute. If you do not specify a data property the `message` property of the Exception will be used.
 
 ```java
