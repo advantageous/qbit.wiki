@@ -33,7 +33,7 @@ Fail means there was some user data validation issue with the input parameters.
 
 QBit's outputs the following fields for each * denotes optional.
 
-* success (status, code, data)	
+* success (status, code, *data)	
 * fail (status, code, data, *message)
 * error (status, code, message, *data)
 
