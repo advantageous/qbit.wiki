@@ -7,6 +7,7 @@ There are lots of REST services out there providing JSON data and it is good to 
 
 A basic JSend-compliant response is as simple as this:
 
+#### Basic JSend response 
 ```javascript
 {
     status : "success",
