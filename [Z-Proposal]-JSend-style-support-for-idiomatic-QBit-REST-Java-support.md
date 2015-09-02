@@ -68,7 +68,8 @@ The codes are as follows by default:
 
 If a code from a `failure` or `error` is numeric, and is between 400 and 599 then it will be the HTTP status code that is sent as well as the code of the JSend response. If the `failure` or `error` (denoted by throwing an exception) does not have a code then `412` and `500` will be used respectively.
 
-Note is also possible for a QBit REST endpoint to return an HttpResponse in which case the body of the response become data, the code becomes code, and if the code is in the 
+## Status from an HttpResponse
+Note it is also possible for a QBit REST endpoint to return an `HttpResponse` in which case the body of the response become data, the code becomes code, and if the code is in the 
 * 0 to 399 range then it is a `"success"` response `status`,
 * and if the code is between 400 and 499, it is a `"failure"` response `status`, 
 * and if the code is above 499, then it is a `status` of `"error"`.
