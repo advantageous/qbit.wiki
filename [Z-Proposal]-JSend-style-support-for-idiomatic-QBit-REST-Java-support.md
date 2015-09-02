@@ -87,7 +87,7 @@ If a code from a `failure` or `error` is numeric, and is between 400 and 599 the
 ```
 
 
-# GET /posts/2.json: Success with a method with no Callback and a void return type
+#### GET /posts/2.json: Success with a method with no Callback and a void return type
 ```javascript
 
 {
@@ -97,7 +97,7 @@ If a code from a `failure` or `error` is numeric, and is between 400 and 599 the
 }
 ```
 
-## POST /posts.json (with data body: "Trying to creating a blog post"):
+##### POST /posts.json (with data body: "Trying to creating a blog post"):
 ```javascript
 {
     "status" : "fail",
@@ -106,7 +106,7 @@ If a code from a `failure` or `error` is numeric, and is between 400 and 599 the
 }
 ```
 
-## GET /posts.json:
+##### GET /posts.json:
 ```javascript
 {
     "status" : "error",
@@ -116,7 +116,7 @@ If a code from a `failure` or `error` is numeric, and is between 400 and 599 the
 ```
 
 
-## GET /posts.json: from Exception that has code property (codes should be numbers or strings)
+##### GET /posts.json: from Exception that has code property (codes should be numbers or strings)
 ```javascript
 {
     "status" : "error",
@@ -126,7 +126,7 @@ If a code from a `failure` or `error` is numeric, and is between 400 and 599 the
 ```
 
 
-## GET /posts.json: from Exception that has code property numeric
+##### GET /posts.json: from Exception that has code property numeric
 ```javascript
 {
     "status" : "error",
