@@ -99,8 +99,7 @@ Note it is also possible for a QBit REST endpoint to return an `HttpResponse` in
 
 {
     status : "success",
-    code : 202,
-    data : null
+    code : 202
 }
 ```
 
