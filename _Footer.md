@@ -32,3 +32,5 @@ The Java microservice lib. QBit is a reactive programming lib for building micro
 
 [Reactive Microservices Tutorial, using the Reactor]
 (https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices)
+
+[QBit is mentioned in the Restlet blog](http://restlet.com/blog/2015/09/04/this-week-in-api-land-20/)
