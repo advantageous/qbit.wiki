@@ -1,4 +1,4 @@
-This release would allow you to create a service which can also serve up web pages and web resources for an app. Prior QBit has been more focused on just being a REST microservices, i.e., routing HTTP calls and WebSocket messages to Java methods. Rather then reinvent the world.  QBit now supports Vertx 3.
+This feature allows you to create a service which can also serve up web pages and web resources for an app. Prior QBit has been more focused on just being a REST microservices, i.e., routing HTTP calls and WebSocket messages to Java methods. Rather then reinvent the world.  QBit now supports Vertx 3.
 
 The QBit support for Vertx 3 exceeds the support for Vertx 2.
 
