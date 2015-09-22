@@ -107,3 +107,5 @@ If you wanted to use QBit REST and QBit Swagger support with Vertx then you woul
 ```
 
 
+Read Vertx guide on routing for more details [Vertx Http Ext Manual](http://vertx.io/docs/vertx-web/java/#_routing_by_exact_path).
+
