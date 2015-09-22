@@ -2,6 +2,23 @@ This feature allows you to create a service which can also serve up web pages an
 
 The QBit support for Vertx 3 exceeds the support for Vertx 2.
 
+QBit allows REST style support via annotations.
+
+
+#### Example of QBit REST style support via annotations.
+```java
+    @RequestMapping(value = "/todo", method = RequestMethod.DELETE)
+    public void remove(final Callback<Boolean> callback, 
+                       final @RequestParam("id") String id) {
+
+        Todo remove = todoMap.remove(id);
+        callback.accept(remove!=null);
+
+    }
+```
+
+QBit also provides integration with Consul, a typed event bus (which can be clustered), and complex async callback coordination between services. 
+
 *History: QBit at first only ran inside of Vertx2 . Then we decided to (client driven decision) to make it stand alone and we lost the ability to run it embedded (we did not need it for any project on the road map).*
 
 Now you can use QBit features and Vertx 3 features via a mix and match model.  You do this by setting up **routers** and/or a **route** in Vertx 3 to route to an **HttpServer** in QBit, and this takes about 1 line of code. 
