@@ -17,7 +17,7 @@ QBit allows REST style support via annotations.
     }
 ```
 
-QBit also provides integration with Consul, a typed event bus (which can be clustered), and complex async callback coordination between services. 
+QBit, microservices lib, also provides integration with Consul, a typed event bus (which can be clustered), and [really simplifies complex reactive async callback coordination between services](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices), and a lot more. Please read through the [QBit overview](https://github.com/advantageous/qbit/wiki).
 
 *History: QBit at first only ran inside of Vertx2 . Then we decided to (client driven decision) to make it stand alone and we lost the ability to run it embedded (we did not need it for any project on the road map).*
 
@@ -126,3 +126,6 @@ If you wanted to use QBit REST and QBit Swagger support with Vertx then you woul
 
 Read Vertx guide on routing for more details [Vertx Http Ext Manual](http://vertx.io/docs/vertx-web/java/#_routing_by_exact_path).
 
+##Where do we go from here
+
+QBit has a health system, and a microservices stats collections system. Vertx 3 provided similar support. QBit has an event bus. Vertx has an event bus. There is no reason why QBit can't provide Vertx implementations of its event bus (this is how the QBit event bus started), or for that matter integrate with Vertx's health system or its stats collection system. QBit has its own service discovery system with implementations that talk to DNS, [Consul](https://consul.io/), or just monitor JSON files to be updated (for Chef Push, or Consul, etcd pull model). There is no reason QBit could not provide an implementation of its Service Discovery that worked with Vertx's clustering support. All of the major internal services that QBit provides are extensible with plugins via interfaces. There is plenty of opportunity for more integration of QBit and Vertx.
