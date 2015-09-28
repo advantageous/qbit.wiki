@@ -41,4 +41,7 @@ In the case of the file system based approach `checkIn`, `registerServices`, and
 The SkyDNS model could at first just be a DNS model that is similar to the `ServiceDiscoveryFileSystemProvider` push JSON file approach, in that it only needs to provide `loadServices`. Later integration can be done with `etcd` to listen to changes, and then trigger a re-`loadServices`.
 
 
+The `ServiceDiscoveryProvider` interface is used by the `ServiceDiscovery` impl which there is only one a this point `ServiceDiscoveryImpl`. The `ServiceDiscoveryImpl` takes a primary and a secondary `ServiceDiscoveryProvider` so if there is outage then one can use this secondary. This is the primary mechnsim it supports to fall back to JSON files using the `ServiceDiscoveryFileSystemProvider` if for example Consul is down. In this way a Consul outage, does not cause a complete outage. (Consul is reliable but new infrastructure that is using Consul is prone to non optimal Consul setups. This is more learning curve in my experience than any inherent problems with Consul.)
+
+I propose initially to implement a `ServiceDiscoveryDNSProvider` which will expect DNS entries in the SkyDNS format so to speak.
 
