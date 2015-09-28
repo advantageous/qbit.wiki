@@ -38,5 +38,7 @@ public interface ServiceDiscoveryProvider {
 In the case of the file system based approach `checkIn`, `registerServices`, and `unregisterServices` are not used as the services are read from JSON files. In the case of the Consul implementation, `checkIn`, `registerServices` and `unregisterServices` delegate to calling Consul where `checkIn` is the service checking in with Consul before its Consul TTL runs out.
 
 
+The SkyDNS model could at first just be a DNS model that is similar to the `ServiceDiscoveryFileSystemProvider` push JSON file approach, in that it only needs to provide `loadServices`. Later integration can be done with `etcd` to listen to changes, and then trigger a re-`loadServices`.
+
 
 
