@@ -641,7 +641,15 @@ If you want skydns to point to different servers do this.
 
 ```
 export ETCD_MACHINES='http://192.168.0.1:4001,http://192.168.0.2:4001'
-./skydns
+
+```
+
+To run skydns
+
+```
+$ pwd
+/.../skydns/src/github.com/skynetservices/skydns
+$ ./skydns
 ```
 
 By default it will use port 4001 on localhost.
@@ -663,4 +671,3 @@ curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/config \
 [\"8.8.8.8:53\",\"8.8.4.4:53\"]}",
 "modifiedIndex":5,"createdIndex":5}}
 ```
-
