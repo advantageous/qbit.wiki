@@ -689,3 +689,49 @@ curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/production/rai
 "value":"{\"host\":\"service5.example.com\",\"priority\":20}",
 "modifiedIndex":6,"createdIndex":6}}
 ```
+
+Now let's add some more for testing.
+
+```
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/production/rails/1 \
+    -d value='{"host":"service1.example.com","port":8080}'
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/west/production/rails/2 \
+    -d value='{"host":"service2.example.com","port":8080}'
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/staging/rails/4 \
+    -d value='{"host":"10.0.1.125","port":8080}'
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/staging/rails/6 \
+    -d value='{"host":"2003::8:1","port":8080}'
+```
+
+Now when we use dig.
+
+#### Using dig to query sky dns
+
+```sh
+$ dig @localhost -p 5354 SRV east.skydns.local
+
+; <<>> DiG 9.8.3-P1 <<>> @localhost -p 5354 SRV east.skydns.local
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23032
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 2
+
+;; QUESTION SECTION:
+;east.skydns.local.		IN	SRV
+
+;; ANSWER SECTION:
+east.skydns.local.	3600	IN	SRV	20 100 0 service5.example.com.
+east.skydns.local.	3600	IN	SRV	10 50 8080 4.rails.staging.east.skydns.local.
+east.skydns.local.	3600	IN	SRV	10 50 8080 6.rails.staging.east.skydns.local.
+
+;; ADDITIONAL SECTION:
+4.rails.staging.east.skydns.local. 3600	IN A	10.0.1.125
+6.rails.staging.east.skydns.local. 3600	IN AAAA	2003::8:1
+
+;; Query time: 111 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 21:55:42 2015
+;; MSG SIZE  rcvd: 243
+
+```
