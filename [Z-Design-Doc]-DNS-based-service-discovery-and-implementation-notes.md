@@ -827,3 +827,46 @@ google.com.		82	IN	A	74.125.239.34
 ```
 
 
+## Setting up something to read from....
+
+
+Setup some servers
+
+```sh
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/db/x1 -d \
+    value='{"host":"127.0.0.1"}'
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/db/x2 -d \
+    value='{"host": "127.0.0.2"'}
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/db/x3 -d \
+    value='{"host": "127.0.0.3"'}
+```
+
+Read them.
+
+```sh
+$ dig @127.0.0.1 -p 5354 db.skydns.local. A
+
+
+; <<>> DiG 9.8.3-P1 <<>> @127.0.0.1 -p 5354 db.skydns.local. A
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 46079
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;db.skydns.local.		IN	A
+
+;; ANSWER SECTION:
+db.skydns.local.	3600	IN	A	127.0.0.2
+db.skydns.local.	3600	IN	A	127.0.0.3
+db.skydns.local.	3600	IN	A	127.0.0.1
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:20:06 2015
+;; MSG SIZE  rcvd: 81
+
+```
+
+
