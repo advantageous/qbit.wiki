@@ -671,3 +671,21 @@ curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/config \
 [\"8.8.8.8:53\",\"8.8.4.4:53\"]}",
 "modifiedIndex":5,"createdIndex":5}}
 ```
+
+### SkyDNS Service announcement
+
+> Service Announcements: Announce your service by submitting JSON over HTTP to etcd with information about your service. This information will then be available for queries via DNS. We use the directory /skydns to anchor all names. ... Adding the service can thus be done with:
+
+#### Service Announcement curl call
+```
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/production/rails \
+    -d value='{"host":"service5.example.com","priority":20}'
+```
+
+#### Output
+```
+{"action":"set",
+"node":{"key":"/skydns/local/skydns/east/production/rails",
+"value":"{\"host\":\"service5.example.com\",\"priority\":20}",
+"modifiedIndex":6,"createdIndex":6}}
+```
