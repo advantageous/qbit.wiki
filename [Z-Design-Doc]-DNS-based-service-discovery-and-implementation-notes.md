@@ -869,4 +869,37 @@ db.skydns.local.	3600	IN	A	127.0.0.1
 
 ```
 
+Stuff I have in...
+
+```sh
+$ dig @127.0.0.1 -p 5354 skydns.local. A
+
+; <<>> DiG 9.8.3-P1 <<>> @127.0.0.1 -p 5354 skydns.local. A
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37695
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 9, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;skydns.local.			IN	A
+
+;; ANSWER SECTION:
+skydns.local.		3600	IN	A	127.0.0.1
+skydns.local.		3600	IN	A	192.0.2.1
+skydns.local.		3600	IN	A	192.168.0.1
+skydns.local.		3600	IN	A	10.0.2.17
+bar.skydns.local.	3600	IN	A	192.168.0.1
+skydns.local.		3600	IN	A	127.0.0.3
+skydns.local.		3600	IN	CNAME	bar.skydns.local.
+skydns.local.		3600	IN	A	10.0.1.125
+skydns.local.		3600	IN	A	127.0.0.2
+
+;; Query time: 85 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:22:50 2015
+;; MSG SIZE  rcvd: 176
+
+
+```
 
