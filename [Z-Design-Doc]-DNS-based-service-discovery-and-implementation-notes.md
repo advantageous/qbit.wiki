@@ -766,5 +766,64 @@ production.east.skydns.local. 3600 IN	SRV	20 100 0 service5.example.com.
 
 ```
 
+Reading some common A records.
+
+```
+$ dig @localhost -p 5354 A  apple.com
+
+; <<>> DiG 9.8.3-P1 <<>> @localhost -p 5354 A apple.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63436
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;apple.com.			IN	A
+
+;; ANSWER SECTION:
+apple.com.		2136	IN	A	17.172.224.47
+apple.com.		2136	IN	A	17.142.160.59
+apple.com.		2136	IN	A	17.178.96.59
+
+;; Query time: 28 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:11:56 2015
+;; MSG SIZE  rcvd: 75
+
+```
+
+```
+$ dig @localhost -p 5354 A  google.com
+
+; <<>> DiG 9.8.3-P1 <<>> @localhost -p 5354 A google.com
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62950
+;; flags: qr rd ra; QUERY: 1, ANSWER: 11, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;google.com.			IN	A
+
+;; ANSWER SECTION:
+google.com.		82	IN	A	74.125.239.35
+google.com.		82	IN	A	74.125.239.46
+google.com.		82	IN	A	74.125.239.37
+google.com.		82	IN	A	74.125.239.40
+google.com.		82	IN	A	74.125.239.41
+google.com.		82	IN	A	74.125.239.36
+google.com.		82	IN	A	74.125.239.39
+google.com.		82	IN	A	74.125.239.38
+google.com.		82	IN	A	74.125.239.32
+google.com.		82	IN	A	74.125.239.33
+google.com.		82	IN	A	74.125.239.34
+
+;; Query time: 19 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:11:31 2015
+;; MSG SIZE  rcvd: 204
+
+```
 
 
