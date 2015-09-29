@@ -903,3 +903,36 @@ skydns.local.		3600	IN	A	127.0.0.2
 
 ```
 
+```sh
+$ dig @127.0.0.1 -p 5354 skydns.local. SRV
+
+; <<>> DiG 9.8.3-P1 <<>> @127.0.0.1 -p 5354 skydns.local. SRV
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50677
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 11, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;skydns.local.			IN	SRV
+
+;; ANSWER SECTION:
+skydns.local.		3600	IN	SRV	10 10 8080 service2.example.com.
+skydns.local.		3600	IN	SRV	10 10 8080 service1.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 0 public.addresses.local.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 0 x1.db.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 0 x2.db.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 0 x3.db.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 80 x1.bar.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 443 bar.skydns.local.
+skydns.local.		3600	IN	SRV	20 100 0 service5.example.com.
+skydns.local.		3600	IN	SRV	10 10 8080 4.rails.staging.east.skydns.local.
+skydns.local.		3600	IN	SRV	10 10 8080 6.rails.staging.east.skydns.local.
+
+;; Query time: 165 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:24:10 2015
+;; MSG SIZE  rcvd: 501
+
+
+```
