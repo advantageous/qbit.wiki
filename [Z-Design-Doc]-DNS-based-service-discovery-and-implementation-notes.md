@@ -611,3 +611,56 @@ public class EndpointDefinition {
 ## etcd and DNS support.
 We can reuse the concept of register with etcd, but we don't yet have use for ttl that I know of with etcd. CheckIn would be a no-op. But the first part of this exercise will be to access the DNS style entries of sky-dns that relies on etcd.
 
+
+## Setting up etcd and sky-dns for dev
+
+Follow instructions at https://github.com/skynetservices/skydns.
+
+First we download and install etcd.
+
+> etcd is written in Go and uses the Raft consensus algorithm to manage a highly-available replicated log. See etcdctl for a simple command line client. --https://github.com/coreos/etcd
+
+```sh
+$ mkdir skydns
+$ cd skydns
+
+#Download and run etcd
+$ curl -L  https://github.com/coreos/etcd/releases/download/v2.2.0/etcd-v2.2.0-darwin-amd64.zip -o etcd-v2.2.0-darwin-amd64.zip
+$ unzip etcd-v2.2.0-darwin-amd64.zip
+$ cd etcd-v2.2.0-darwin-amd64
+$ ./etcd
+
+#Download and run skydns
+$ export GOPATH=`pwd`
+$ go get github.com/skynetservices/skydns
+$ cd $GOPATH/src/github.com/skynetservices/skydns
+
+```
+
+If you want skydns to point to different servers do this.
+
+```
+export ETCD_MACHINES='http://192.168.0.1:4001,http://192.168.0.2:4001'
+./skydns
+```
+
+By default it will use port 4001 on localhost.
+
+To setup config, of sky dns, we post to etcd and kv pair. 
+
+```
+curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/config \
+    -d value='{"dns_addr":"127.0.0.1:5354","ttl":3600, \
+       "nameservers": ["8.8.8.8:53","8.8.4.4:53"]}'
+```
+
+#### Output from setting up sky dns
+
+```javascript
+{"action":"set","node":{"key":"/skydns/config",
+"value":"{\"dns_addr\":\"127.0.0.1:5354\",
+\"ttl\":3600, \"nameservers\": 
+[\"8.8.8.8:53\",\"8.8.4.4:53\"]}",
+"modifiedIndex":5,"createdIndex":5}}
+```
+
