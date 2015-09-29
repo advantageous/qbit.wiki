@@ -736,3 +736,35 @@ east.skydns.local.	3600	IN	SRV	10 50 8080 6.rails.staging.east.skydns.local.
 
 ```
 
+
+What is dig?
+
+>  dig (domain information groper) is a flexible tool for interrogating DNS name servers. It performs DNS lookups and displays the answers that are returned from the name server(s) that were queried. Most DNS administrators use dig to troubleshoot DNS problems because of its flexibility, ease of use and clarity of output. Other lookup tools tend to have less functionality than dig. --https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man1/dig.1.html
+
+
+Another example:
+```sh
+dig @localhost -p 5354 SRV production.east.skydns.local
+
+; <<>> DiG 9.8.3-P1 <<>> @localhost -p 5354 SRV production.east.skydns.local
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50200
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;production.east.skydns.local.	IN	SRV
+
+;; ANSWER SECTION:
+production.east.skydns.local. 3600 IN	SRV	20 100 0 service5.example.com.
+
+;; Query time: 109 msec
+;; SERVER: 127.0.0.1#5354(127.0.0.1)
+;; WHEN: Mon Sep 28 22:05:05 2015
+;; MSG SIZE  rcvd: 86
+
+```
+
+
+
