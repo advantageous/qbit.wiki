@@ -703,7 +703,7 @@ curl -XPUT http://127.0.0.1:4001/v2/keys/skydns/local/skydns/east/staging/rails/
     -d value='{"host":"2003::8:1","port":8080}'
 ```
 
-Now when we use dig.
+Now when we use [dig](https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man1/dig.1.html), we can query the dns entries.
 
 #### Using dig to query sky dns
 
@@ -735,3 +735,4 @@ east.skydns.local.	3600	IN	SRV	10 50 8080 6.rails.staging.east.skydns.local.
 ;; MSG SIZE  rcvd: 243
 
 ```
+
