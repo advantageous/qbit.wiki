@@ -863,3 +863,12 @@ public class VertxManagedServiceBuilderIntegrationTest {
 }
 
 ```
+
+The best example of this is here:
+
+
+https://github.com/MammatusTech/qbit-microservices-examples/blob/master/todo/src/main/java/com/mammatustech/todo/VertxTodoServiceVerticle.java
+
+TODO explain the above and/or create a vertx / qbit tutorial at 
+https://github.com/MammatusTech/qbit-microservices-examples/.
+
