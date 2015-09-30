@@ -18,6 +18,11 @@ QBit allows REST style support via annotations.
     }
 ```
 
+
+Note this is a simple example. QBit can do much more than this. 
+To get a bit of an idea, please check out: [QBit microservice tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki).
+And be sure to check out [QBit Reactive Programming](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices). Also check out the wiki and/or the links at the bottom of this guide. The focus of this page is to discuss how to embed QBit inside of Vertx 3 so you can use both, not to cover all of the bits that make QBit cool in detail.
+
 QBit, microservices lib, also provides integration with Consul, a typed event bus (which can be clustered), and [really simplifies complex reactive async callback coordination between services](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices), and a lot more. Please read through the [QBit overview](https://github.com/advantageous/qbit/wiki).
 
 *History: QBit at first only ran inside of Vertx2 . Then we decided to (client driven decision) to make it stand alone and we lost the ability to run it embedded (we did not need it for any project on the road map).*
@@ -518,4 +523,343 @@ QBit can also play well with Servlets, Spring MVC, Spring Boot, and other lightw
 
 `ManagedServiceBuilder` is in admin. `EndpointServerBuilder` is in core. `ManagedServiceBuilder` provides integration with statsD, consul, swagger. `ManagedServiceBuilder` as the glue to work well in Heroku-like environments, Swagger support, StatsD support, local stats support, health end point support, health system support, etc. `EndpointServerBuilder` builds a single endpoint. `ManagedServiceBuilder` builds a standard microservice app.
 
-If you want to use QBit without statsD, consul, health checks, admin and swagger support, then you just use `EndpointServerBuilder`. If you want statsD, consul, health checks, admin or swagger then you use QBit Spring support or the `ManagedServiceBuilder`.
+If you want to use QBit without statsD, consul, health checks, admin, managed shutdown and swagger support, then you just use `EndpointServerBuilder`. If you want statsD, consul, health checks, admin, or swagger then you use QBit Spring support or the `ManagedServiceBuilder`. The Spring support is for another document page. 
+
+Let's cover this example:
+
+#### You have a service like before
+```java
+
+    @RequestMapping("/hello")
+    public class MyRestService {
+
+        @RequestMapping(value = "/world", method = RequestMethod.POST)
+        public String hello(String body) {
+            return body;
+        }
+    }
+
+```
+
+
+Note this is a simple example. QBit can do much more than this. 
+To get a bit of an idea, please check out: [QBit microservice tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki).
+And be sure to check out [QBit Reactive Programming](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices).
+
+
+#### The verticle now uses ManagedServiceBuilder instead of EndpointServerBuilder direct
+```java
+
+    public class MyVerticle extends AbstractVerticle {
+
+        private final int port;
+
+        /** The systemManager can cleanly shut down anything started by the 
+         * QBit ManagedServiceBuilder.
+         */
+        private  QBitSystemManager systemManager;
+
+        public MyVerticle(int port) {
+            this.port = port;
+        }
+
+        public void start() {
+
+            try {
+
+
+                /* Route one call to a vertx handler. */
+                final Router router = Router.router(vertx); //Vertx router
+                router.route("/svr/rout1/").handler(routingContext -> {
+                    HttpServerResponse response = routingContext.response();
+                    response.setStatusCode(202);
+                    response.end("route1");
+                });
+
+                /* Route everything under /hello to QBit http server. */
+                final Route qbitRoute = router.route().path("/hello/*");
+
+
+                /* Vertx HTTP Server. */
+                final io.vertx.core.http.HttpServer vertxHttpServer =
+                        this.getVertx().createHttpServer();
+
+                /*
+                 * Use the VertxHttpServerBuilder which is a special builder for Vertx/Qbit integration.
+                 */
+                final HttpServer httpServer = VertxHttpServerBuilder.vertxHttpServerBuilder()
+                        .setRoute(qbitRoute)
+                        .setHttpServer(vertxHttpServer)
+                        .setVertx(getVertx())
+                        .build();
+
+
+                /** Use a managed service builder. */
+                final ManagedServiceBuilder managedServiceBuilder = 
+                                ManagedServiceBuilder.managedServiceBuilder();
+
+                systemManager = managedServiceBuilder.getSystemManager();
+
+                /*
+                 * Create a new service endpointServer.
+                 */
+                final ServiceEndpointServer endpointServer = managedServiceBuilder
+                        .getEndpointServerBuilder().setUri("/")
+                        .addService(new MyRestService())
+                        .setHttpServer(httpServer).build();
+
+
+
+                endpointServer.startServer();
+
+
+
+                /*
+                 * Associate the router as a request handler for the vertxHttpServer.
+                 */
+                vertxHttpServer.requestHandler(router::accept).listen(port);
+            }catch (Exception ex) {
+                ex.printStackTrace();
+                throw new IllegalStateException(ex);
+            }
+        }
+
+        public void stop() {
+
+            if (systemManager!=null) {
+                systemManager.shutDown();
+            }
+        }
+
+    }
+```
+
+The important bits to see are that we are now using the `ManagedServiceBuilder` in the verticle start method
+
+#### ManagedServiceBuilder
+
+```java
+
+                /** Use a managed service builder. */
+                final ManagedServiceBuilder managedServiceBuilder = 
+                                ManagedServiceBuilder.managedServiceBuilder();
+
+                systemManager = managedServiceBuilder.getSystemManager();
+
+```
+
+And that we are now using the `EndpointServerBuilder` that is managed by the `ManagedServiceBuilder` (`managedServiceBuilder.getEndpointServerBuilder`).
+
+#### ManagedServiceBuilder.getEndpointServerBuilder
+```java
+
+                /*
+                 * Create a new service endpointServer.
+                 */
+                final ServiceEndpointServer endpointServer = managedServiceBuilder
+                        .getEndpointServerBuilder().setUri("/")
+                        .addService(new MyRestService())
+                        .setHttpServer(httpServer).build();
+```
+
+Note that the QBit systemManager ensures that all services that QBit started will get properly shutdown.
+
+#### Proper shutdown
+```java
+        public void stop() {
+
+            if (systemManager!=null) {
+                systemManager.shutDown();
+            }
+        }
+
+```
+
+
+This example is one of the unit tests for the admin package.
+
+
+#### Complete example showing how to use ManagedServiceBuilder with Vertx to build microservices
+```java
+package io.advantageous.qbit.vertx;
+
+import io.advantageous.qbit.admin.ManagedServiceBuilder;
+import io.advantageous.qbit.annotation.RequestMapping;
+import io.advantageous.qbit.annotation.RequestMethod;
+import io.advantageous.qbit.http.client.HttpClient;
+import io.advantageous.qbit.http.client.HttpClientBuilder;
+import io.advantageous.qbit.http.request.HttpTextResponse;
+import io.advantageous.qbit.http.server.HttpServer;
+import io.advantageous.qbit.server.ServiceEndpointServer;
+import io.advantageous.qbit.system.QBitSystemManager;
+import io.advantageous.qbit.util.PortUtils;
+import io.advantageous.qbit.vertx.http.VertxHttpServerBuilder;
+import io.vertx.core.AbstractVerticle;
+import io.vertx.core.Vertx;
+import io.vertx.core.VertxOptions;
+import io.vertx.core.http.HttpServerResponse;
+import io.vertx.ext.web.Route;
+import io.vertx.ext.web.Router;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.Assert.assertEquals;
+
+public class VertxManagedServiceBuilderIntegrationTest {
+
+    private Vertx vertx;
+    private TestVerticle testVerticle;
+    private int port;
+
+    @RequestMapping("/hello")
+    public static class TestRestService {
+
+        @RequestMapping(value = "/world", method = RequestMethod.POST)
+        public String hello(String body) {
+            return body;
+        }
+    }
+
+    public static class TestVerticle extends AbstractVerticle {
+
+        private final int port;
+
+        private  QBitSystemManager systemManager;
+
+        public TestVerticle(int port) {
+            this.port = port;
+        }
+
+        public void start() {
+
+            try {
+
+
+                /* Route one call to a vertx handler. */
+                final Router router = Router.router(vertx); //Vertx router
+                router.route("/svr/rout1/").handler(routingContext -> {
+                    HttpServerResponse response = routingContext.response();
+                    response.setStatusCode(202);
+                    response.end("route1");
+                });
+
+                /* Route everything under /hello to QBit http server. */
+                final Route qbitRoute = router.route().path("/hello/*");
+
+
+                /* Vertx HTTP Server. */
+                final io.vertx.core.http.HttpServer vertxHttpServer =
+                        this.getVertx().createHttpServer();
+
+                /*
+                 * Use the VertxHttpServerBuilder which is a special builder for Vertx/Qbit integration.
+                 */
+                final HttpServer httpServer = VertxHttpServerBuilder.vertxHttpServerBuilder()
+                        .setRoute(qbitRoute)
+                        .setHttpServer(vertxHttpServer)
+                        .setVertx(getVertx())
+                        .build();
+
+
+                /** Use a managed service builder. */
+                final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
+
+                systemManager = managedServiceBuilder.getSystemManager();
+
+                /*
+                 * Create a new service endpointServer.
+                 */
+                final ServiceEndpointServer endpointServer = managedServiceBuilder
+                        .getEndpointServerBuilder().setUri("/")
+                        .addService(new TestRestService())
+                        .setHttpServer(httpServer).build();
+
+
+
+                endpointServer.startServer();
+
+
+
+                /*
+                 * Associate the router as a request handler for the vertxHttpServer.
+                 */
+                vertxHttpServer.requestHandler(router::accept).listen(port);
+            }catch (Exception ex) {
+                ex.printStackTrace();
+                throw new IllegalStateException(ex);
+            }
+        }
+
+        public void stop() {
+
+            if (systemManager!=null) {
+                systemManager.shutDown();
+            }
+        }
+
+    }
+
+    @Before
+    public void setup() throws Exception{
+
+
+        final CountDownLatch latch = new CountDownLatch(1);
+        port = PortUtils.findOpenPortStartAt(9000);
+        testVerticle = new TestVerticle(port);
+        vertx = Vertx.vertx(new VertxOptions().setWorkerPoolSize(5));
+        vertx.deployVerticle(testVerticle, res -> {
+            if (res.succeeded()) {
+                System.out.println("Deployment id is: " + res.result());
+            } else {
+                System.out.println("Deployment failed!");
+                res.cause().printStackTrace();
+            }
+            latch.countDown();
+        });
+
+
+        latch.await(5, TimeUnit.SECONDS);
+    }
+
+    @Test
+    public void test() {
+
+        final HttpClient client = HttpClientBuilder.httpClientBuilder().setHost("localhost").setPort(port).buildAndStart();
+        final HttpTextResponse response = client.postJson("/svr/rout1/", "\"hi\"");
+        assertEquals(202, response.code());
+        assertEquals("route1", response.body());
+
+
+        final HttpTextResponse response2 = client.postJson("/hello/world", "\"hi\"");
+        assertEquals(200, response2.code());
+        assertEquals("\"hi\"", response2.body());
+
+    }
+
+
+    @After
+    public void tearDown() throws Exception {
+
+        final CountDownLatch latch = new CountDownLatch(1);
+        vertx.close(res -> {
+            if (res.succeeded()) {
+                System.out.println("Vertx is closed? " + res.result());
+            } else {
+                System.out.println("Vertx failed closing");
+            }
+            latch.countDown();
+        });
+
+
+        latch.await(5, TimeUnit.SECONDS);
+        vertx = null;
+        testVerticle = null;
+
+    }
+}
+
+```
