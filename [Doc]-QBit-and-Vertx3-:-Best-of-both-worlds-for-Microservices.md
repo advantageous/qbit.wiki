@@ -1,4 +1,5 @@
 This feature allows you to create a service which can also serve up web pages and web resources for an app. Prior QBit has been more focused on just being a REST microservices, i.e., routing HTTP calls and WebSocket messages to Java methods. Rather then reinvent the world.  QBit now supports Vertx 3.
+There is a full example at the bottom of this page on how to combine QBit and Vertx.
 
 The QBit support for Vertx 3 exceeds the support for Vertx 2.
 
@@ -427,6 +428,83 @@ public class VertxRESTIntegrationTest {
 
 ```
 
+
+You can bind direct to the `vertxHttpServer`, or you can use a `router`.
+
+#### Bind qbit to a vertx router
+
+```java
+
+
+    public static class MyVerticle extends AbstractVerticle {
+
+        private final int port;
+
+        public MyVerticle(int port) {
+            this.port = port;
+        }
+
+        public void start() {
+
+            try {
+
+                HttpServerOptions options = new HttpServerOptions().setMaxWebsocketFrameSize(1000000);
+                options.setPort(port);
+
+                Router router = Router.router(vertx); //Vertx router
+                router.route("/svr/rout1/").handler(routingContext -> {
+                    HttpServerResponse response = routingContext.response();
+                    response.setStatusCode(202);
+                    response.end("route1");
+                });
+
+
+
+                io.vertx.core.http.HttpServer vertxHttpServer =
+                        this.getVertx().createHttpServer(options);
+
+                HttpServer httpServer = VertxHttpServerBuilder.vertxHttpServerBuilder()
+                        .setRouter(router)//BIND TO THE ROUTER!
+                        .setHttpServer(vertxHttpServer)
+                        .setVertx(getVertx())
+                        .build();
+               ...
+
+```
+
+
+#### Bind qbit to a vertx httpServer
+
+```java
+
+
+    public static class MyVerticle extends AbstractVerticle {
+
+        private final int port;
+
+        public MyVerticle(int port) {
+            this.port = port;
+        }
+
+        public void start() {
+
+            try {
+
+
+                HttpServerOptions options = new HttpServerOptions().setMaxWebsocketFrameSize(1000000);
+                options.setPort(port);
+
+
+                io.vertx.core.http.HttpServer vertxHttpServer =
+                        this.getVertx().createHttpServer(options);
+
+                HttpServer httpServer = VertxHttpServerBuilder.vertxHttpServerBuilder()
+                        .setVertx(getVertx()) 
+                        .setHttpServer(vertxHttpServer) //BIND TO VERTX HTTP SERVER DIRECT
+                        .build();
+
+           ...
+```
 
 ##Where do we go from here
 
