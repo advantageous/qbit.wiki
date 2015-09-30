@@ -521,11 +521,11 @@ QBit can also play well with Servlets, Spring MVC, Spring Boot, and other lightw
 
 ## ManagedServiceBuilder vs. EndpointServerBuilder
 
-`ManagedServiceBuilder` is in admin. `EndpointServerBuilder` is in core. `ManagedServiceBuilder` provides integration with statsD, consul, swagger. `ManagedServiceBuilder` as the glue to work well in Heroku-like environments, Swagger support, StatsD support, local stats support, health end point support, health system support, etc. `EndpointServerBuilder` builds a single endpoint. `ManagedServiceBuilder` builds a standard microservice app.
+`ManagedServiceBuilder` is in QBit admin. `EndpointServerBuilder` is in QBit core. `ManagedServiceBuilder` provides integration with statsD, consul, swagger. `ManagedServiceBuilder` is the glue to work well in Heroku-like environments, Swagger support, StatsD support, local stats support, health end point support, health system support, admin endpoint support, etc. `EndpointServerBuilder` builds a single endpoint. `ManagedServiceBuilder` builds a standard microservice app with health checks, metrics, and more to provide a batteries-included microservices architecture. There is some overlap with Vertx. But the plan is to build bridges from QBit health system over to Vertx health system, and from QBit metrics, stats, KPI over to Vertx stats system. (You just have to implement an interface and delegate some method calls to vertx for both QBit health system and QBit stats system).
 
-If you want to use QBit without statsD, consul, health checks, admin, managed shutdown and swagger support, then you just use `EndpointServerBuilder`. If you want statsD, consul, health checks, admin, or swagger then you use QBit Spring support or the `ManagedServiceBuilder`. The Spring support is for another document page. 
+If you want to use QBit without statsD, consul, health checks, admin, managed shutdown and swagger support, then you just use `EndpointServerBuilder`. If you want statsD, consul, health checks, admin, or swagger then you use QBit Spring support or the `ManagedServiceBuilder`. The Spring support is for another document page. `ManagedServiceBuilder` allows you to inject a custom health system, a custom service discovery, a custom stats system. It is an nice integration point to delegate to Vertx services. 
 
-Let's cover this example:
+Let's cover this in example that is like the REST example above but uses `ManagedServiceBuilder` instead of `EndpointServerBuilder`.
 
 #### You have a service like before
 ```java
