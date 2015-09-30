@@ -513,3 +513,9 @@ QBit has a health system, and a microservices stats collections system. Vertx 3 
 QBit and Vertx have both evolved to provide more and more support for microservices and there is a lot of synergy between the two libs.
 
 QBit can also play well with Servlets, Spring MVC, Spring Boot, and other lightweight HTTP libs. QBit comes batteries included. 
+
+## ManagedServiceBuilder vs. EndpointServerBuilder
+
+`ManagedServiceBuilder` is in admin. `EndpointServerBuilder` is in core. `ManagedServiceBuilder` provides integration with statsD, consul, swagger. `ManagedServiceBuilder` as the glue to work well in Heroku-like environments, Swagger support, StatsD support, local stats support, health end point support, health system support, etc. `EndpointServerBuilder` builds a single endpoint. `ManagedServiceBuilder` builds a standard microservice app.
+
+If you want to use QBit without statsD, consul, health checks, admin and swagger support, then you just use `EndpointServerBuilder`. If you want statsD, consul, health checks, admin or swagger then you use QBit Spring support or the `ManagedServiceBuilder`.
