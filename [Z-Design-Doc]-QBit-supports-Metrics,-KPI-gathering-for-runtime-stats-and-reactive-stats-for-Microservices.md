@@ -402,6 +402,20 @@ Assuming you have a service called TodoService
 
 Calling `reactor.addServiceToFlush` and passing the `statsCollector` will ensure that when service queue that is managing the TodoService is idle or full that all of the stats will be flushed if there are any to save. The `statsCollector` is the one does buffering as mentioned earlier. 
 
+The `reactor` does not auto flush unless it is told to do. For now, you always use the reactor with the falling queue callback (no magic).
+
+#### Calling reactor so that it can run jobs, coordinate calls and flush proxies
+```java
+    /** Process Reactor stuff. */
+    @QueueCallback({QueueCallbackType.LIMIT, QueueCallbackType.EMPTY})
+    public void process(){
+        reactor.process();
+        time = timer.time();
+    }
+
+```
+
+The `reactor.process` will flush all calls to `statsCollector` which will then send the stats to actual `StatService` where they will be replicated to all outstanding replicators.  
 
 #### Using recordCount
 ```java
