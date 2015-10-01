@@ -92,8 +92,8 @@ The `ServiceStatsListener` gets registered on your behalf if you use the
   (if enabled, call times are sampled).
 
  The `${serviceName}.queueRequestSize` keeps track of how large the request
- queue is.  This is an indication of calls not getting handled if greater than
- 0. If this continues to rise then the service could be down.
+ queue is.  This is an indication of calls not getting handled if greater than 0. 
+If this continues to rise then the service could be down.
  (Note there is a health check to see a queue is blocked, and the service
    will be marked unhealthy.)
 
