@@ -74,7 +74,7 @@ The `ServiceStatsListener` gets registered on your behalf if you use the
  All services and end-points end up using the `ServiceQueue`.
  This class is able to track stats for services.
 
- #### Keys
+#### Default Service Stat Keys
  ```java
 
    startBatchCountKey = serviceName + ".startBatchCount";
