@@ -396,7 +396,11 @@ Assuming you have a service called TodoService
         this.taskRepo = taskRepo;
         this.reactor = reactor;
 
+        this.reactor.addServiceToFlush(statsCollector);
+
 ```
+
+Calling `reactor.addServiceToFlush` and passing the `statsCollector` will ensure that when service queue that is managing the TodoService is idle or full that all of the stats will be flushed if there are any to save. The `statsCollector` is the one does buffering as mentioned earlier. 
 
 
 #### Using recordCount
@@ -515,8 +519,12 @@ Now lets show a timing.
 This records a start time `startTime = timer.time()` then it makes a bunch of
 async calls. And when all of the async calls return, we then send a `timing`
 to record how long the process took using `statsCollector.recordTiming`.
+To really understand the complex call coordination with the QBit `reactor`, you 
+first need to understand how QBit coordinates calls, etc. You can learn more about this
+at [QBit Reactive Microservices Tutorial for handling async calls with the reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices).
 
 Here is a simpler timing example timing a call to Cassandra.
+
 
 #### Timing how long a single call to Cassandra took
 ```java
