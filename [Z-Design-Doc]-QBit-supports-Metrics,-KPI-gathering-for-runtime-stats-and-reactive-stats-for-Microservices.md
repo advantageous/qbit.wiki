@@ -425,7 +425,7 @@ Assuming you have a service called TodoService
 
 Notice the use of  `statsCollector.recordCount("Todo.repo.call.count", 1)`
 since this is just incrementing one time  we can call
-`statsCollector.increment("Todo.repo.call.count", 1).
+`statsCollector.increment("Todo.repo.call.count", 1)`.
 
 
 #### Using increment
