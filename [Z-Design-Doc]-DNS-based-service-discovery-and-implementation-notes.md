@@ -649,7 +649,7 @@ To run skydns
 ```
 $ pwd
 /.../skydns/src/github.com/skynetservices/skydns
-$ ./skydns
+$ ./skydns -addr="127.0.0.1:5354"
 ```
 
 By default it will use port 4001 on localhost.
