@@ -124,7 +124,7 @@ object Main extends App{
      */
     val managedServiceBuilder: ManagedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder("queue-test-client")
 
-    val logger = getLogger("com.apple.maps.calypso.queue.Main")
+    val logger = getLogger("queue.Main")
 
     val brokerURL = envOrElse("BROKER_URL", "http://localhost:8080")
 
@@ -217,7 +217,7 @@ class TestQueueClientService(private val statsCollector: StatsCollector,
 
     val jmsServiceBuilder = JmsServiceBuilder.newJmsServiceBuilder()
 
-    jmsServiceBuilder.setHost("1.queue.web.calypso-queue.maps-calypso.pv4.services.orchard.apple.com")
+    jmsServiceBuilder.setHost("somehost")
 
     if (listenerURLParts.length == 2) {
       jmsServiceBuilder.setPort(listenerURLParts(1).toInt)
