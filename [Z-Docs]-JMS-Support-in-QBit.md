@@ -94,7 +94,7 @@ If you want to not work with String and instead work with strongly typed object,
 
 
 ## Complete example
-```java
+```scala
 
 
 import java.util.concurrent.atomic.AtomicReference
