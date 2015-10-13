@@ -67,3 +67,21 @@ Then there are three classes that adapt JMS `Queues` and `Topics` to QBit `Queue
             sendQueue.send("foo" + i);
         }
 ```
+
+## Starting up a QBit listener to listen to a queue
+#### Starting up a listener to listent to a queue
+
+```java
+
+        final ArrayBlockingQueue<Person> personsABQ = new ArrayBlockingQueue<>(100);
+
+        personSendQueue.send(new Person("Geoff"));
+        personSendQueue.send(new Person("Rick"));
+        personSendQueue.flushSends();
+
+
+        personQueue.startListener(personsABQ::add); //Listen to JMS and put everything in ArrayBlockingQueue
+
+      //This is just an example not a suggestion on API usage. 
+
+```
