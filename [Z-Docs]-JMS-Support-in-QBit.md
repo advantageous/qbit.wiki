@@ -1,4 +1,4 @@
-QBit has [JMS](https://en.wikipedia.org/wiki/Java_Message_Service) support. The JMS support will be similar for Kafka support and other persistent queues.
+QBit has [JMS](https://en.wikipedia.org/wiki/Java_Message_Service) support. The JMS support will be similar for Kafka support and other persistent queues. You can use JMS queues, local queues and Kafka queues with the same interface. 
 
 The JMS support works with ActiveMQ with little effort and can be easily be made to work with any JMS implementation via the `JmsServiceBuilder`. 
 
