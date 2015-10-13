@@ -480,30 +480,19 @@ public class EmployeeEventExampleUsingChannelsToSendEventsWithJMS {
         final EmployeeEventManager employeeEventManagerB =
                 eventBusProxyCreator.createProxy(privateEventBusServerB, EmployeeEventManager.class);
 
-        // This did not work. Not sure why?
-//        /* ******************************************************************************/
-//        /* LISTEN TO JMS CLIENT B and FORWARD to Event bus. **********************/
-//        /* Listen to JMS client and push to B event bus ****************************/
-//        employeeJsonQueueServerB.startListener(new ReceiveQueueListener<Employee>(){
-//            @Override
-//            public void receive(final Employee employee) {
-//                System.out.println("HERE " + employee);
-//                employeeEventManagerB.sendNewEmployee(employee);
-//                System.out.println("LEFT " + employee);
-//
-//            }
-//        });
-
-        final PeriodicScheduler periodicScheduler = QBit.factory().createPeriodicScheduler(1);
-        periodicScheduler.repeat(new Runnable() {
+        /* ******************************************************************************/
+        /* LISTEN TO JMS CLIENT B and FORWARD to Event bus. **********************/
+        /* Listen to JMS client and push to B event bus ****************************/
+        employeeJsonQueueServerB.startListener(new ReceiveQueueListener<Employee>(){
             @Override
-            public void run() {
-                final Employee employee = receiveQueueB.pollWait();
-                if (employee!=null) {
-                    employeeEventManagerB.sendNewEmployee(employee);
-                }
+            public void receive(final Employee employee) {
+                System.out.println("HERE " + employee);
+                employeeEventManagerB.sendNewEmployee(employee);
+                System.out.println("LEFT " + employee);
+
             }
-        }, 50, TimeUnit.MILLISECONDS);
+        });
+
 
         final SalaryChangedChannel salaryChangedChannel = eventBusProxyCreator.createProxy(privateEventBusServerA, SalaryChangedChannel.class);
 
