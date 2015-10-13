@@ -17,7 +17,7 @@ Then there are three classes that adapt JMS `Queues` and `Topics` to QBit `Queue
 
 
 * `JsonQueue` wraps a QBit `Queue<String>` and converts items into JSON and from JSON.
-* `EventBusQueueAdapter` moves items from a queue onto the QBit event bus.
+* `EventBusQueueAdapter` moves items from a queue onto the QBit event bus. It can be used to channel events from Kafka, JMS, and/or Redis into the QBit world.
 
 ## Receive a messages from a queue
 
