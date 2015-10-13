@@ -14,7 +14,7 @@ Then there are three classes that adapt JMS `Queues` and `Topics` to QBit `Queue
 * `JmsTextQueue` exposes a JMS queue or topic as QBit `Queue`
 * `JmsTextReceiveQueue` exposes a JMS queue or topic as QBit `ReceiveQueue`
 * `JmsTextSenderQueue` exposes a JMS queue or topic as QBit `SendQueue`
-
+* `JsonQueue` wraps a QBit `Queue<String>` and converts items into JSON and from JSON.
 
 ## Receive a messages from a queue
 
