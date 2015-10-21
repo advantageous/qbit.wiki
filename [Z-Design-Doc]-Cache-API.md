@@ -268,13 +268,16 @@ public interface KeyValueStoreService<T> {
 
 ```
 
-Notice that the `KeyValueStoreService` and `LowLevelKeyValueStoreService` allow you to store and retrieve keys. You can store keys that have an expiry. 
+Notice that the `KeyValueStoreService` and `LowLevelKeyValueStoreService` allow you to store and retrieve key/values. You can store keys/values that have an expiry. 
 
 
 ## Utility classes
 
 * ***StringDecoderEncoderKeyValueStore*** (implements `KeyValueStoreService<T>`) allows you to specify an encoder and decoder to convert objects to/fro Strings
 * ***WriteBehindReadFallbackKeyValueStore*** (implements `LowLevelKeyValueStoreService`) allows you to specify two kvstores that will be both written to and read from in order. 
+* ***JsonKeyValueStoreServiceBuilder*** produces `StringDecoderEncoderKeyValueStore` that can serialize/parse object to/for Java/JSON.
+* ***LowLevelLocalKeyValueStoreService*** (implements `LowLevelKeyValueStoreService`) is a near cache (in memory) for byte arrays and strings.
+* ***RedisKeyValueStore*** (implements `LowLevelKeyValueStoreService`) is a cache that store key/value pairs in Redis. 
 
 
 You don't typically use the `StringDecoderEncoderKeyValueStore` directly but you could. Instead you use it in conjunction with the ***JsonKeyValueStoreServiceBuilder*** which constructs `StringDecoderEncoderKeyValueStore` that do JSON encoding and decoding. 
