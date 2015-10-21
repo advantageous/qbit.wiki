@@ -6,8 +6,8 @@ There is a new kvstore/cache API.
 
 It consists of two interface.
 
-* KeyValueStoreService<T> 
-* LowLevelKeyValueStoreService
+* ***KeyValueStoreService<T>*** Object interface to store objects into a cache using some sort of encoding. 
+* ***LowLevelKeyValueStoreService*** Low level kv store to store strings or byte arrays
 
 `LowLevelKeyValueStoreService` works with byte arrays and Strings. 
 
@@ -276,6 +276,27 @@ Notice that the `KeyValueStoreService` and `LowLevelKeyValueStoreService` allow 
 * ***StringDecoderEncoderKeyValueStore*** (implements `KeyValueStoreService<T>`) allows you to specify an encoder and decoder to convert objects to/fro Strings
 * ***WriteBehindReadFallbackKeyValueStore*** (implements `LowLevelKeyValueStoreService`) allows you to specify two kvstores that will be both written to and read from in order. 
 
+
+You don't typically use the `StringDecoderEncoderKeyValueStore` directly but you could. Instead you use it in conjunction with the ***JsonKeyValueStoreServiceBuilder*** which constructs `StringDecoderEncoderKeyValueStore` that do JSON encoding and decoding. 
+
+#### Example using JsonKeyValueStoreServiceBuilder
+
+```java
+
+
+    private JsonKeyValueStoreServiceBuilder jsonKeyValueStoreServiceBuilder;
+    private LowLevelLocalKeyValueStoreService localKeyValueStoreService = ...;
+    private KeyValueStoreService<Todo> keyValueStoreService;
+
+    jsonKeyValueStoreServiceBuilder.setLowLevelKeyValueStoreService(localKeyValueStoreService);
+
+    keyValueStoreService = jsonKeyValueStoreServiceBuilder.buildKeyValueStore(Todo.class);
+    keyValueStoreService.put("key", new Todo("value"));
+        
+
+```
+
+Essentially `JsonKeyValueStoreServiceBuilder` can turn a `LowLevelLocalKeyValueStoreService` into a `KeyValueStoreService<Todo>` (object store).
+
+
 `WriteBehindReadFallbackKeyValueStore` is used when you want to implement a write behind cache. If the local cache (or primary cache) gets a miss, then it will read from the remote cache (or secondary cache). 
-
-
