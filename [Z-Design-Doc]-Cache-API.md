@@ -278,9 +278,10 @@ Notice that the `KeyValueStoreService` and `LowLevelKeyValueStoreService` allow 
 * ***JsonKeyValueStoreServiceBuilder*** produces `StringDecoderEncoderKeyValueStore` that can serialize/parse object to/for Java/JSON.
 * ***LowLevelLocalKeyValueStoreService*** (implements `LowLevelKeyValueStoreService`) is a near cache (in memory) for byte arrays and strings.
 * ***RedisKeyValueStore*** (implements `LowLevelKeyValueStoreService`) is a cache that store key/value pairs in Redis. 
+* ***RedisKeyValueStoreBuilder*** produces `RedisKeyValueStore` instances.
 
 
-You don't typically use the `StringDecoderEncoderKeyValueStore` directly but you could. Instead you use it in conjunction with the ***JsonKeyValueStoreServiceBuilder*** which constructs `StringDecoderEncoderKeyValueStore` that do JSON encoding and decoding. 
+You don't typically use the `StringDecoderEncoderKeyValueStore` directly but you could. Instead you use it in conjunction with the `JsonKeyValueStoreServiceBuilder` which constructs `StringDecoderEncoderKeyValueStore` that do JSON encoding and decoding. 
 
 #### Example using JsonKeyValueStoreServiceBuilder
 
@@ -303,3 +304,35 @@ Essentially `JsonKeyValueStoreServiceBuilder` can turn a `LowLevelLocalKeyValueS
 
 
 `WriteBehindReadFallbackKeyValueStore` is used when you want to implement a write behind cache. If the local cache (or primary cache) gets a miss, then it will read from the remote cache (or secondary cache). 
+
+It is easy to decorate core low level back and back them by `WriteBehindReadFallbackKeyValueStore`, and decorate encoding/decoding with `JsonKeyValueStoreServiceBuilder` as  follows:
+
+
+#### Example using WriteBehindReadFallbackKeyValueStore and JsonKeyValueStoreServiceBuilder to decorate and wrap calls to RedisKeyValueStore and LowLevelLocalKeyValueStoreService
+```java
+
+
+    private RedisKeyValueStore keyValueStore;
+
+    private RedisKeyValueStoreBuilder builder;
+
+        final KeyValueStoreService<Todo> todoKVStoreInternal = JsonKeyValueStoreServiceBuilder
+                .jsonKeyValueStoreServiceBuilder()
+                .setLowLevelKeyValueStoreService(keyValueStore)
+                .buildKeyValueStore(Todo.class);
+
+
+        final KeyValueStoreService<Todo> todoKVStore = ServiceBuilder.serviceBuilder()
+                .setServiceObject(todoKVStoreInternal)
+                .buildAndStartAll()
+                .createProxyWithAutoFlush(KeyValueStoreService.class, Duration.FIFTY_MILLIS);
+
+...
+...
+        todoKVStore.putWithConfirmation(putCallbackBuilder.build(), 
+                     "testPutWithConfirmationWrapped", 
+                      new Todo(value));
+
+
+        todoKVStore.get(getCallbackBuilder.build(), "testPutWithConfirmationWrapped");
+```
