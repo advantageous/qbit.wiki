@@ -94,3 +94,14 @@ public class HttpClientMain {
 
 ```
 
+####Output
+
+```
+
+HttpTextResponse(code:200contentType:application/json; charset="UTF-8"
+body:
+"bar"
+)
+
+```
+
