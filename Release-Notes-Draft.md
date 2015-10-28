@@ -1,4 +1,5 @@
 
+#### Support for non-JSON bodies from REST end-points
 Added support for String and byte[] to be passed without JSON parsing.
 
 ```java
