@@ -1,0 +1,19 @@
+
+Added support for String and byte[] to be passed without JSON parsing.
+
+```java
+
+    @RequestMapping(value = "/body/bytes", method = RequestMethod.POST)
+    public boolean bodyPostBytes( byte[] body) {
+        String string = new String(body, StandardCharsets.UTF_8);
+        return string.equals("foo");
+    }
+
+    @RequestMapping(value = "/body/string", method = RequestMethod.POST)
+    public boolean bodyPostString(String body) {
+        return body.equals("foo");
+    }
+```
+
+If the Content-Type of the request is `null` or is `application/json` then we will parse the body as JSON.
+If the Content-Type is set and is not `application/json` then we will pass the raw String or raw bytes. This allows you to handle non-JSON content from REST. It does not do any auto-conversion. You will get the raw bytes or raw UTF-8 string. 
