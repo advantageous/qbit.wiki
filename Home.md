@@ -309,6 +309,24 @@ public class TodoService {
 
 ```
 
+
+#### Sending non-JSON
+
+```java
+    @RequestMapping(value = "/body/bytes", method = RequestMethod.POST)
+    public boolean bodyPostBytes( byte[] body) {
+        String string = new String(body, StandardCharsets.UTF_8);
+        return string.equals("foo");
+    }
+
+    @RequestMapping(value = "/body/string", method = RequestMethod.POST)
+    public boolean bodyPostString(String body) {
+        return body.equals("foo");
+    }
+```
+
+You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`. 
+
 #### Side note Why Spring style annotations?
 Why did we pick Spring style annotations?
 1) Spring is not a standard and neither is QBit. 2) We found the Spring annotations to be less verbose.
