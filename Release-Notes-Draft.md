@@ -2,6 +2,10 @@
 #### Support for non-JSON bodies from REST end-points
 Added support for String and byte[] to be passed without JSON parsing.
 
+[Issue](https://github.com/advantageous/qbit/issues/506).
+[Docs](https://github.com/advantageous/qbit/wiki) Added to wiki main.
+
+
 ```java
 
     @RequestMapping(value = "/body/bytes", method = RequestMethod.POST)
