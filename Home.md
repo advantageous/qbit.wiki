@@ -325,6 +325,21 @@ public class TodoService {
     }
 ```
 
+#### Sending different response codes for success
+
+By default QBit sends a `200` (OK) for a non-void call (a call that has a return or a Callback). If the REST operation has no return or no callback then QBit sends a `202` (Accepted). There may be times when you want to send a 201 (Created) or some other code that is not an Exception. You can do that by setting `code` on `@RequestMapping`. By default the code is -1 which means use the default behavior (200 for success, 202 for one-way message, and 500 for errors).
+
+
+#### Sending different response codes for success
+```java
+
+  @RequestMapping(value = "/helloj7", code = 221)
+    public void helloJSend7(Callback<JSendResponse<List<String>>> callback) {
+        callback.returnThis(JSendResponseBuilder.jSendResponseBuilder(Lists.list(
+                "hello " + System.currentTimeMillis())).build());
+    }
+
+```
 You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`. 
 
 #### Side note Why Spring style annotations?
