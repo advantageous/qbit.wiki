@@ -17,3 +17,35 @@ Added support for String and byte[] to be passed without JSON parsing.
 
 If the Content-Type of the request is `null` or is `application/json` then we will parse the body as JSON.
 If the Content-Type is set and is not `application/json` then we will pass the raw String or raw bytes. This allows you to handle non-JSON content from REST. It does not do any auto-conversion. You will get the raw bytes or raw UTF-8 string. 
+
+```java
+
+    @Test
+    public void testNoJSONParseWithBytes() {
+
+        final HttpTextResponse httpResponse = httpServerSimulator.sendRequest(
+                httpRequestBuilder.setUri("/es/body/bytes")
+                        .setMethodPost().setContentType("foo")
+                        .setBody("foo")
+                        .build()
+        );
+        assertEquals(200, httpResponse.code());
+        assertEquals("true", httpResponse.body());
+    }
+
+
+    @Test
+    public void testNoJSONParseWithString() {
+
+        final HttpTextResponse httpResponse = httpServerSimulator.sendRequest(
+                httpRequestBuilder.setUri("/es/body/string")
+                        .setMethodPost().setContentType("foo")
+                        .setBody("foo")
+                        .build()
+        );
+
+        assertEquals(200, httpResponse.code());
+        assertEquals("true", httpResponse.body());
+
+    }
+```
