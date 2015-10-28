@@ -81,3 +81,38 @@ You can do that by setting `code` on `@RequestMapping`. By default the code is -
                 "hello " + System.currentTimeMillis())).build());
     }
 ```
+
+#### Working with non JSON responses
+
+
+[Issue](https://github.com/advantageous/qbit/issues/500)
+[Docs](https://github.com/advantageous/qbit/wiki) Added to wiki main.
+
+
+You do not have to return JSON form rest calls.
+You can return any binary or any text.
+
+#### Returning non JSON from REST call
+```java
+      @RequestMapping(method = RequestMethod.GET)
+        public void ping2(Callback<HttpTextResponse> callback) {
+
+            callback.returnThis(HttpResponseBuilder.httpResponseBuilder()
+                    .setBody("hello mom").setContentType("mom")
+                    .setCode(777)
+                    .buildTextResponse());
+        }
+```
+
+
+#### Returning binary from REST call
+```java
+      @RequestMapping(method = RequestMethod.GET)
+        public void ping2(Callback<HttpBinaryResponse> callback) {
+
+            callback.returnThis(HttpResponseBuilder.httpResponseBuilder()
+                    .setBody("hello mom").setContentType("mom")
+                    .setCode(777)
+                    .buildBinaryResponse());
+        }
+```
