@@ -312,6 +312,10 @@ public class TodoService {
 
 #### Sending non-JSON
 
+You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`. 
+If the content-type is set to anything but `application/json` and your body is defined a String or byte[].
+This works automatically. (The content-type has to be set.)
+
 ```java
     @RequestMapping(value = "/body/bytes", method = RequestMethod.POST)
     public boolean bodyPostBytes( byte[] body) {
@@ -324,6 +328,7 @@ public class TodoService {
         return body.equals("foo");
     }
 ```
+
 
 #### Sending different response codes for success
 
@@ -340,7 +345,37 @@ By default QBit sends a `200` (OK) for a non-void call (a call that has a return
     }
 
 ```
-You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`. 
+
+
+#### Working with non JSON responses
+
+You do not have to return JSON form rest calls.
+You can return any binary or any text by using `HttpBinaryResponse` and `HttpTextResponse`.
+
+#### Returning non JSON from REST call
+```java
+      @RequestMapping(method = RequestMethod.GET)
+        public void ping2(Callback<HttpTextResponse> callback) {
+
+            callback.returnThis(HttpResponseBuilder.httpResponseBuilder()
+                    .setBody("hello mom").setContentType("mom")
+                    .setCode(777)
+                    .buildTextResponse());
+        }
+```
+
+
+#### Returning binary from REST call
+```java
+      @RequestMapping(method = RequestMethod.GET)
+        public void ping2(Callback<HttpBinaryResponse> callback) {
+
+            callback.returnThis(HttpResponseBuilder.httpResponseBuilder()
+                    .setBody("hello mom").setContentType("mom")
+                    .setCode(777)
+                    .buildBinaryResponse());
+        }
+```
 
 #### Side note Why Spring style annotations?
 Why did we pick Spring style annotations?
