@@ -50,3 +50,12 @@ If the Content-Type is set and is not `application/json` then we will pass the r
 
     }
 ```
+
+#### Added HttpProxy support
+You can proxy backend services from a single endpoint. 
+This also allows you to do actions before sending the request, and to not forward the request based on a Predicate.
+
+[Issue](https://github.com/advantageous/qbit/issues/500)
+[Docs](https://github.com/advantageous/qbit/wiki/%5BZ-Doc%5D-Http-Proxy-example-and-lib)
+[Code] (https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/proxy)
+
