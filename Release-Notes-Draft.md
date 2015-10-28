@@ -63,3 +63,18 @@ This also allows you to do actions before sending the request, and to not forwar
 [Docs](https://github.com/advantageous/qbit/wiki/%5BZ-Doc%5D-Http-Proxy-example-and-lib)
 [Code] (https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/proxy)
 
+
+#### Added ability to return different response codes for success
+
+By default QBit sends a 200 (OK) for a non-void call (a call that has a return or a `Callback`).
+If the REST operation has no return or no callback then QBit sends a 202 (Accepted).
+There may be times when you want to send a 201 (Created) or some other code that is not an Exception. 
+You can do that by setting `code` on `@RequestMapping`. By default the code is -1 which means use the default behavior.
+
+```java
+  @RequestMapping(value = "/helloj7", code = 221)
+    public void helloJSend7(Callback<JSendResponse<List<String>>> callback) {
+        callback.returnThis(JSendResponseBuilder.jSendResponseBuilder(Lists.list(
+                "hello " + System.currentTimeMillis())).build());
+    }
+```
