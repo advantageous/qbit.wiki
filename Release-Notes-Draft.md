@@ -71,6 +71,9 @@ If the REST operation has no return or no callback then QBit sends a 202 (Accept
 There may be times when you want to send a 201 (Created) or some other code that is not an Exception. 
 You can do that by setting `code` on `@RequestMapping`. By default the code is -1 which means use the default behavior.
 
+
+[Issue](https://github.com/advantageous/qbit/issues/494)
+[Docs](https://github.com/advantageous/qbit/wiki) Added to wiki main.
 ```java
   @RequestMapping(value = "/helloj7", code = 221)
     public void helloJSend7(Callback<JSendResponse<List<String>>> callback) {
