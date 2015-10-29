@@ -465,6 +465,28 @@ The above uses a WebSocket proxy interface to call the service async.
     }
 ```
 
+#### ServiceDiscovery aware websocket builders
+
+Create websocket service client that is ServiceDiscovery aware.
+
+
+```java
+        final Client client = clientBuilder.setServiceDiscovery(serviceDiscovery, "echo")
+                .setUri("/echo").setProtocolBatchSize(20).build().startClient();
+
+
+        final EchoAsync echoClient = client.createProxy(EchoAsync.class, "echo");
+```
+
+Currently the `clientBuilder` will load all service endpoints that are registered under the service name,
+and randomly pick one. 
+
+ServiceDiscovery includes Consul based, watching JSON files on disk, and DNS. It is easy to write your own service discovery as well and plug it into QBit.
+
+
+In the future we can RoundRobin calls or shard calls to websocket service and/or provide auto fail over if the connection is closed. We do this for the event bus that uses service discovery but it is not baked into WebSocket based client stubs yet.
+
+
 ## REST call with URI params
 
 The last client example uses WebSocket. You could also just use REST, and actually use the URI params
