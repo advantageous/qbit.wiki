@@ -1,5 +1,5 @@
 
-#### Support for non-JSON bodies from REST end-points
+#### 1) Support for non-JSON bodies from REST end-points
 Added support for String and byte[] to be passed without JSON parsing.
 
 [Issue](https://github.com/advantageous/qbit/issues/506).
@@ -55,7 +55,7 @@ If the Content-Type is set and is not `application/json` then we will pass the r
     }
 ```
 
-#### Added HttpProxy support
+#### 2) Added HttpProxy support
 You can proxy backend services from a single endpoint. 
 This also allows you to do actions before sending the request, and to not forward the request based on a Predicate.
 
@@ -64,7 +64,7 @@ This also allows you to do actions before sending the request, and to not forwar
 [Code] (https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/proxy)
 
 
-#### Added ability to return different response codes for success
+#### 3) Added ability to return different response codes for success
 
 By default QBit sends a 200 (OK) for a non-void call (a call that has a return or a `Callback`).
 If the REST operation has no return or no callback then QBit sends a 202 (Accepted).
@@ -82,7 +82,7 @@ You can do that by setting `code` on `@RequestMapping`. By default the code is -
     }
 ```
 
-#### Working with non JSON responses
+#### 4) Working with non JSON responses
 
 
 [Issue](https://github.com/advantageous/qbit/issues/500)
@@ -92,7 +92,7 @@ You can do that by setting `code` on `@RequestMapping`. By default the code is -
 You do not have to return JSON form rest calls.
 You can return any binary or any text.
 
-#### Returning non JSON from REST call
+#### 4.1) Returning non JSON from REST call
 ```java
       @RequestMapping(method = RequestMethod.GET)
         public void ping2(Callback<HttpTextResponse> callback) {
@@ -105,7 +105,7 @@ You can return any binary or any text.
 ```
 
 
-#### Returning binary from REST call
+#### 4.2) Returning binary from REST call
 ```java
       @RequestMapping(method = RequestMethod.GET)
         public void ping2(Callback<HttpBinaryResponse> callback) {
@@ -116,3 +116,21 @@ You can return any binary or any text.
                     .buildBinaryResponse());
         }
 ```
+
+#### 5) Create websocket service client that is ServiceDiscovery aware
+
+
+```java
+        final Client client = clientBuilder.setServiceDiscovery(serviceDiscovery, "echo")
+                .setUri("/echo").setProtocolBatchSize(20).build().startClient();
+
+
+        final EchoAsync echoClient = client.createProxy(EchoAsync.class, "echo");
+```
+
+Currently the `clientBuilder` will load all service endpoints that are registered under the service name,
+and randomly pick one. 
+
+In the future we can RoundRobin calls or shard calls to websocket service and/or provide auto fail over if the connection is closed. We do this for the event bus that uses service discovery but it is not baked into WebSocket based client stubs yet.
+
+[Issue](https://github.com/advantageous/qbit/issues/499).
