@@ -534,3 +534,23 @@ $ curl http://localhost:7777/__admin/meta/ | jq .
 
 To learn more about swagger see [swagger](http://swagger.io/).
 
+More work is needed to support JSend error and failures.
+
+[Issue 492](https://github.com/advantageous/qbit/issues/492),
+[Issue 491](https://github.com/advantageous/qbit/issues/491)
+
+[Example](https://github.com/advantageous/qbit/blob/master/examples/standalone/src/main/java/io/advantageous/qbit/example/jsend/HelloWorldJSend.java)
+
+[JSend Code](https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/jsend)
+
+
+
+#### Add kv store / cache support part of core
+
+
+[KVStore code](https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/kvstore)
+
+[Redis KVStore implementation](https://github.com/advantageous/qbit/tree/master/qbit/redis/src/main/java/io/advantageous/qbit/kvstore)
+
+[Documentation Design](https://github.com/advantageous/qbit/wiki/%5BZ-Design-Doc%5D-Cache-API)
+
