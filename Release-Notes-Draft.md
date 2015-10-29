@@ -1,8 +1,8 @@
-There were a lot of features added that Anil asked for (some a long time ago).
+There were a lot of features added that users asked for (some a long time ago).
 
-As I touch things to add JSend, I found easy ways to add some features user have been asking for.
+As we touch things to add JSend, we found easy ways to add some features users have been asking for.
 
-There is also some docs for JMS support, Kafka support, DNS Service Discovery, sending back response codes other than 200, and 202, sending error response codes other than 500, service discovery aware web socket proxies, kv store/ kv cache support for Redis (async), improvements in speed for services with just a few clients [QBit was built for high-volume so we had to add some things to make it faster for low volume], and more.
+There is also some docs for JMS support, Kafka support, DNS Service Discovery, sending back HTTP response codes other than 200, and 202, sending error response codes other than 500, service discovery aware web socket proxies, kv store/ kv cache support for Redis (async), improvements in speed for services with just a few clients (QBit was built for high-volume so we had to add some things to make it faster for low volume), and more.
 
 
 #### 1) Support for non-JSON bodies from REST end-points
