@@ -120,10 +120,12 @@ You can return any binary or any text.
 #### 5) Create websocket service client that is ServiceDiscovery aware
 
 
+#### ServiceDiscovery-aware websocket service client
 ```java
-        final Client client = clientBuilder.setServiceDiscovery(serviceDiscovery, "echo")
-                .setUri("/echo").setProtocolBatchSize(20).build().startClient();
-
+        final Client client = clientBuilder
+                .setServiceDiscovery(serviceDiscovery, "echo")
+                .setUri("/echo").setProtocolBatchSize(20).build()
+                 .startClient();
 
         final EchoAsync echoClient = client.createProxy(EchoAsync.class, "echo");
 ```
@@ -134,3 +136,18 @@ and randomly pick one.
 In the future we can RoundRobin calls or shard calls to websocket service and/or provide auto fail over if the connection is closed. We do this for the event bus that uses service discovery but it is not baked into WebSocket based client stubs yet.
 
 [Issue](https://github.com/advantageous/qbit/issues/499).
+
+#### For comparison here is a non-ServiceDiscovery version.
+```java
+
+        final ClientBuilder clientBuilder = ClientBuilder.clientBuilder();
+        final Client client = clientBuilder.setHost("localhost")
+                .setPort(8080).setUri("/echo")
+                .build().startClient();
+
+        final EchoAsync echoClient = client.createProxy(EchoAsync.class, "echo");
+
+```
+
+Recall `ServiceDiscovery` includes Consul based, watching JSON files on disk, and DNS SVR records. It is easy to write your own service discovery as well and plug it into QBit.
+
