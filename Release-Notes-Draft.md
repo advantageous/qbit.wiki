@@ -595,3 +595,27 @@ You can use `HttpStatusCodeException` to send custom HTTP error codes and to wra
         }
     }
 ```
+
+#### 10) Improved speed for HTTP Rest services that have only a few client
+
+QBit was originally written for high-end, high-traffic, high-volume services.
+It needed to be tuned to work with just a few clients as well as high-end.
+
+[Issue](https://github.com/advantageous/qbit/issues/454)
+
+#### 11) Bug fixes
+
+* [Issue DELETE is allowed to have a body but QBit does not support it](https://github.com/advantageous/qbit/issues/477)
+* [Issue with Vertx 3 integration](https://github.com/advantageous/qbit/issues/450)
+* [Issue with Spring AOP and QBit on the same project](https://github.com/advantageous/qbit/issues/488)
+* [Refactoring core Queue lib caused an issue with CPU which was fixed](https://github.com/advantageous/qbit/issues/483)
+* [defaultValue not working for @RequestParam](https://github.com/advantageous/qbit/issues/435)
+* [RequestParam optional not working](https://github.com/advantageous/qbit/issues/437)
+* [Default port not getting set for ManageServiceBuilder](https://github.com/advantageous/qbit/issues/438)
+* [Fixed issue with wrong exception getting sent for Callback handler and improved exception handling output overall](https://github.com/advantageous/qbit/issues/443)
+
+There were quite a few potential issue that end up not being issue, but we wrote better test cases to prove (if only to ourselves) that these were not issues.
+
+
+
+
