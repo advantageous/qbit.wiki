@@ -1,3 +1,9 @@
+There were a lot of features added that Anil asked for (some a long time ago).
+
+As I touch things to add JSend, I found easy ways to add some features user have been asking for.
+
+There is also some docs for JMS support, Kafka support, DNS Service Discovery, sending back response codes other than 200, and 202, sending error response codes other than 500, service discovery aware web socket proxies, kv store/ kv cache support for Redis (async), improvements in speed for services with just a few clients [QBit was built for high-volume so we had to add some things to make it faster for low volume], and more.
+
 
 #### 1) Support for non-JSON bodies from REST end-points
 Added support for String and byte[] to be passed without JSON parsing.
@@ -627,3 +633,10 @@ There were quite a few potential issue that end up not being issue, but we wrote
 #### 13) Added DNS based ServiceDiscovery support
 
 [Docs Notes](https://github.com/advantageous/qbit/wiki/%5BZ-Design-Doc%5D-DNS-based-service-discovery-and-implementation-notes)
+
+#### 14) Improved body and param error handling with correct HTTP code
+
+[Change QBit REST to send 400 instead of 404 if parameters are missing](https://github.com/advantageous/qbit/issues/472)
+
+We were sending a 404 if any params (header, path, request param) or the body was missing.
+Now we send the correct error code which is 400 (badly formed request). 
