@@ -640,3 +640,1248 @@ There were quite a few potential issue that end up not being issue, but we wrote
 
 We were sending a 404 if any params (header, path, request param) or the body was missing.
 Now we send the correct error code which is 400 (badly formed request). 
+
+
+#### 15) Swagger support now supports Maps
+
+Our swagger support supported Lists of domain objects but not List of Strings or List of ints. It does now. Our swagger support did not support Maps. It was sort of there but not all the way there. It does now. It was working for 95% of the swagger cases and now it is more like 98%. 
+
+A good example of this and a good example of a snake eating its own tail is our Admin interface.
+
+```java
+
+
+/**
+ * Health system is used to provide information about the microserivce for health,
+ * JVM parameters for debugging, system properties, info about the OS and Swagger
+ * meta data for API gateway documents and client generation. 
+ */
+@RequestMapping("/__admin")
+public class Admin {
+
+
+    /** Health service. Admin provides a facade to the health service. */
+    private final HealthServiceAsync healthService;
+
+
+    /**
+     * End point that describes the admin.
+     */
+    private final ServiceEndpointInfo adminServiceEndpoint;
+
+
+    /**
+     * End point that describes the services.
+     */
+    private final ServiceEndpointInfo serviceEndpointInfo;
+
+
+    private final Logger logger = LoggerFactory.getLogger(Admin.class);
+
+    /**
+     * Admin uses the reactor to manage callbacks and periodic jobs.
+     */
+    private final Reactor reactor;
+
+
+    /**
+     * Memory JMX bean to query JVM state.
+     */
+    private final MemoryMXBean memoryMXBean;
+
+    /**
+     * OS JMX bean to query OS info.
+     */
+    private final OperatingSystemMXBean operatingSystemMXBean;
+
+    /**
+     * Thread JMX bean to query # of threads.
+     */
+    private final ThreadMXBean threadMXBean;
+
+    /**
+     * Runtime JMX bean to query info about JVM version.
+     */
+    private final RuntimeMXBean runtimeMXBean;
+
+
+    /**
+     * List of blacklisted words that we do not allow when we query the env variables and system properties.
+     */
+    private final  List<String> blackListForSystemProperties;
+
+
+    /**
+     * Construct the admin
+     * @param healthService health service
+     * @param adminContextMetaBuilder meta data support for the Admin itself.
+     * @param contextMetaBuilder meta data support
+     * @param adminJobs list of periodic admin jobs
+     * @param reactor reactor
+     * @param blackListForSystemProperties black list for env variables and system properties we don't want queried.
+     */
+    public Admin(final HealthServiceAsync healthService,
+                 final ContextMetaBuilder contextMetaBuilder,
+                 final ContextMetaBuilder adminContextMetaBuilder,
+                 final List<AdminJob> adminJobs,
+                 final Reactor reactor,
+                 final List<String> blackListForSystemProperties) {
+
+        this.reactor = reactor;
+        for (AdminJob adminJob : adminJobs) {
+            reactor.addRepeatingTask(adminJob.every(), adminJob.timeUnit(),
+                    adminJob.runnable());
+        }
+
+        this.serviceEndpointInfo = createServiceEndpointInfo(contextMetaBuilder);
+        this.adminServiceEndpoint = createServiceEndpointInfo(adminContextMetaBuilder);
+        this.healthService = healthService;
+
+        memoryMXBean = ManagementFactory.getMemoryMXBean();
+        operatingSystemMXBean = ManagementFactory.getOperatingSystemMXBean();
+        threadMXBean = ManagementFactory.getThreadMXBean();
+        runtimeMXBean = ManagementFactory.getRuntimeMXBean();
+        this.blackListForSystemProperties = blackListForSystemProperties;
+
+    }
+
+    private ServiceEndpointInfo createServiceEndpointInfo(final ContextMetaBuilder contextMetaBuilder) {
+
+
+        final ContextMeta context = contextMetaBuilder.build();
+        final MetaTransformerFromQbitMetaToSwagger metaToSwagger =
+                new MetaTransformerFromQbitMetaToSwagger();
+
+        ServiceEndpointInfo serviceEndpointInfo;
+
+        try {
+            serviceEndpointInfo = metaToSwagger.serviceEndpointInfo(context);
+        } catch (Exception ex) {
+            serviceEndpointInfo = null;
+            logger.warn("Unable to handle initialize swagger meta-data. The admin will still start.", ex);
+        }
+        return serviceEndpointInfo;
+    }
+
+
+
+    /**
+     * Run a gc if possible.
+     * @return true if no exceptions
+     */
+    @RequestMapping(value = "/suggest-gc", summary = "run a gc if possible",
+            description = "Run a System.gc().",
+            returnDescription = "if run and there were no exceptions, returns true"
+    )
+    public boolean suggestGC() {
+        System.gc();
+        return true;
+    }
+
+    /**
+     * Read annotation.
+     * @return swagger meta data
+     */
+    @RequestMapping(value = "/meta/", summary = "swagger meta data about this service",
+                    description = "Swagger meta data. Swagger is used to generate " +
+                            "documents and clients.",
+                    returnDescription = "returns Swagger 2.0 JSON meta data."
+                    )
+    public ServiceEndpointInfo getServiceEndpointInfo() {
+
+        return serviceEndpointInfo;
+    }
+
+
+    /**
+     * Read annotation.
+     * @return swagger meta data for admin
+     */
+    @RequestMapping(value = "/admin-meta/", summary = "swagger meta data about the admin services",
+            description = "Swagger admin meta data for the admin itself. Swagger is used to generate " +
+                    "documents and clients.",
+            returnDescription = "returns Swagger 2.0 JSON meta data."
+    )
+    public ServiceEndpointInfo getAdminServiceEndpoint() {
+
+        return adminServiceEndpoint;
+    }
+
+
+    /**
+     *
+     * Read annotation.
+     * @param callback callback
+     */
+    @RequestMapping(value = "/ok",
+            summary = "simple health check",
+            description = "Health check. This returns true if all nodes (service actors) are healthy",
+            returnDescription = "true if all nodes are healthy, false if all nodes are not healthy")
+    public void ok(final Callback<Boolean> callback) {
+
+        healthService.ok(callback::accept);
+        healthService.clientProxyFlush();
+    }
+
+
+
+    /**
+     * Checks to see if the key is black listed
+     * @param key key
+     * @return true if blacklisted
+     */
+    private final boolean isBlackListed(final String key){
+        return blackListForSystemProperties.stream()
+                .anyMatch(blackListedWord -> key.toUpperCase()
+                        .contains(blackListedWord.toUpperCase()));
+    }
+
+
+    @RequestMapping(value = "/system/property/",
+            summary = "",
+            description = "",
+            returnDescription = "")
+    public Map<String, String> getSystemProperties() {
+        Map<String, String> propertyMap = new LinkedHashMap<>(System.getProperties().size());
+
+        System.getProperties().entrySet().stream()
+                .filter(entry -> !isBlackListed((String) entry.getKey()))
+                .forEach(
+                        entry -> propertyMap.put(entry.getKey().toString(), entry.getValue().toString()));
+        return propertyMap;
+    }
+
+
+    @RequestMapping(value = "/system/property",
+            summary = "",
+            description = "",
+            returnDescription = "")
+    public String getSystemProperty(@RequestParam(value = "p", required = true) final String propertyName) {
+
+        if (!isBlackListed(propertyName)) {
+            return System.getProperties().getProperty(propertyName);
+        } else {
+            return "***********";
+        }
+    }
+
+
+
+    @RequestMapping(value = "/env/variable/",
+            summary = "",
+            description = "",
+            returnDescription = "")
+    public Map<String, String> getEnvironmentVariables() {
+
+        final Map<String, String> envMap = new LinkedHashMap<>(System.getenv().size());
+        System.getenv().entrySet().stream()
+                .filter(entry->!isBlackListed(entry.getKey()))
+                .forEach(entry->envMap.put(entry.getKey(), entry.getValue()));
+
+        return envMap;
+    }
+
+    @RequestMapping(value = "/env/variable",
+            summary = "",
+            description = "",
+            returnDescription = "")
+    public String getEnvironmentVariable(@RequestParam(value = "v", required = true)
+                                             final String variableName) {
+
+        if (!isBlackListed(variableName)) {
+            return System.getenv(variableName);
+
+        } else {
+            return "***********";
+        }
+    }
+
+    @RequestMapping(value = "/available-processors",
+            summary = "Available Processors",
+            description = "This value may change during a particular invocation of the virtual" +
+                    " machine.  Applications that are sensitive to the number of available" +
+                    " processors should therefore occasionally poll this property and adjust" +
+                    " their resource usage appropriately.",
+            returnDescription = "the maximum number of processors available to the virtual" +
+                    "machine; never smaller than one")
+    public int getAvailableProcessors() {
+        return Runtime.getRuntime().availableProcessors();
+    }
+
+
+    @RequestMapping(value = "/memory/free",
+            summary = "Free Memory",
+            description = "The amount of free memory in the Java Virtual Machine." +
+                    "Calling the `gc` method may result in increasing the value returned" +
+                    "by `freeMemory`.",
+            returnDescription = "Returns the amount of free memory in the Java Virtual Machine.")
+    public long getFreeMemory() {
+        return Runtime.getRuntime().freeMemory();
+    }
+
+
+    @RequestMapping(value = "/memory/total",
+            summary = "Total Memory",
+            description = "Total Memory",
+            returnDescription = "Total Memory")
+    public long getTotalMemory() {
+        return Runtime.getRuntime().totalMemory();
+    }
+
+
+    @RequestMapping(value = "/memory/max",
+            summary = "Max Memory",
+            description = "Max Memory",
+            returnDescription = "Max Memory")
+    public long getMaxMemory() {
+        return Runtime.getRuntime().maxMemory();
+    }
+
+    @RequestMapping(value = "/memory/heap/usage",
+            summary = "Heap Usage",
+            description = "Heap Usage",
+            returnDescription = "Heap Usage")
+    public long getMemoryHeapUsage() {
+
+        return memoryMXBean.getHeapMemoryUsage().getUsed();
+    }
+
+    @RequestMapping(value = "/memory/non-heap/usage",
+            summary = "Non-heap Usage",
+            description = "Non-heap Usage",
+            returnDescription = "Non-heap Usage")
+    public long getMemoryNonHeapUsage() {
+        return memoryMXBean.getNonHeapMemoryUsage().getUsed();
+    }
+
+
+    @RequestMapping(value = "/thread/count",
+            summary = "Thread count",
+            description = "Thread count",
+            returnDescription = "Thread count")
+    public int getThreadCount() {
+        return threadMXBean.getThreadCount();
+    }
+
+
+    @RequestMapping(value = "/os/load-average",
+            summary = "OS load average for last minute",
+            description = "The system load average is the sum of the number of runnable entities" +
+                    " queued to the {@linkplain #getAvailableProcessors available processors}" +
+                    " and the number of runnable entities running on the available processors" +
+                    " averaged over a period of time." +
+                    " The way in which the load average is calculated is operating system" +
+                    " specific but is typically a damped time-dependent average.",
+            returnDescription = "Returns the system load average for the last minute.")
+    public double getSystemLoadAverage() {
+        return operatingSystemMXBean.getSystemLoadAverage();
+    }
+
+
+    @RequestMapping(value = "/os/name",
+            summary = "OS Name",
+            description = "The operating system name",
+            returnDescription = "Returns the operating system name")
+    public String getOSName() {
+        return operatingSystemMXBean.getName();
+    }
+
+    @RequestMapping(value = "/os/arch",
+            summary = "OS Architecture",
+            description = "OS Architecture",
+            returnDescription = "OS Architecture")
+    public String getOSArch() {
+        return operatingSystemMXBean.getArch();
+    }
+
+
+    @RequestMapping(value = "/os/version",
+            summary = "OS Version",
+            description = "OS Version",
+            returnDescription = "OS Version")
+    public String getOSVersion() {
+        return operatingSystemMXBean.getVersion();
+    }
+
+
+    @RequestMapping(value = "/runtime/classpath",
+            summary = "Classpath",
+            description = "The classpath of the JVM that is running",
+            returnDescription = "Classpath")
+    public String getClassPath() {
+        return runtimeMXBean.getClassPath();
+    }
+
+
+    @RequestMapping(value = "/runtime/boot-classpath",
+            summary = "Boot classpath",
+            description = "Boot classpath",
+            returnDescription = "Boot classpath")
+    public String getBootClassPath() {
+        return runtimeMXBean.getBootClassPath();
+    }
+
+
+    @RequestMapping(value = "/runtime/vm-version",
+            summary = "JVM version",
+            description = "JVM version",
+            returnDescription = "JVM version")
+    public String getVmVersion() {
+        return runtimeMXBean.getVmVersion();
+    }
+
+
+    @RequestMapping(value = "/runtime/vm-vendor",
+            summary = "JVM Vendor",
+            description = "JVM Vendor",
+            returnDescription = "JVM Vendor")
+    public String getVmVendor() {
+        return runtimeMXBean.getVmVendor();
+    }
+
+
+    @RequestMapping(value = "/runtime/lib-path",
+            summary = "Runtime library path",
+            description = "Runtime library path",
+            returnDescription = "Runtime library path")
+    public String getLibPath() {
+        return runtimeMXBean.getLibraryPath();
+    }
+
+
+    @RequestMapping(value = "/runtime/spec-name",
+            summary = "Spec name",
+            description = "Specification of JVM name",
+            returnDescription = "Spec name")
+    public String getSpecName() {
+        return runtimeMXBean.getSpecName();
+    }
+
+
+
+    @RequestMapping(value = "/runtime/spec-version",
+            summary = "Spec version",
+            description = "Spec version",
+            returnDescription = "Spec version")
+    public String getSpecVersion() {
+        return runtimeMXBean.getSpecVersion();
+    }
+
+    @RequestMapping(value = "/runtime/spec-vendor",
+            summary = "Spec vendor",
+            description = "Spec vendor",
+            returnDescription = "Spec vendor")
+    public String getSpecVendor() {
+        return runtimeMXBean.getSpecVendor();
+    }
+
+
+    @RequestMapping(value = "/healthy-nodes/",
+            summary = "List of healthy nodes",
+            description = "List of nodes that are healthy.",
+            returnDescription = "List of healthy nodes")
+    public void findAllHealthyNodes(final Callback<List<String>> callback) {
+
+        healthService.findHealthyNodes(callback::accept);
+        healthService.clientProxyFlush();
+    }
+
+
+    @RequestMapping(value = "/load-nodes/",
+            summary = "Load all health info about all nodes",
+            description = "Load all health info about all nodes",
+            returnDescription = "list of healthy nodes")
+    public void loadNodes(final Callback<List<NodeHealthStat>> callback) {
+        healthService.loadNodes(callback);
+        healthService.clientProxyFlush();
+    }
+
+    /**
+     *
+     * Read annotation.
+     * @param callback callback
+     */
+    @RequestMapping(value = "/all-nodes/",
+            summary = "Finds all nodes that have registered with health system",
+            description = "Finds all service actors and endpoints that are registered with the health system." +
+                    "Each node will periodically check in with the health system." +
+                    "Nodes can mark themselves unhealthy or just fail to check in",
+            returnDescription = "List of node names")
+    public void findAllNodes(final Callback<List<String>> callback) {
+
+        healthService.findAllNodes(callback::accept);
+        healthService.clientProxyFlush();
+    }
+
+
+    @QueueCallback({QueueCallbackType.IDLE, QueueCallbackType.EMPTY,
+    QueueCallbackType.LIMIT})
+    public void process() {
+        this.reactor.process();
+    }
+
+
+}
+```
+
+Now you can query our admin interface and get a swagger description of it which can be used to generate clients. 
+
+#### Swagger of admin
+```sh
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "QBit Admin interface",
+    "description": "QBit Admin interface, used to administrate and query status of QBit services",
+    "contact": {
+      "name": "ContactName not set",
+      "url": "http://www.mammatustech.com/",
+      "email": "no.contact.email@set.me.please.com"
+    },
+    "version": "0.9",
+    "license": {
+      "name": "licenseName not set",
+      "url": "https://github.com/advantageous/qbit/blob/master/License"
+    }
+  },
+  "host": "localhost:7777",
+  "basePath": "/",
+  "schemes": [
+    "http",
+    "https",
+    "wss",
+    "ws"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "definitions": {
+    "NodeHealthStat": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ttlInMS": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "lastCheckIn": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "$ref": "#/definitions/HealthFailReason"
+        },
+        "status": {
+          "$ref": "#/definitions/HealthStatus"
+        }
+      }
+    },
+    "ApiInfo": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "termsOfService": {
+          "type": "string"
+        },
+        "contact": {
+          "$ref": "#/definitions/Contact"
+        },
+        "version": {
+          "type": "string"
+        },
+        "license": {
+          "$ref": "#/definitions/License"
+        }
+      }
+    },
+    "HealthFailReason": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "License": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "HealthStatus": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ServiceEndpointInfo": {
+      "properties": {
+        "swagger": {
+          "type": "string"
+        },
+        "info": {
+          "$ref": "#/definitions/ApiInfo"
+        },
+        "host": {
+          "type": "string"
+        },
+        "basePath": {
+          "type": "string"
+        },
+        "schemes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consumes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "definitions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/String"
+          }
+        },
+        "produces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/String"
+          }
+        }
+      }
+    },
+    "Contact": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/__admin/os/load-average": {
+      "get": {
+        "operationId": "getSystemLoadAverage",
+        "summary": "OS load average for last minute",
+        "description": "The system load average is the sum of the number of runnable entities queued to the {@linkplain #getAvailableProcessors available processors} and the number of runnable entities running on the available processors averaged over a period of time. The way in which the load average is calculated is operating system specific but is typically a damped time-dependent average.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the system load average for the last minute.",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/memory/non-heap/usage": {
+      "get": {
+        "operationId": "getMemoryNonHeapUsage",
+        "summary": "Non-heap Usage",
+        "description": "Non-heap Usage",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Non-heap Usage",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/os/name": {
+      "get": {
+        "operationId": "getOSName",
+        "summary": "OS Name",
+        "description": "The operating system name",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the operating system name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/system/property": {
+      "get": {
+        "operationId": "getSystemProperty",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "p",
+            "in": "query",
+            "description": "no description",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/suggest-gc": {
+      "get": {
+        "operationId": "suggestGC",
+        "summary": "run a gc if possible",
+        "description": "Run a System.gc().",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "if run and there were no exceptions, returns true",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/available-processors": {
+      "get": {
+        "operationId": "getAvailableProcessors",
+        "summary": "Available Processors",
+        "description": "This value may change during a particular invocation of the virtual machine.  Applications that are sensitive to the number of available processors should therefore occasionally poll this property and adjust their resource usage appropriately.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "the maximum number of processors available to the virtualmachine; never smaller than one",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/memory/max": {
+      "get": {
+        "operationId": "getMaxMemory",
+        "summary": "Max Memory",
+        "description": "Max Memory",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Max Memory",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/boot-classpath": {
+      "get": {
+        "operationId": "getBootClassPath",
+        "summary": "Boot classpath",
+        "description": "Boot classpath",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Boot classpath",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/all-nodes/": {
+      "get": {
+        "operationId": "findAllNodes",
+        "summary": "Finds all nodes that have registered with health system",
+        "description": "Finds all service actors and endpoints that are registered with the health system.Each node will periodically check in with the health system.Nodes can mark themselves unhealthy or just fail to check in",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "List of node names",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/vm-version": {
+      "get": {
+        "operationId": "getVmVersion",
+        "summary": "JVM version",
+        "description": "JVM version",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "JVM version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/env/variable": {
+      "get": {
+        "operationId": "getEnvironmentVariable",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "v",
+            "in": "query",
+            "description": "no description",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/process": {
+      "get": {
+        "operationId": "process",
+        "summary": "no summary",
+        "description": "no description",
+        "responses": {
+          "202": {
+            "description": "returns success",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/load-nodes/": {
+      "get": {
+        "operationId": "loadNodes",
+        "summary": "Load all health info about all nodes",
+        "description": "Load all health info about all nodes",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "list of healthy nodes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/NodeHealthStat"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/classpath": {
+      "get": {
+        "operationId": "getClassPath",
+        "summary": "Classpath",
+        "description": "The classpath of the JVM that is running",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Classpath",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/system/property/": {
+      "get": {
+        "operationId": "getSystemProperties",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/__admin/memory/total": {
+      "get": {
+        "operationId": "getTotalMemory",
+        "summary": "Total Memory",
+        "description": "Total Memory",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Total Memory",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/vm-vendor": {
+      "get": {
+        "operationId": "getVmVendor",
+        "summary": "JVM Vendor",
+        "description": "JVM Vendor",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "JVM Vendor",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/spec-vendor": {
+      "get": {
+        "operationId": "getSpecVendor",
+        "summary": "Spec vendor",
+        "description": "Spec vendor",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Spec vendor",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/spec-name": {
+      "get": {
+        "operationId": "getSpecName",
+        "summary": "Spec name",
+        "description": "Specification of JVM name",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Spec name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/lib-path": {
+      "get": {
+        "operationId": "getLibPath",
+        "summary": "Runtime library path",
+        "description": "Runtime library path",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Runtime library path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/admin-meta/": {
+      "get": {
+        "operationId": "getAdminServiceEndpoint",
+        "summary": "swagger meta data about the admin services",
+        "description": "Swagger admin meta data for the admin itself. Swagger is used to generate documents and clients.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "returns Swagger 2.0 JSON meta data.",
+            "schema": {
+              "$ref": "#/definitions/ServiceEndpointInfo"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/memory/free": {
+      "get": {
+        "operationId": "getFreeMemory",
+        "summary": "Free Memory",
+        "description": "The amount of free memory in the Java Virtual Machine.Calling the `gc` method may result in increasing the value returnedby `freeMemory`.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the amount of free memory in the Java Virtual Machine.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/os/arch": {
+      "get": {
+        "operationId": "getOSArch",
+        "summary": "OS Architecture",
+        "description": "OS Architecture",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OS Architecture",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/meta/": {
+      "get": {
+        "operationId": "getServiceEndpointInfo",
+        "summary": "swagger meta data about this service",
+        "description": "Swagger meta data. Swagger is used to generate documents and clients.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "returns Swagger 2.0 JSON meta data.",
+            "schema": {
+              "$ref": "#/definitions/ServiceEndpointInfo"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/env/variable/": {
+      "get": {
+        "operationId": "getEnvironmentVariables",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/__admin/healthy-nodes/": {
+      "get": {
+        "operationId": "findAllHealthyNodes",
+        "summary": "List of healthy nodes",
+        "description": "List of nodes that are healthy.",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "List of healthy nodes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/__admin/memory/heap/usage": {
+      "get": {
+        "operationId": "getMemoryHeapUsage",
+        "summary": "Heap Usage",
+        "description": "Heap Usage",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Heap Usage",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/os/version": {
+      "get": {
+        "operationId": "getOSVersion",
+        "summary": "OS Version",
+        "description": "OS Version",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OS Version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/thread/count": {
+      "get": {
+        "operationId": "getThreadCount",
+        "summary": "Thread count",
+        "description": "Thread count",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Thread count",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/ok": {
+      "get": {
+        "operationId": "ok",
+        "summary": "simple health check",
+        "description": "Health check. This returns true if all nodes (service actors) are healthy",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "true if all nodes are healthy, false if all nodes are not healthy",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "/__admin/runtime/spec-version": {
+      "get": {
+        "operationId": "getSpecVersion",
+        "summary": "Spec version",
+        "description": "Spec version",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Spec version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+```
+
