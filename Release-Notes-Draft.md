@@ -150,3 +150,384 @@ In the future we can RoundRobin calls or shard calls to websocket service and/or
 ```
 
 Recall `ServiceDiscovery` includes [Consul](https://consul.io/) based, watching JSON files on disk, and DNS SVR records. It is easy to write your own service discovery as well and plug it into QBit.
+
+#### 6) JSend support
+
+We started to add [JSend](https://labs.omniti.com/labs/jsend) support. 
+The JSend is supported for marshaling JSend objects, and via our Swagger support.
+
+```java
+
+@RequestMapping("/hw")
+public class HelloWorldJSend {
+
+    public static class Hello {
+        final String hello;
+
+        public Hello(String hello) {
+            this.hello = hello;
+        }
+    }
+
+    @RequestMapping("/hello")
+    public String hello() {
+        return "hello " + System.currentTimeMillis();
+    }
+
+
+
+    @RequestMapping("/helloj")
+    public JSendResponse<String> helloJSend() {
+
+        return JSendResponseBuilder.jSendResponseBuilder("hello " + System.currentTimeMillis()).build();
+    }
+
+
+    @RequestMapping("/helloj2")
+    public JSendResponse<Hello> helloJSend2() {
+
+        return JSendResponseBuilder.jSendResponseBuilder(new Hello("hello " + System.currentTimeMillis())).build();
+    }
+
+
+    @RequestMapping("/helloj3")
+    public JSendResponse<List<String>> helloJSend3() {
+
+        return JSendResponseBuilder.jSendResponseBuilder(Lists.list("hello " + System.currentTimeMillis())).build();
+    }
+
+
+    @RequestMapping("/helloj4")
+    public JSendResponse<List<Hello>> helloJSend4() {
+
+        return JSendResponseBuilder.jSendResponseBuilder(Lists.list(new Hello("hello " + System.currentTimeMillis()))).build();
+    }
+
+
+    @RequestMapping("/helloj5")
+    public void helloJSend5(Callback<JSendResponse<List<Hello>>> callback) {
+
+        callback.returnThis(JSendResponseBuilder.jSendResponseBuilder(Lists.list(new Hello("hello " + System.currentTimeMillis()))).build());
+    }
+
+    @RequestMapping("/helloj6")
+    public void helloJSend6(Callback<JSendResponse<List<String>>> callback) {
+        callback.returnThis(JSendResponseBuilder.jSendResponseBuilder(Lists.list(
+                "hello " + System.currentTimeMillis())).build());
+    }
+
+
+    @RequestMapping(value = "/helloj7", code = 221)
+    public void helloJSend7(Callback<JSendResponse<List<String>>> callback) {
+        callback.returnThis(JSendResponseBuilder.jSendResponseBuilder(Lists.list(
+                "hello " + System.currentTimeMillis())).build());
+    }
+```
+
+Hitting the above
+
+```
+# String respnose
+curl http://localhost:8080/hw/hello | jq .
+"hello 1446088919561"
+
+# JSend wrapping a a string
+$ curl http://localhost:8080/hw/helloj | jq .
+{
+  "data": "hello 1446088988074",
+  "status": "success"
+}
+
+#JSend wrapping a domain Object Hello
+$ curl http://localhost:8080/hw/helloj2 | jq .
+{
+  "data": {
+    "hello": "hello 1446089041902"
+  },
+  "status": "success"
+}
+
+#JSend wrapping a list of domain objects
+$ curl http://localhost:8080/hw/helloj5 | jq .
+{
+  "data": [
+    {
+      "hello": "hello 1446089152089"
+    }
+  ],
+  "status": "success"
+}
+
+```
+
+Use [jq](https://stedolan.github.io/jq/) to get pretty print JSON from QBit.
+
+In this example we setup the admin interface as well so we can query swagger gen.
+
+#### Starting up admin
+```java
+    public static void main(final String... args) {
+        final ManagedServiceBuilder managedServiceBuilder =
+                ManagedServiceBuilder.managedServiceBuilder().setRootURI("/");
+
+        /* Start the service. */
+        managedServiceBuilder.addEndpointService(new HelloWorldJSend())
+                .getEndpointServerBuilder()
+                .build().startServer();
+
+        /* Start the admin builder which exposes health end-points and meta data. */
+        managedServiceBuilder.getAdminBuilder().build().startServer();
+
+        System.out.println("Servers started");
+
+        managedServiceBuilder.getSystemManager().waitForShutdown();
+
+
+    }
+
+```
+
+#### Showing swagger support for JSend
+
+```javascript
+$ curl http://localhost:7777/__admin/meta/ | jq .
+
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "application title goes here",
+    "description": "Description not set",
+    "contact": {
+      "name": "ContactName not set",
+      "url": "Contact URL not set",
+      "email": "no.contact.email@set.me.please.com"
+    },
+    "version": "0.1-NOT-SET",
+    "license": {
+      "name": "licenseName not set",
+      "url": "http://www.license.url.com/not/set/"
+    }
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "schemes": [
+    "http",
+    "https",
+    "wss",
+    "ws"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "definitions": {
+    "jsend-array-String": {
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of return, this can be 'success', 'fail' or 'error'"
+        }
+      },
+      "description": "jsend standard response"
+    },
+    "Hello": {
+      "properties": {
+        "hello": {
+          "type": "string"
+        }
+      }
+    },
+    "jsend-Hello": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/Hello"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of return, this can be 'success', 'fail' or 'error'"
+        }
+      },
+      "description": "jsend standard response"
+    },
+    "jsend-String": {
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of return, this can be 'success', 'fail' or 'error'"
+        }
+      },
+      "description": "jsend standard response"
+    },
+    "jsend-array-Hello": {
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Hello"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of return, this can be 'success', 'fail' or 'error'"
+        }
+      },
+      "description": "jsend standard response"
+    }
+  },
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/hw/helloj7": {
+      "get": {
+        "operationId": "helloJSend7",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "221": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-array-String"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj6": {
+      "get": {
+        "operationId": "helloJSend6",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-array-String"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj5": {
+      "get": {
+        "operationId": "helloJSend5",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-array-Hello"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj4": {
+      "get": {
+        "operationId": "helloJSend4",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-array-Hello"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj3": {
+      "get": {
+        "operationId": "helloJSend3",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-array-String"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj2": {
+      "get": {
+        "operationId": "helloJSend2",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-Hello"
+            }
+          }
+        }
+      }
+    },
+    "/hw/helloj": {
+      "get": {
+        "operationId": "helloJSend",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "$ref": "#/definitions/jsend-String"
+            }
+          }
+        }
+      }
+    },
+    "/hw/hello": {
+      "get": {
+        "operationId": "hello",
+        "summary": "no summary",
+        "description": "no description",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "no return description",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+```
