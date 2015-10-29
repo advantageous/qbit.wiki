@@ -545,7 +545,7 @@ More work is needed to support JSend error and failures.
 
 
 
-#### Add kv store / cache support part of core
+#### 7) Add kv store / cache support part of core
 
 
 [KVStore code](https://github.com/advantageous/qbit/tree/master/qbit/core/src/main/java/io/advantageous/qbit/kvstore)
@@ -554,3 +554,14 @@ More work is needed to support JSend error and failures.
 
 [Documentation Design](https://github.com/advantageous/qbit/wiki/%5BZ-Design-Doc%5D-Cache-API)
 
+```java
+
+        final KeyValueStoreService<Todo> todoKVStoreInternal = JsonKeyValueStoreServiceBuilder
+                .jsonKeyValueStoreServiceBuilder()
+                .setLowLevelKeyValueStoreService(keyValueStore)
+                .buildKeyValueStore(Todo.class);
+
+        todoKVStore.putWithConfirmation(callback, 
+                "testPutWithConfirmationWrapped", new Todo(value));
+        
+```
