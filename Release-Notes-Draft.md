@@ -149,5 +149,4 @@ In the future we can RoundRobin calls or shard calls to websocket service and/or
 
 ```
 
-Recall `ServiceDiscovery` includes Consul based, watching JSON files on disk, and DNS SVR records. It is easy to write your own service discovery as well and plug it into QBit.
-
+Recall `ServiceDiscovery` includes [Consul](https://consul.io/) based, watching JSON files on disk, and DNS SVR records. It is easy to write your own service discovery as well and plug it into QBit.
