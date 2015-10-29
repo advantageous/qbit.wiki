@@ -565,3 +565,33 @@ More work is needed to support JSend error and failures.
                 "testPutWithConfirmationWrapped", new Todo(value));
         
 ```
+
+#### 8) Custom exception error codes
+
+You can use `HttpStatusCodeException` to send custom HTTP error codes and to wrap exceptions. 
+
+#### Custom http error code exceptions
+```java
+    @RequestMapping("/echo3")
+    public String echoException() {
+        throw new HttpStatusCodeException(700, "Ouch!");
+
+    }
+
+    @RequestMapping("/echo4")
+    public void echoException2(final Callback<String> callback) {
+        callback.onError(HttpStatusCodeException.httpError(900, "Ouch!!"));
+    }
+
+    @RequestMapping("/echo5")
+    public void echoException3(final Callback<String> callback) {
+
+        try {
+
+            throw new IllegalStateException("Shoot!!");
+        }catch (Exception ex) {
+            callback.onError(HttpStatusCodeException.httpError(666, ex.getMessage(), ex));
+
+        }
+    }
+```
