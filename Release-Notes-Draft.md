@@ -151,7 +151,7 @@ In the future we can RoundRobin calls or shard calls to websocket service and/or
 
 Recall `ServiceDiscovery` includes [Consul](https://consul.io/) based, watching JSON files on disk, and DNS SVR records. It is easy to write your own service discovery as well and plug it into QBit.
 
-#### 6) JSend support
+#### 6) JSend support for serialization and swagger
 
 We started to add [JSend](https://labs.omniti.com/labs/jsend) support. 
 The JSend is supported for marshaling JSend objects, and via our Swagger support.
@@ -531,3 +531,6 @@ $ curl http://localhost:7777/__admin/meta/ | jq .
 }
 
 ```
+
+To learn more about swagger see [swagger](http://swagger.io/).
+
