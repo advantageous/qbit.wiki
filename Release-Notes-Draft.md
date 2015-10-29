@@ -624,3 +624,6 @@ There were quite a few potential issue that end up not being issue, but we wrote
 [Documentation](https://github.com/advantageous/qbit/wiki/%5BZ-Docs%5D-JMS-Support-in-QBit-JMSService,-JmsServiceBuilder,-JmsTextQueue,-JmsTextReceiveQueue,-JsonQueue,-EventBusQueueAdapter),[Code JMS](https://github.com/advantageous/qbit/tree/master/qbit/jms/src)
 
 
+#### 13) Added DNS based ServiceDiscovery support
+
+[Docs Notes](https://github.com/advantageous/qbit/wiki/%5BZ-Design-Doc%5D-DNS-based-service-discovery-and-implementation-notes)
