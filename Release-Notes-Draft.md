@@ -110,3 +110,9 @@ These setting are off by default and are mainly used during development to make 
 You should not really use these outside of development as there is a performance cost to the checks. 
 
 [Issue](https://github.com/advantageous/qbit/issues/523)
+
+#### Improved JMS support
+
+Added support to detect when the connection is closed.
+[Issue 510](https://github.com/advantageous/qbit/issues/510)
+[Issue 509](https://github.com/advantageous/qbit/issues/509)
