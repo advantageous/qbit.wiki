@@ -1,3 +1,4 @@
+#### Ability to specify "application/json" and HttpTextResponse working with swagger
 QBit now support specifying the contentType. The default contentType is "application/json".
 
 ```java
@@ -17,3 +18,11 @@ Swagger meta data generation now works with `HttpTextResponse` and `HttpBinaryRe
 However if you use `HttpTextResponse` or `HttpBinaryResponse` there is no way to 
 specify a response schema so generating clients might be suspect. 
 
+Related issues:
+https://github.com/advantageous/qbit/issues/517
+https://github.com/advantageous/qbit/issues/518
+https://github.com/advantageous/qbit/issues/474
+
+#### Bug fix Scala integration
+QBit now ignores Scala generated methods.
+[Issue](https://github.com/advantageous/qbit/issues/516)
