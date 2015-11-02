@@ -26,3 +26,9 @@ specify a response schema so generating clients might be suspect.
 #### 2) Bug fix Scala integration
 QBit now ignores Scala generated methods.
 [Issue](https://github.com/advantageous/qbit/issues/516)
+
+#### 3) Support @GET, @DELETE, @HEAD, @POST, @PUT 
+
+Support @GET, @DELETE, @HEAD, @POST, @PUT annotation in addition to @RequestMapping.
+
+[Issue](https://github.com/advantageous/qbit/issues/519)
