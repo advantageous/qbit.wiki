@@ -41,3 +41,51 @@ We created a new queue sender that does not do batching.
 This way if batching is set to 1 on the `QueueBuilder`, QBit create a no batch queue so that we are not creating arrays and keeping the GC busy.
 
 [Issue](https://github.com/advantageous/qbit/issues/521)
+
+#### 4) Add support to make a blocking call to a non-blocking interface via a blocking get/Future operation
+
+
+Let's say you have an service as follows:
+
+```java
+    interface Foo {
+        void getValue(Callback<Boolean> callback);
+    }
+
+    static class FooService implements Foo {
+
+        @Override
+        public void getValue(Callback<Boolean> callback) {
+            callback.accept(true);
+        }
+    }
+
+```
+
+
+```java
+
+        serviceQueue = ServiceBuilder.serviceBuilder().setServiceObject(new FooService()).buildAndStartAll();
+        foo = serviceQueue.createProxy(Foo.class);
+```
+
+The call is async but for a test or some other reason, you want to call it and get an immediate result (QBit goes out of its way to make everything async, but sometimes especially for testing, you want to make a synchronous call).
+
+
+Now you can!
+
+```java
+        final AsyncFutureCallback<Boolean> callback = AsyncFutureBuilder
+                .asyncFutureBuilder().setSupportLatch(true).build(Boolean.class);
+
+        foo.getValue(callback);
+
+        ServiceProxyUtils.flushServiceProxy(foo);
+
+        final Boolean result = callback.get();
+
+        assertTrue(result);
+
+```
+
+[Issue](https://github.com/advantageous/qbit/issues/513)
