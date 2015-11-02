@@ -114,5 +114,6 @@ You should not really use these outside of development as there is a performance
 #### Improved JMS support
 
 Added support to detect when the connection is closed.
-[Issue 510](https://github.com/advantageous/qbit/issues/510)
-[Issue 509](https://github.com/advantageous/qbit/issues/509)
+
+* [Issue 510](https://github.com/advantageous/qbit/issues/510)
+* [Issue 509](https://github.com/advantageous/qbit/issues/509)
