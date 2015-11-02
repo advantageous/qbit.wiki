@@ -111,9 +111,124 @@ You should not really use these outside of development as there is a performance
 
 [Issue](https://github.com/advantageous/qbit/issues/523)
 
-#### Improved JMS support
+#### 6) Improved JMS support
 
 Added support to detect when the connection is closed.
 
 * [Issue 510](https://github.com/advantageous/qbit/issues/510)
 * [Issue 509](https://github.com/advantageous/qbit/issues/509)
+
+
+#### 7) Document marking a service as unhealthy to the health system
+
+[Issue 526](https://github.com/advantageous/qbit/issues/526).
+Docs added to [Health System Documents](https://github.com/advantageous/qbit/wiki/Health-System-and-QBit-Admin)
+
+
+#### Service marking itself unhealthy with the health system.
+```java
+
+
+@RequestMapping(value = "/todo")
+@Api(value = "/todo", consumes = "", description = "Todod")
+public class TodoService {
+...
+    /**
+     * Used to call the queue. This gets called when our service queue is empty or has reached its limit.
+     */
+    @QueueCallback({QueueCallbackType.LIMIT, QueueCallbackType.EMPTY, QueueCallbackType.IDLE})
+    public void process() {
+        reactor.process();
+        this.jmsConnected = jmsConnectedRef.get();
+
+        final ServiceQueue serviceQueue = ServiceContext.serviceContext().currentService();
+        if (!jmsConnected) {
+            serviceQueue.setFailing();
+        } else {
+                serviceQueue.recover();
+        }
+    }
+```
+
+The above checks to see if JMS is up. If it is not up, then this service fails.
+If JMS is up, then the service is marked as recovered. 
+The two ways a service can fail is if it never checks in, or if it marks itself as failed.
+
+Once a service is marked unhealthy. The health end points will report this status. 
+
+If you have local health end point check installed then this will show up as failed.
+
+```sh
+$ curl http://localhost:8090/__health -v 
+*   Trying ::1...
+* Connected to localhost (::1) port 8090 (#0)
+> GET /__health HTTP/1.1
+> Host: localhost:8090
+> User-Agent: curl/7.43.0
+> Accept: */*
+> 
+< HTTP/1.1 500 SERVER ERROR
+< Content-Type: application/json
+< Content-Length: 6
+< 
+* Connection #0 to host localhost left intact
+"fail"
+```
+
+The admin end point returns true 200 if ok and false 200 if not ok.
+
+```
+$ curl http://localhost:7779/__admin/ok -v
+*   Trying ::1...
+* Connected to localhost (::1) port 7779 (#0)
+> GET /__admin/ok HTTP/1.1
+> Host: localhost:7779
+> User-Agent: curl/7.43.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Content-Length: 5
+< 
+* Connection #0 to host localhost left intact
+false
+```
+
+Once the service recovers, in this case, it is able to connect to JMS again.
+
+```sh
+$ curl http://localhost:7779/__admin/ok -v
+*   Trying ::1...
+* Connected to localhost (::1) port 7779 (#0)
+> GET /__admin/ok HTTP/1.1
+> Host: localhost:7779
+> User-Agent: curl/7.43.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Content-Length: 4
+< 
+* Connection #0 to host localhost left intact
+
+true
+
+$ curl http://localhost:8090/__health -v 
+*   Trying ::1...
+* Connected to localhost (::1) port 8090 (#0)
+> GET /__health HTTP/1.1
+> Host: localhost:8090
+> User-Agent: curl/7.43.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Content-Length: 4
+< 
+* Connection #0 to host localhost left intact
+"ok"
+
+```
+
+Then things go back to normal. 
+
