@@ -31,4 +31,4 @@ QBit now ignores Scala generated methods.
 
 Support @GET, @DELETE, @HEAD, @POST, @PUT annotation in addition to @RequestMapping.
 
-[Issue](https://github.com/advantageous/qbit/issues/519)
+[Issue](https://github.com/advantageous/qbit/issues/520)
