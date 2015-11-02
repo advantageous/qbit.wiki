@@ -34,3 +34,10 @@ Support `@GET`, `@DELETE`, `@HEAD`, `@POST`, `@PUT` annotation in addition to `@
 The new annotations works like `@RequestMapping` except they default to the corresponding HTTP methods by default. 
 
 [Issue](https://github.com/advantageous/qbit/issues/520)
+
+#### 3) If batching is set to 1, create a no batch queue
+
+We created a new queue sender that does not do batching.
+This way if batching is set to 1 on the `QueueBuilder`, QBit create a no batch queue so that we are not creating arrays and keeping the GC busy.
+
+[Issue](https://github.com/advantageous/qbit/issues/521)
