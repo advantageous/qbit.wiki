@@ -232,3 +232,18 @@ $ curl http://localhost:8090/__health -v
 
 Then things go back to normal. 
 
+
+#### 8) Added @PUT, @POST, @GET, @HEAD, and @DELETE annotations
+
+We added some new annotations that work like @RequestMapping but lead to more terse 
+annotation usage.
+
+The `@POST` annotation changes the status code to `HttpStatus.CREATED` as an HTTP `POST` is
+a create or add operation while a `PUT` is a modify, edit, update operation. 
+
+`@PUT, @POST, @GET, @HEAD,` and `@DELETE` are used to annotated methods and work very much 
+like @RequestMapping except the method is already set and in the case of `@POST` the HTTP Status
+code is changed to CREATED.
+
+This was added to make the annotation more terse and it also is a bit more familiar to someone
+who is used to JAX-RS. 
