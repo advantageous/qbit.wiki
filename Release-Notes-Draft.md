@@ -247,3 +247,9 @@ code is changed to CREATED.
 
 This was added to make the annotation more terse and it also is a bit more familiar to someone
 who is used to JAX-RS. 
+
+#### 9) Map<String, Object> does not allow deeply nested lists and maps 529
+
+[Issue](https://github.com/advantageous/qbit/issues/529)
+
+This allows you to specify a REST body of Map<String, Object> and then boon will do the right thing and keep parsing Maps and Lists no matter how deeply nested they are. 
