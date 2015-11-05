@@ -253,3 +253,82 @@ who is used to JAX-RS.
 [Issue](https://github.com/advantageous/qbit/issues/529)
 
 This allows you to specify a REST body of Map<String, Object> and then boon will do the right thing and keep parsing Maps and Lists no matter how deeply nested they are. 
+
+```java
+package io.advantageous.qbit.example.rawmap;
+
+import io.advantageous.qbit.QBit;
+import io.advantageous.qbit.admin.ManagedServiceBuilder;
+import io.advantageous.qbit.annotation.RequestMapping;
+import io.advantageous.qbit.annotation.http.PUT;
+import io.advantageous.qbit.json.JsonMapper;
+import io.advantageous.qbit.reactive.Callback;
+
+import java.util.Map;
+
+@RequestMapping("/map")
+public class HandleMap {
+
+    private final JsonMapper jsonMapper = QBit.factory().createJsonMapper();
+
+    @PUT("/put")
+    public void putMap(final Callback<Map<String,Object>> httpCallback,
+                       final Map<String, Object> map) {
+
+        httpCallback.returnThis(map);
+
+    }
+
+
+    public static void main(final String... args) {
+
+        final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder().setRootURI("/");
+
+        managedServiceBuilder.addEndpointService(new HandleMap());
+
+        managedServiceBuilder.getEndpointServerBuilder().build().startServer();
+    }
+
+
+}
+```
+
+Then you can send complex maps to this end point and see them returned correctly.
+
+```sh
+$ curl -X PUT -H "Content-Type: application/json" -d '{"foo":{"ok":"Rick is ok","root":{"fooQuery":{"interDimensionsFilter":[{"dimension":""}],"temporalDimension":{"field":"started_at"},"staggregations":[{"metricName":"n_fail","function":"average"}],"aggregateBy":["your_mom"]},"xAxisTitle":"","title":"panel test","type":"bar","tool":12,"disorder":"0","seriesType":"time","yAxisTitle":""}}}' http://localhost:8080/map/put | jq .
+{
+  "foo": {
+    "ok": "Rick is ok",
+    "root": {
+      "fooQuery": {
+        "interDimensionsFilter": [
+          {
+            "dimension": ""
+          }
+        ],
+        "temporalDimension": {
+          "field": "started_at"
+        },
+        "staggregations": [
+          {
+            "metricName": "n_fail",
+            "function": "average"
+          }
+        ],
+        "aggregateBy": [
+          "your_mom"
+        ]
+      },
+      "xAxisTitle": "",
+      "title": "panel test",
+      "type": "bar",
+      "tool": 12,
+      "disorder": "0",
+      "seriesType": "time",
+      "yAxisTitle": ""
+    }
+  }
+}
+
+```
