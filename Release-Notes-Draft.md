@@ -101,6 +101,14 @@ If you set these env variable or system properties,
     private final int checkQueueSizeWarnIfOver = Sys.sysProp("QBIT_CHECK_QUEUE_SIZE_WARN_IF_OVER", 10);
 ```
 
+#### Environment variables
+```sh
+export QBIT_CHECK_START=true
+export QBIT_CHECK_START_WARN_EVERY=5
+export QBIT_CHECK_QUEUE_SIZE=true
+export QBIT_CHECK_QUEUE_SIZE_WARN_IF_OVER=2
+```
+
 Then QBit will check to see if a queue was started and issues warning if it was not started. You can leave this on and check every 100 times or you can check every time for debugging. 
 
 You can also instruct QBit to check for queues whose size are over a certain limit. 
@@ -110,6 +118,36 @@ These setting are off by default and are mainly used during development to make 
 You should not really use these outside of development as there is a performance cost to the checks. 
 
 [Issue](https://github.com/advantageous/qbit/issues/523)
+
+
+Suggested production or perf tuning setup:
+
+#### Environment variables
+```sh
+export QBIT_CHECK_START=false
+export QBIT_CHECK_QUEUE_SIZE=false
+```
+
+Suggested dev environment or dev box
+#### Environment variables
+```sh
+export QBIT_CHECK_START=true
+export QBIT_CHECK_START_WARN_EVERY=5
+export QBIT_CHECK_QUEUE_SIZE=true
+export QBIT_CHECK_QUEUE_SIZE_WARN_IF_OVER=2
+```
+
+Suggested integration server or server that does not get tons of traffic or load.
+
+
+Suggested dev environment or dev box
+#### Environment variables
+```sh
+export QBIT_CHECK_START=true
+export QBIT_CHECK_QUEUE_SIZE=true
+export QBIT_CHECK_START_WARN_EVERY=100
+export QBIT_CHECK_QUEUE_SIZE_WARN_IF_OVER=50
+```
 
 #### 6) Improved JMS support
 
