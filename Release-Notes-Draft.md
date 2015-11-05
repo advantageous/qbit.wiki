@@ -37,8 +37,8 @@ The new annotations works like `@RequestMapping` except they default to the corr
 
 #### 3) If batching is set to 1, create a no batch queue
 
-We created a new queue sender that does not do batching.
-This way if batching is set to 1 on the `QueueBuilder`, QBit create a no batch queue so that we are not creating arrays and keeping the GC busy.
+We created a new queue sender that does not do micro-batching.
+This way if batching is set to 1 on the `QueueBuilder`, QBit creates a no batch queue so that we are not creating arrays and keeping the GC busy for apps that don't need micro-batching.
 
 [Issue](https://github.com/advantageous/qbit/issues/521)
 
