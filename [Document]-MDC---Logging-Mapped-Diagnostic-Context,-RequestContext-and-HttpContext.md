@@ -1,4 +1,4 @@
-QBit, microservices lib, has implemented the Logging Mapped Diagnostic Context (MDC). Prior to MDC it was difficult to track properly everything in logs since we had no integration with [MDC](http://logback.qos.ch/manual/mdc.html). 
+QBit, microservices lib, has implemented the Logging Mapped Diagnostic Context (MDC). Prior to MDC integration it was difficult to track request information in logs. Now we have added [MDC](http://logback.qos.ch/manual/mdc.html) integration it is easy to track Request URI, and more. 
 
 
 
