@@ -845,3 +845,338 @@ public class BeforeMethodCallChain implements BeforeMethodCall {
 }
 ```
 
+The chains are all new to make dealing with AOP a bit easier in QBit.
+
+The builders for `ServiceQueue`, `ServiceBundle` and `ServiceEndpointServer` allow you to pass a `BeforeMethodCall`, an `AfterMethodCall`, and a `BeforeMethodSent` which could be the aforementioned chains. 
+
+
+To setup MDC we created an interceptor called `SetupMdcForHttpRequestInterceptor` which is both a BeforeMethodCall, and an AfterMethodCall interceptor. 
+
+
+```java
+
+/**
+ * Provides MDC support for QBit REST services.
+ * Intercepts method calls to a service.
+ * Looks at the originatingRequest to see if HTTP request is the originating request.
+ * If an HTTP request is the originating request then we decorate the Log with
+ * MDC fields.
+ *
+ * [http://logback.qos.ch/manual/mdc.html](Mapped Diagnostic Context)
+ *
+ * You can specify the headers that you want extracted and placed inside
+ * the Mapped Diagnostic Context as well.
+ *
+ */
+public class SetupMdcForHttpRequestInterceptor implements BeforeMethodCall, AfterMethodCall {
+
+    public static final String REQUEST_URI = "requestUri";
+    public static final String REQUEST_REMOTE_ADDRESS = "requestRemoteAddress";
+    public static final String REQUEST_HTTP_METHOD = "requestHttpMethod";
+    public static final String REQUEST_HEADER_PREFIX = "requestHeader.";
+    /**
+     * Holds the headers that we want to extract from the request.
+     */
+    private final Set<String> headersToAddToLoggingMappingDiagnosticsContext;
+
+    /**
+     * Construct a SetupMdcForHttpRequestInterceptor
+     * @param headersToAddToLoggingMappingDiagnosticsContext headers to add to the Logging Mapping Diagnostics Context.
+     */
+    public SetupMdcForHttpRequestInterceptor(Set<String> headersToAddToLoggingMappingDiagnosticsContext) {
+        this.headersToAddToLoggingMappingDiagnosticsContext =
+                Collections.unmodifiableSet(headersToAddToLoggingMappingDiagnosticsContext);
+    }
+
+    /**
+     * Gets called before a method gets invoked on a service.
+     * This adds request URI, remote address and request headers of the HttpRequest if found.
+     * @param methodCall methodCall
+     * @return true to continue, always true.
+     */
+    @Override
+    public boolean before(final MethodCall methodCall) {
+
+        final Optional<HttpRequest> httpRequest = findHttpRequest(methodCall);
+        if (httpRequest.isPresent()) {
+            extractRequestInfoAndPutItIntoMappedDiagnosticContext(httpRequest.get());
+        }
+        return true;
+    }
+
+    private Optional<HttpRequest> findHttpRequest(Request<Object> request) {
+
+        if (request.originatingRequest() instanceof HttpRequest) {
+            return Optional.of(((HttpRequest) request.originatingRequest()));
+        } else if (request.originatingRequest()!=null) {
+            return findHttpRequest(request.originatingRequest());
+        } else {
+            return Optional.empty();
+        }
+    }
+
+
+    /**
+     * Gets called after a method completes invocation on a service.
+     * Used to clear the logging Mapped Diagnostic Context.
+     * @param call method call
+     * @param response response from method
+     * @return always true
+     */
+    @Override
+    public boolean after(final MethodCall call, final Response response) {
+        MDC.clear();
+        return true;
+    }
+
+    /**
+     * Extract request data and put it into the logging Mapped Diagnostic Context.
+     * @param httpRequest httpRequest
+     */
+    private void extractRequestInfoAndPutItIntoMappedDiagnosticContext(final HttpRequest httpRequest) {
+        MDC.put(REQUEST_URI, httpRequest.getUri());
+        MDC.put(REQUEST_REMOTE_ADDRESS, httpRequest.getRemoteAddress());
+        MDC.put(REQUEST_HTTP_METHOD, httpRequest.getMethod());
+
+        extractHeaders(httpRequest);
+
+    }
+
+    /**
+     * Extract headersToAddToLoggingMappingDiagnosticsContext data and put them into the logging mapping diagnostics context.
+     * @param httpRequest httpRequest
+     */
+    private void extractHeaders(final HttpRequest httpRequest) {
+        if (headersToAddToLoggingMappingDiagnosticsContext.size() > 0) {
+            final MultiMap<String, String> headers = httpRequest.getHeaders();
+            headersToAddToLoggingMappingDiagnosticsContext.forEach(header -> {
+                String value = headers.getFirst(header);
+                if (!Str.isEmpty(value)) {
+                    MDC.put(REQUEST_HEADER_PREFIX + header, value);
+                }
+            });
+        }
+    }
+
+}
+
+```
+
+To send originating requests to downstream servers, we created the `ForwardCallMethodInterceptor` which implements `BeforeMethodSent`.
+
+
+#### Creates the call chain.
+```java
+package io.advantageous.qbit.http.interceptor;
+
+import io.advantageous.qbit.client.BeforeMethodSent;
+import io.advantageous.qbit.message.MethodCallBuilder;
+import io.advantageous.qbit.message.Request;
+import io.advantageous.qbit.service.RequestContext;
+
+import java.util.Optional;
+
+/** This is used by proxies to find the parent request and forward it
+ * to the service that the parent calls.
+ */
+public class ForwardCallMethodInterceptor implements BeforeMethodSent {
+
+    /**
+     * Holds the request context, which holds the active request.
+     */
+    private final RequestContext requestContext;
+
+    /**
+     *
+     * @param requestContext request context
+     */
+    public ForwardCallMethodInterceptor(final RequestContext requestContext) {
+        this.requestContext = requestContext;
+    }
+
+    /**
+     * Intercept the call before it gets sent to the service queue.
+     * @param methodBuilder methodBuilder
+     */
+    @Override
+    public void beforeMethodSent(final MethodCallBuilder methodBuilder) {
+
+        if (methodBuilder.getOriginatingRequest() == null) {
+            final Optional<Request<Object>> request = requestContext.getRequest();
+            if (request.isPresent()) {
+                methodBuilder.setOriginatingRequest(request.get());
+            }
+        }
+    }
+}
+
+```
+
+But as you may have noticed, that before it creates the call chain, the `RequestContext` has to be properly populated. And this is done by the `CaptureRequestInterceptor`.
+
+#### CaptureRequestInterceptor
+```java
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.message.Response;
+
+/**
+ * Captures the Request if any present and puts it in the RequestContext.
+ */
+public class CaptureRequestInterceptor implements BeforeMethodCall, AfterMethodCall {
+
+
+    /** Captures the current method call and if originating as an HttpRequest,
+     * then we pass the HttpRequest into the the RequestContext.
+     * @param methodCall methodCall
+     * @return always true which means continue.
+     */
+    @Override
+    public boolean before(final MethodCall methodCall) {
+
+        RequestContext.setRequest(methodCall);
+        return true;
+    }
+
+
+    /**
+     * Clear the request out of the context
+     * @param methodCall methodCall
+     * @param response response
+     * @return always true
+     */
+    @Override
+    public boolean after(final MethodCall methodCall, final Response response) {
+        RequestContext.clear();
+        return true;
+    }
+
+}
+```
+
+The rest of RequestContext which we introduced earlier is:
+
+#### QBit's RequestContext
+```java
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.message.Request;
+
+import java.util.Optional;
+
+/**
+ * Holds the current request for the method call.
+ */
+public class RequestContext {
+
+    /** Current request. */
+    private final static ThreadLocal<Request<Object>> requestThreadLocal = new ThreadLocal<>();
+
+
+    /** Grab the current  request.
+     *
+     * @return Optional  request.
+     */
+    public Optional<Request<Object>> getRequest() {
+        final Request request = requestThreadLocal.get();
+        return Optional.ofNullable(request);
+
+    }
+
+    /** Grab the current  request.
+     *
+     * @return Optional  request.
+     */
+    public Optional<MethodCall<Object>> getMethodCall() {
+        final Request<Object> request = requestThreadLocal.get();
+        if (request instanceof MethodCall) {
+            return Optional.of(((MethodCall<Object>) request));
+        }
+        return Optional.empty();
+
+    }
+
+
+    /**
+     * Used from this package to populate request for this thread.
+     * @param request request
+     */
+    static void setRequest(final Request<Object> request) {
+        requestThreadLocal.set(request);
+    }
+
+    /**
+     * Clear the request.
+     */
+    static void clear() {
+        requestThreadLocal.set(null);
+    }
+
+
+}
+
+```
+
+You don't need `ManagedServiceBuilder` to use these features. It is just that it makes the wiring a lot easier.
+You can wire up these interceptors yourself as this example from QBit's unit tests shows:
+
+#### Wiring up QBit MDC without `ManagedServiceBuilder`
+```java
+
+    @Test
+    public void testIntegrationWithServiceBundle() throws Exception{
+
+
+        mdcForHttpRequestInterceptor = new SetupMdcForHttpRequestInterceptor(Sets.set("foo"));
+
+        final CaptureRequestInterceptor captureRequestInterceptor = new CaptureRequestInterceptor();
+        captureRequestInterceptor.before(
+           methodCallBuilder.setName("restMethod").setOriginatingRequest(httpRequest).build());
+
+
+        final ServiceBundle serviceBundle = ServiceBundleBuilder.serviceBundleBuilder()
+             .setBeforeMethodCallOnServiceQueue(
+                 BeforeMethodCallChain.beforeMethodCallChain(captureRequestInterceptor,
+                                                mdcForHttpRequestInterceptor))
+             .setAfterMethodCallOnServiceQueue(
+                  AfterMethodCallChain.afterMethodCallChain(captureRequestInterceptor, 
+                                    mdcForHttpRequestInterceptor))
+             .setBeforeMethodSent(
+                   new ForwardCallMethodInterceptor(new RequestContext()))
+             .build().startServiceBundle();
+
+
+        serviceBundle.addServiceObject("my", new MyServiceImpl());
+
+
+        final MyService localProxy = serviceBundle.createLocalProxy(MyService.class, "my");
+
+        final AsyncFutureCallback<String> callback = AsyncFutureBuilder.asyncFutureBuilder().build(String.class);
+        localProxy.getRequestURI(callback);
+
+        localProxy.clientProxyFlush();
+
+        assertEquals("/foo", callback.get());
+
+
+
+        final AsyncFutureCallback<Map<String, String>> callbackMap = AsyncFutureBuilder.asyncFutureBuilder()
+                .buildMap(String.class, String.class);
+
+        localProxy.getMDC(callbackMap);
+
+        localProxy.clientProxyFlush();
+
+        validate(callbackMap.get());
+
+        captureRequestInterceptor.after(null, null);
+
+        serviceBundle.stop();
+
+
+    }
+
+
+```
