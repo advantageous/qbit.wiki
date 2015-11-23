@@ -108,7 +108,11 @@ At this point you can access the service with curl as follows:
 
 Notice that the `requestRemoteAddress`, `requestUri`, and `requestHttpMethod` was output to the log.
 
+
+Note that the `enableLoggingMappedDiagnosticContext` allows you to pass in N number of header names which will become part of the logging MDC and if you are using Splunk, GreyLog or LogStash will become part of the custom fields that you can parse. Once you use LogStash, Splunk or GreyLog with custom fields for headers, and requests etc. for debugging and log analysis, you will not know how you did it without it. 
+
 This is important and nice. But what if you have downstream services, i.e., ServiceQueue service or a ServiceBundle service. These services are running on other threads. Will QBit pass handle this case? Yes. Yes it will. 
+
 
 ## Downstream services example
 
@@ -311,3 +315,533 @@ $ curl http://localhost:8080/rest/callstack/bundle | jq .
 - 0:0:0:0:0:0:0:1:63910 - /rest/callstack/bundle - GET
 
 ```
+
+#### Getting the current request context
+
+You do not have to call `ManagedServiceBuilder.enableLoggingMappedDiagnosticContext` to get the request context. All you need to call is `enableRequestChain`. Calling `enableRequestChain` enables the request chain.  There is some slight overhead for this, but this allows REST and WebSocket services to pass the originating request, methodCall, etc. to downstream services where it will be available via the `RequestContext`. Remember that a `MethodCall`, `HttpRequest`, `WebSocketMessage`, `Event` are all `Request`s objects in QBit. Calling `ManagedServiceBuilder.enableLoggingMappedDiagnosticContext` also enables `ManagedServiceBuilder.enableRequestChain`.
+
+The class `RequestContext` allows you to access the current request or current method.
+
+#### QBit's RequestContext class
+```java
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.message.Request;
+
+import java.util.Optional;
+
+/**
+ * Holds the current request for the method call.
+ */
+public class RequestContext {
+    /** Grab the current  request.
+     *
+     * @return Optional  request.
+     */
+    public Optional<Request<Object>> getRequest() {
+        ...
+    }
+
+    /** Grab the current method call.
+     *
+     * @return Optional  method call.
+     */
+    public Optional<MethodCall<Object>> getMethodCall() {
+       ... 
+    }
+
+...
+
+}
+
+```
+
+In addition QBit provides a way to access the current `HttpRequest` associated with a service call chain. 
+This is done via the `HttpContext` which extends the `RequestContext`.
+
+
+#### QBit's HttpContext class
+```java
+
+/**
+ * Holds current information about the HttpRequest.
+ */
+public class HttpContext extends RequestContext {
+
+
+    /** Grab the current http request.
+     *
+     * @return Optional http request.
+     */
+    public Optional<HttpRequest> getHttpRequest() {
+        ...
+    }
+...
+```
+
+We can extend our example to capture the `HttpContext`. Let's add this to the `RestService`.
+
+#### 
+```java
+
+    @RequestMapping ("http-info")
+    public String httpInfo() {
+
+        final StringBuilder builder = new StringBuilder();
+        final HttpContext httpContext = new HttpContext();
+        final Optional<HttpRequest> httpRequest = httpContext.getHttpRequest();
+        if (httpRequest.isPresent()) {
+            builder.append("URI = ").append(httpRequest.get().getUri()).append("\n");
+            builder.append("HTTP Method = ").append(httpRequest.get().getMethod()).append("\n");
+            builder.append("USER AGENT = ").append(
+                    httpRequest.get().getHeaders().getFirst(HttpHeaders.USER_AGENT)).append("\n");
+        } else {
+            builder.append("request not found");
+        }
+
+
+        final RequestContext requestContext = new RequestContext();
+
+        if (requestContext.getMethodCall().isPresent()) {
+            final MethodCall<Object> methodCall = requestContext.getMethodCall().get();
+            builder.append("Object Name = ").append(methodCall.objectName()).append("\n");
+            builder.append("Method Name = ").append(methodCall.name()).append("\n");
+        }
+        return builder.toString();
+    }
+
+```
+
+The above shows how to use both `HttpContext` and another example of `RequestContext`.
+
+```sh
+$ curl http://localhost:8080/rest/http-info | jq .
+"URI = /rest/http-info\nHTTP Method = GET\nUSER AGENT = curl/7.43.0\nObject Name = restservice\nMethod Name = httpInfo\n"
+
+```
+
+## Complete code for the example
+```java
+package io.advantageous.qbit.example.mdc;
+
+import io.advantageous.qbit.reactive.Callback;
+
+import java.util.List;
+
+public interface InternalService {
+
+    void getCallStack(Callback<List<String>> listCallback);
+}
+...
+package io.advantageous.qbit.example.mdc;
+
+
+import io.advantageous.qbit.http.request.HttpRequest;
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.message.Request;
+import io.advantageous.qbit.service.RequestContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+public class InternalServiceImpl {
+
+
+    private final Logger logger = LoggerFactory.getLogger(InternalServiceImpl.class);
+    private final RequestContext requestContext;
+
+    public InternalServiceImpl(final RequestContext requestContext) {
+        this.requestContext = requestContext;
+    }
+
+    public List<String> getCallStack() {
+
+        logger.info("GET CallStack called");
+
+        final Optional<MethodCall<Object>> currentMethodCall = requestContext.getMethodCall();
+
+        if (!currentMethodCall.isPresent()) {
+            logger.info("Method not found");
+            return Arrays.asList("MethodCall Not Found");
+        }
+
+        final List<String> callStack = new ArrayList<>();
+        MethodCall<Object> methodCall = currentMethodCall.get();
+
+
+        callStack.add("Service Call(" + methodCall.objectName()
+                + "." + methodCall.name() + ")");
+
+        while (methodCall!=null) {
+
+            final Request<Object> request = methodCall.originatingRequest();
+            if (request ==null) {
+                methodCall = null;
+            } else if (request instanceof MethodCall) {
+                methodCall = ((MethodCall<Object>) request);
+                callStack.add("Service Call(" + methodCall.objectName()
+                        + "." + methodCall.name() + ")");
+            } else if (request instanceof HttpRequest) {
+                final HttpRequest httpRequest = ((HttpRequest) request);
+
+                callStack.add("REST Call(" + httpRequest.getRemoteAddress()
+                        + "." + httpRequest.getUri() + ")");
+
+                methodCall = null;
+            } else {
+                methodCall = null;
+            }
+        }
+
+        return callStack;
+    }
+
+}
+...
+package io.advantageous.qbit.example.mdc;
+
+import io.advantageous.qbit.admin.ManagedServiceBuilder;
+import io.advantageous.qbit.annotation.RequestMapping;
+import io.advantageous.qbit.http.HttpContext;
+import io.advantageous.qbit.http.HttpHeaders;
+import io.advantageous.qbit.http.request.HttpRequest;
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.reactive.Callback;
+import io.advantageous.qbit.reactive.Reactor;
+import io.advantageous.qbit.reactive.ReactorBuilder;
+import io.advantageous.qbit.service.*;
+import io.advantageous.qbit.service.stats.StatsCollector;
+import io.advantageous.qbit.util.Timer;
+import org.slf4j.MDC;
+
+import org.slf4j.LoggerFactory;
+
+import org.slf4j.Logger;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+
+/**
+ * curl http://localhost:8080/rest/mdc
+ * curl http://localhost:8080/rest/callstack/queue
+ * curl http://localhost:8080/rest/callstack/queue
+ *
+ */
+@RequestMapping ("rest")
+public class RestService extends BaseService {
+
+    private final Logger logger = LoggerFactory.getLogger(RestService.class);
+    private final InternalService internalServiceFromServiceQueue;
+    private final InternalService internalServiceFromServiceBundle;
+
+    public RestService(final InternalService internalServiceFromServiceBundle,
+                       final InternalService internalServiceFromServiceQueue,
+                       final Reactor reactor,
+                       final Timer timer,
+                       final StatsCollector statsCollector) {
+        super(reactor, timer, statsCollector);
+        this.internalServiceFromServiceBundle = internalServiceFromServiceBundle;
+        this.internalServiceFromServiceQueue = internalServiceFromServiceQueue;
+        reactor.addServiceToFlush(internalServiceFromServiceBundle);
+        reactor.addServiceToFlush(internalServiceFromServiceQueue);
+    }
+
+    @RequestMapping ("callstack/queue")
+    public void callStackFromQueue(final Callback<List<String>> callback) {
+        logger.info("Logger {}", MDC.getCopyOfContextMap());
+        internalServiceFromServiceQueue.getCallStack(callback);
+    }
+
+    @RequestMapping ("callstack/bundle")
+    public void callStackFromBundle(final Callback<List<String>> callback) {
+        logger.info("Logger {}", MDC.getCopyOfContextMap());
+        internalServiceFromServiceBundle.getCallStack(callback);
+    }
+
+
+    @RequestMapping ("mdc")
+    public void mdc(final Callback<Map<String,String>> callback) {
+        logger.info("CALLED MDC");
+        callback.returnThis(MDC.getCopyOfContextMap());
+    }
+
+    @RequestMapping ("ping")
+    public boolean ping() {
+        return true;
+    }
+
+
+    @RequestMapping ("http-info")
+    public String httpInfo() {
+
+        final StringBuilder builder = new StringBuilder();
+        final HttpContext httpContext = new HttpContext();
+        final Optional<HttpRequest> httpRequest = httpContext.getHttpRequest();
+        if (httpRequest.isPresent()) {
+            builder.append("URI = ").append(httpRequest.get().getUri()).append("\n");
+            builder.append("HTTP Method = ").append(httpRequest.get().getMethod()).append("\n");
+            builder.append("USER AGENT = ").append(
+                    httpRequest.get().getHeaders().getFirst(HttpHeaders.USER_AGENT)).append("\n");
+        } else {
+            builder.append("request not found");
+        }
+
+
+        final RequestContext requestContext = new RequestContext();
+
+        if (requestContext.getMethodCall().isPresent()) {
+            final MethodCall<Object> methodCall = requestContext.getMethodCall().get();
+            builder.append("Object Name = ").append(methodCall.objectName()).append("\n");
+            builder.append("Method Name = ").append(methodCall.name()).append("\n");
+        }
+        return builder.toString();
+    }
+
+
+    public static void main(String... args) throws Exception {
+        final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
+
+
+        managedServiceBuilder.setRootURI("/");
+
+        managedServiceBuilder.enableLoggingMappedDiagnosticContext();
+
+        /** Create Service from Service Queue. */
+        final InternalService internalServiceFromServiceQueue = getInternalServiceFromServiceQueue(managedServiceBuilder);
+
+
+        /** Create Service from Service Bundle. */
+        final InternalService internalServiceFromServiceBundle = getInternalServiceFromServiceBundle(managedServiceBuilder);
+
+
+        final StatsCollector statsCollectorForRest = managedServiceBuilder.getStatServiceBuilder().buildStatsCollector();
+
+        final RestService restService = new RestService(internalServiceFromServiceBundle,
+                internalServiceFromServiceQueue,
+                ReactorBuilder.reactorBuilder().build(), Timer.timer(), statsCollectorForRest);
+
+        managedServiceBuilder.addEndpointService(restService);
+
+
+        managedServiceBuilder.getEndpointServerBuilder().build().startServer();
+
+
+    }
+
+    private static InternalService getInternalServiceFromServiceQueue(ManagedServiceBuilder managedServiceBuilder) {
+        final InternalServiceImpl internalServiceImpl = new InternalServiceImpl(new RequestContext());
+        final ServiceBuilder serviceBuilderForServiceObject = managedServiceBuilder.createServiceBuilderForServiceObject(internalServiceImpl);
+        final ServiceQueue serviceQueue = serviceBuilderForServiceObject.buildAndStartAll();
+        return serviceQueue.createProxy(InternalService.class);
+    }
+
+
+    private static InternalService getInternalServiceFromServiceBundle(ManagedServiceBuilder managedServiceBuilder) {
+        final InternalServiceImpl internalServiceImpl = new InternalServiceImpl(new RequestContext());
+        final ServiceBundle serviceBundle = managedServiceBuilder.createServiceBundleBuilder().build().startServiceBundle();
+        serviceBundle.addServiceObject("myService", internalServiceImpl);
+        return serviceBundle.createLocalProxy(InternalService.class, "myService");
+    }
+
+}
+
+```
+```xml
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n- %X{requestRemoteAddress} - %X{requestUri} - %X{requestHttpMethod}%n</pattern>
+        </encoder>
+    </appender>
+
+
+    <logger name="io.advantageous.qbit" level="INFO"/>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>
+```
+
+
+##Internals of QBit MDC support.
+
+To make this all happen we added some new guts to QBit.
+We added some AOP interceptors to intercept method calls and added a new type of interceptor to intercept when we are going to send a call.
+
+
+QBit has three types of interceptors.
+
+#### BeforeMethodSent (NEW added for MDC and RequestContext support!)
+```
+package io.advantageous.qbit.client;
+
+
+import io.advantageous.qbit.message.MethodCallBuilder;
+
+public interface BeforeMethodSent {
+
+    default void beforeMethodSent(final MethodCallBuilder methodBuilder) {}
+}
+
+```
+
+`BeforeMethodSent` gets called just before a method is sent to a service queue or a service bundle. 
+
+####BeforeMethodCall
+```
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+
+/**
+ * Use this to register for before method calls for services.
+ * <p>
+ * created by Richard on 8/26/14.
+ *
+ * @author rhightower
+ */
+@SuppressWarnings("SameReturnValue")
+public interface BeforeMethodCall {
+
+    /**
+     *
+     * @param call method call
+     * @return true if the method call should continue.
+     */
+    boolean before(MethodCall call);
+}
+
+```
+
+####AfterMethodCall
+```
+
+/**
+ * Use this to register for after method calls for services.
+ * created by Richard on 8/26/14.
+ *
+ * @author rhightower
+ */
+@SuppressWarnings({"BooleanMethodIsAlwaysInverted", "SameReturnValue"})
+public interface AfterMethodCall {
+
+
+    boolean after(MethodCall call, Response response);
+}
+
+```
+
+We also provide interceptor chains to make it easier to wire these up.
+
+#### Interceptor Chains
+```java
+
+package io.advantageous.qbit.client;
+
+import io.advantageous.qbit.message.MethodCallBuilder;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class BeforeMethodSentChain implements BeforeMethodSent {
+
+
+    private final List<BeforeMethodSent> beforeMethodCallSentList;
+
+    public static BeforeMethodSentChain beforeMethodSentChain(BeforeMethodSent... beforeMethodSentCalls) {
+        return new BeforeMethodSentChain(Arrays.asList(beforeMethodSentCalls));
+    }
+
+    public BeforeMethodSentChain(List<BeforeMethodSent> beforeMethodCallSentList) {
+        this.beforeMethodCallSentList = Collections.unmodifiableList(beforeMethodCallSentList);
+    }
+
+    @Override
+    public void beforeMethodSent(final MethodCallBuilder methodBuilder) {
+
+        for (final BeforeMethodSent beforeMethodCallSent : beforeMethodCallSentList) {
+            beforeMethodCallSent.beforeMethodSent(methodBuilder);
+        }
+    }
+
+}
+
+...
+
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+import io.advantageous.qbit.message.Response;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class AfterMethodCallChain implements AfterMethodCall{
+
+    public static AfterMethodCallChain afterMethodCallChain(final AfterMethodCall... calls) {
+        return new AfterMethodCallChain(Arrays.asList(calls));
+
+    }
+    private final List<AfterMethodCall> afterMethodCallList;
+
+    public AfterMethodCallChain(List<AfterMethodCall> afterMethodCallList) {
+        this.afterMethodCallList = Collections.unmodifiableList(afterMethodCallList);
+    }
+
+    @Override
+    public boolean after(final MethodCall call, final Response response) {
+
+        for (final AfterMethodCall afterMethodCall : afterMethodCallList) {
+            if (!afterMethodCall.after(call, response)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+...
+package io.advantageous.qbit.service;
+
+import io.advantageous.qbit.message.MethodCall;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class BeforeMethodCallChain implements BeforeMethodCall {
+
+
+    private final List<BeforeMethodCall> beforeMethodCallList;
+
+    public static BeforeMethodCallChain beforeMethodCallChain(BeforeMethodCall... beforeMethodCalls) {
+        return new BeforeMethodCallChain(Arrays.asList(beforeMethodCalls));
+    }
+
+    public BeforeMethodCallChain(List<BeforeMethodCall> beforeMethodCallList) {
+        this.beforeMethodCallList = Collections.unmodifiableList(beforeMethodCallList);
+    }
+
+
+    @Override
+    public boolean before(final MethodCall call) {
+
+        for (final BeforeMethodCall beforeMethodCall : beforeMethodCallList) {
+            if (!beforeMethodCall.before(call)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+```
+
