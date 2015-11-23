@@ -1180,3 +1180,117 @@ You can wire up these interceptors yourself as this example from QBit's unit tes
 
 
 ```
+
+That about covers it for the internals. 
+The `ManagedServiceBuilder` just configures those interceptors for you.
+
+#### ManagedServiceBuilder configuring AOP interceptors for QBit
+```java
+
+    /**
+     * Hold lists of interceptors.
+     */
+    private static class Interceptors {
+        List<BeforeMethodCall> before = new ArrayList<>();
+        List<AfterMethodCall> after = new ArrayList<>();
+        List<BeforeMethodSent> beforeSent = new ArrayList<>();
+    }
+
+    /**
+     * Configure a list of common interceptors.
+     * @return
+     */
+    private Interceptors configureInterceptors() {
+        Interceptors interceptors = new Interceptors();
+        SetupMdcForHttpRequestInterceptor setupMdcForHttpRequestInterceptor;
+        if (enableLoggingMappedDiagnosticContext) {
+            enableRequestChain = true;
+            if (requestHeadersToTrackForMappedDiagnosticContext!=null &&
+                    requestHeadersToTrackForMappedDiagnosticContext.size()>0) {
+                setupMdcForHttpRequestInterceptor = 
+                  new SetupMdcForHttpRequestInterceptor(requestHeadersToTrackForMappedDiagnosticContext);
+            }else {
+                setupMdcForHttpRequestInterceptor = 
+                   new SetupMdcForHttpRequestInterceptor(Collections.emptySet());
+            }
+            interceptors.before.add(setupMdcForHttpRequestInterceptor);
+            interceptors.after.add(setupMdcForHttpRequestInterceptor);
+        }
+
+        if (enableRequestChain) {
+            final CaptureRequestInterceptor captureRequestInterceptor = new CaptureRequestInterceptor();
+            interceptors.before.add(captureRequestInterceptor);
+            interceptors.after.add(captureRequestInterceptor);
+            interceptors.beforeSent.add(new ForwardCallMethodInterceptor(new RequestContext()));
+        }
+        return interceptors;
+    }
+
+...
+
+
+    private void configureEndpointServerBuilderForInterceptors(final EndpointServerBuilder endpointServerBuilder) {
+
+        final Interceptors interceptors = configureInterceptors();
+        if (interceptors.before.size() > 0) {
+            endpointServerBuilder.setBeforeMethodCallOnServiceQueue(new BeforeMethodCallChain(interceptors.before));
+        }
+        if (interceptors.after.size() > 0) {
+            endpointServerBuilder.setAfterMethodCallOnServiceQueue(new AfterMethodCallChain(interceptors.after));
+        }
+        if (interceptors.beforeSent.size() > 0) {
+            endpointServerBuilder.setBeforeMethodSent(new BeforeMethodSentChain(interceptors.beforeSent));
+        }
+    }
+
+
+    private void configureServiceBundleBuilderForInterceptors(final ServiceBundleBuilder serviceBundleBuilder) {
+
+        final Interceptors interceptors = configureInterceptors();
+        if (interceptors.before.size() > 0) {
+            serviceBundleBuilder.setBeforeMethodCallOnServiceQueue(new BeforeMethodCallChain(interceptors.before));
+        }
+        if (interceptors.after.size() > 0) {
+            serviceBundleBuilder.setAfterMethodCallOnServiceQueue(new AfterMethodCallChain(interceptors.after));
+        }
+        if (interceptors.beforeSent.size() > 0) {
+            serviceBundleBuilder.setBeforeMethodSent(new BeforeMethodSentChain(interceptors.beforeSent));
+        }
+    }
+
+
+    private void configureServiceBuilderForInterceptors(final ServiceBuilder serviceBuilder) {
+
+        final Interceptors interceptors = configureInterceptors();
+        if (interceptors.before.size() > 0) {
+            serviceBuilder.setBeforeMethodCall(new BeforeMethodCallChain(interceptors.before));
+        }
+        if (interceptors.after.size() > 0) {
+            serviceBuilder.setAfterMethodCall(new AfterMethodCallChain(interceptors.after));
+        }
+        if (interceptors.beforeSent.size() > 0) {
+            serviceBuilder.setBeforeMethodSent(new BeforeMethodSentChain(interceptors.beforeSent));
+        }
+    }
+
+
+    public EndpointServerBuilder getEndpointServerBuilder() {
+        if (endpointServerBuilder==null) {
+            endpointServerBuilder = EndpointServerBuilder.endpointServerBuilder();
+            endpointServerBuilder.setPort(this.getPort());
+            ....
+
+
+
+            configureEndpointServerBuilderForInterceptors(endpointServerBuilder);
+
+...
+
+//And so on
+```
+
+##Conclusion
+
+Distributed development can be harder to debug. Tools like MDC, LogStash and Splunk can make it much easier to manage microservices. With QBit, MDC, and distributed logging support is built-in so you can get things done when you are writing microservices.
+
+Read more about QBit with these Wiki Pages or read the [QBit Microservices tutorial](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservice-Lib). 
