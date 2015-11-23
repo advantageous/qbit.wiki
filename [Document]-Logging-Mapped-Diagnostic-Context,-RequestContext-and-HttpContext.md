@@ -110,3 +110,204 @@ Notice that the `requestRemoteAddress`, `requestUri`, and `requestHttpMethod` wa
 
 This is important and nice. But what if you have downstream services, i.e., ServiceQueue service or a ServiceBundle service. These services are running on other threads. Will QBit pass handle this case? Yes. Yes it will. 
 
+## Downstream services example
+
+To show QBit's ability to breach the thread chasm of other actor service queues, let's create some services. 
+
+And, in addition let's show off `RequestContext` which QBit uses to create this context by creating a service queue call stack to show the call stack. 
+
+#### Service to show capturing service call stack and MDC working N-levels deep
+```java
+
+public interface InternalService {
+
+    void getCallStack(Callback<List<String>> listCallback);
+}
+
+....
+
+
+public class InternalServiceImpl {
+
+
+    private final Logger logger = LoggerFactory.getLogger(InternalServiceImpl.class);
+    private final RequestContext requestContext;
+
+    public InternalServiceImpl(final RequestContext requestContext) {
+        this.requestContext = requestContext;
+    }
+
+    public List<String> getCallStack() {
+
+        logger.info("GET CallStack called");
+
+        final Optional<MethodCall<Object>> currentMethodCall = requestContext.getMethodCall();
+
+        if (!currentMethodCall.isPresent()) {
+            logger.info("Method not found");
+            return Arrays.asList("MethodCall Not Found");
+        }
+
+        final List<String> callStack = new ArrayList<>();
+        MethodCall<Object> methodCall = currentMethodCall.get();
+        callStack.add("Service Call(" + methodCall.objectName()
+                + "." + methodCall.name() + ")");
+
+        while (methodCall!=null) {
+
+            final Request<Object> request = methodCall.originatingRequest();
+            if (request ==null) {
+                methodCall = null;
+            } else if (request instanceof MethodCall) {
+                methodCall = ((MethodCall<Object>) request);
+                callStack.add("Service Call(" + methodCall.objectName()
+                        + "." + methodCall.name() + ")");
+            } else if (request instanceof HttpRequest) {
+                final HttpRequest httpRequest = ((HttpRequest) request);
+
+                callStack.add("REST Call(" + httpRequest.getRemoteAddress()
+                        + "." + httpRequest.getUri() + ")");
+
+                methodCall = null;
+            } else {
+                methodCall = null;
+            }
+        }
+
+        return callStack;
+    }
+
+}
+
+```
+
+Now let's wire in this service twice. Once being used from a ServiceQueue (fastest) and once using a ServiceBundle. Notice the above calls `logger.info("GET CallStack called")`, and then it uses 
+requestContext.getMethodCall() to get the current `MethodCall` in QBit. Note that a `MethodCall` is a `Request` in QBit, and an `HttpRequest` is a `Request` as well. You can now track the current `MethodCall` all the 
+way back to the `HttpRequest` using the `request.originatingRequest()` method as shown above. We use `originatingRequest` to find the original `HttpRequest` and all of the `MethodCall`'s in-between. 
+
+#### Wiring in InternalServiceImpl to show service queue call stack and logging mdc
+
+```java
+
+    public static void main(String... args) throws Exception {
+        final ManagedServiceBuilder managedServiceBuilder = ManagedServiceBuilder.managedServiceBuilder();
+
+
+        managedServiceBuilder.setRootURI("/");
+
+        managedServiceBuilder.enableLoggingMappedDiagnosticContext();
+
+        /** Create Service from Service Queue. */
+        final InternalService internalServiceFromServiceQueue = getInternalServiceFromServiceQueue(managedServiceBuilder);
+
+
+        /** Create Service from Service Bundle. */
+        final InternalService internalServiceFromServiceBundle = getInternalServiceFromServiceBundle(managedServiceBuilder);
+
+
+        final StatsCollector statsCollectorForRest = managedServiceBuilder.getStatServiceBuilder().buildStatsCollector();
+
+        final RestService restService = new RestService(internalServiceFromServiceBundle,
+                internalServiceFromServiceQueue,
+                ReactorBuilder.reactorBuilder().build(), Timer.timer(), statsCollectorForRest);
+
+        managedServiceBuilder.addEndpointService(restService);
+
+
+        managedServiceBuilder.getEndpointServerBuilder().build().startServer();
+
+
+    }
+
+    private static InternalService getInternalServiceFromServiceQueue(ManagedServiceBuilder managedServiceBuilder) {
+        final InternalServiceImpl internalServiceImpl = new InternalServiceImpl(new RequestContext());
+        final ServiceBuilder serviceBuilderForServiceObject = managedServiceBuilder.createServiceBuilderForServiceObject(internalServiceImpl);
+        final ServiceQueue serviceQueue = serviceBuilderForServiceObject.buildAndStartAll();
+        return serviceQueue.createProxy(InternalService.class);
+    }
+
+
+    private static InternalService getInternalServiceFromServiceBundle(ManagedServiceBuilder managedServiceBuilder) {
+        final InternalServiceImpl internalServiceImpl = new InternalServiceImpl(new RequestContext());
+        final ServiceBundle serviceBundle = managedServiceBuilder.createServiceBundleBuilder().build().startServiceBundle();
+        serviceBundle.addServiceObject("myService", internalServiceImpl);
+        return serviceBundle.createLocalProxy(InternalService.class, "myService");
+    }
+
+```
+
+Then we use these services from the `RestService` example that we created to show a call stack from a `ServiceQueue` and a call stack from a `ServiceBundle`.
+
+#### Using services to show call stack from `ServiceQueue` and `ServiceBundle`.
+```java
+@RequestMapping ("rest")
+public class RestService extends BaseService {
+
+    private final Logger logger = LoggerFactory.getLogger(RestService.class);
+    private final InternalService internalServiceFromServiceQueue;
+    private final InternalService internalServiceFromServiceBundle;
+
+    public RestService(final InternalService internalServiceFromServiceBundle,
+                       final InternalService internalServiceFromServiceQueue,
+                       final Reactor reactor,
+                       final Timer timer,
+                       final StatsCollector statsCollector) {
+        super(reactor, timer, statsCollector);
+        this.internalServiceFromServiceBundle = internalServiceFromServiceBundle;
+        this.internalServiceFromServiceQueue = internalServiceFromServiceQueue;
+        reactor.addServiceToFlush(internalServiceFromServiceBundle);
+        reactor.addServiceToFlush(internalServiceFromServiceQueue);
+    }
+
+    @RequestMapping ("callstack/queue")
+    public void callStackFromQueue(final Callback<List<String>> callback) {
+        logger.info("Logger {}", MDC.getCopyOfContextMap());
+        internalServiceFromServiceQueue.getCallStack(callback);
+    }
+
+    @RequestMapping ("callstack/bundle")
+    public void callStackFromBundle(final Callback<List<String>> callback) {
+        logger.info("Logger {}", MDC.getCopyOfContextMap());
+        internalServiceFromServiceBundle.getCallStack(callback);
+    }
+```
+
+Now let's call this service with REST and see the results. 
+
+#### Calling REST service to see example service queue call stack
+```sh
+$ curl http://localhost:8080/rest/callstack/queue | jq .
+[
+  "Service Call(.getCallStack)",
+  "Service Call(restservice.callStackFromQueue)",
+  "REST Call(0:0:0:0:0:0:0:1:63881./rest/callstack/queue)"
+]
+
+```
+
+#### Calling REST service to see example service bundle call stack
+```sh
+$ curl http://localhost:8080/rest/callstack/bundle | jq .
+[
+  "Service Call(myService.getCallStack)",
+  "Service Call(restservice.callStackFromBundle)",
+  "REST Call(0:0:0:0:0:0:0:1:63899./rest/callstack/bundle)"
+]
+```
+
+####Output
+```sh
+
+19:20:12.807 [QueueListener|Send Queue  rest] INFO  i.a.qbit.example.mdc.RestService - Logger {requestRemoteAddress=0:0:0:0:0:0:0:1:63909, requestUri=/rest/callstack/queue, requestHttpMethod=GET}
+- 0:0:0:0:0:0:0:1:63909 - /rest/callstack/queue - GET
+
+19:20:12.808 [QueueListener|Send Queue  internalserviceimpl] INFO  i.a.q.e.mdc.InternalServiceImpl - GET CallStack called
+- 0:0:0:0:0:0:0:1:63909 - /rest/callstack/queue - GET
+
+19:20:14.906 [QueueListener|Send Queue  rest] INFO  i.a.qbit.example.mdc.RestService - Logger {requestRemoteAddress=0:0:0:0:0:0:0:1:63910, requestUri=/rest/callstack/bundle, requestHttpMethod=GET}
+- 0:0:0:0:0:0:0:1:63910 - /rest/callstack/bundle - GET
+
+19:20:14.958 [QueueListener|Send Queue  /services/myService] INFO  i.a.q.e.mdc.InternalServiceImpl - GET CallStack called
+- 0:0:0:0:0:0:0:1:63910 - /rest/callstack/bundle - GET
+
+```
