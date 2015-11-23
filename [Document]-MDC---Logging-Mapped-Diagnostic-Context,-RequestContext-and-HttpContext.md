@@ -2,7 +2,7 @@ QBit, microservices lib, has implemented the Logging Mapped Diagnostic Context (
 
 
 
-We added support for MDC to log the requests coming from Microservice you write:
+We added support for MDC to log the requests coming from Microservice you write like:
 * UserID
 * First name, last name
 * Request URI
