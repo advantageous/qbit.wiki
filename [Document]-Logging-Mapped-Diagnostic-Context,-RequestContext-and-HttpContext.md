@@ -26,6 +26,9 @@ The `ManagedServiceBuilder` to support MDC now provides a method `enableLoggingM
 
 Let's demonstrate how this works with a simple example `RestService`.
 
+#### RestService example to demonstrate MDC
+```java
+
 @RequestMapping ("rest")
 public class RestService {
 
@@ -315,6 +318,8 @@ $ curl http://localhost:8080/rest/callstack/bundle | jq .
 - 0:0:0:0:0:0:0:1:63910 - /rest/callstack/bundle - GET
 
 ```
+
+Think about this for a moment. We just passed our call context and we jumped the Thread call context chasm. Pretty cool?
 
 #### Getting the current request context
 
