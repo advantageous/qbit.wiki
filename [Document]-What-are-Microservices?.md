@@ -1,10 +1,10 @@
-# WHAT ARE MICROSERVICES?
+# MICROSERVICES ARCHITECTURE
 ## Introduction To Microservices
 
 *Microservice architecture* is a method of developing software systems.  Its focus
 is building small, reusable, scalable services.
 Applying Microservices becomes very important when you have to create services for
-polyglot devices, wearables, Internet of Things (IOT), mobile, desktop, and web.
+polyglot devices: wearables, Internet of Things (IOT), mobile, desktop, and web.
 The trend towards providing
 [services for rich, native mobile application and web applications](http://www.mammatustech.com/Home/microservices-news/mobile-applications-the-biggest-driver-for-microservices-architecture)
 started the trend towards Microservices adoption. This is one reason why microservices
@@ -46,7 +46,8 @@ modular, domain-drive, small, and continuously deployable cloud-based services.
 Microservices Architecture is taking what perhaps started out as SOA and
 applying lessons learned as well as pressure to support polyglot devices, deploy
 more rapidly and the architecture liquidity that cloud computing and
-virtualization/containerization provide. Microservices Architecture is in
+virtualization/containerization provide. You mix all that together and you can see
+where Microservices Architecture started. Microservices Architecture is in
 general less vendor driven than SOA and more
 needs driven by demands of application development and current cloud infrastructure.
 
