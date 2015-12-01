@@ -33,7 +33,7 @@ Core Features
 * Built-in support for Service Discovery (with integration with health system, DNS SRV records and Consul)
 * Integration with persistent queues
 * [12 factor app port bindings](http://12factor.net/), health checks, KPI gathering, Logging MDC
-* API Gateway support for client generation and consumption via Swagger.
+* API Gateway support for client generation and consumption via [Swagger](http://swagger.io/).
 
 
 
