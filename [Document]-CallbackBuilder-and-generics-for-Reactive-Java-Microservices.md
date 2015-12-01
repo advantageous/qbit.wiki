@@ -71,8 +71,12 @@ public interface EmployeeService {
 
 ```
 
+If you are familiar with QBit, all of the above should already make sense. If not, I suggest going through the home page of the WIKI and coming back here after you skim it. 
 
 
+To show how to use the CallbackBuilder we will define a basic Rest service called `CompanyRestService`.
+
+#### CompanyRestService to demonstrate CallbackBuilder
 ```java
 
 
@@ -102,16 +106,18 @@ public class CompanyRestService {
 
 ```
 
+QBit uses micro-batching which helps optimize message passing between service queues (service actors). 
+The `QueueCallback` annotation allows us to capture when our request queue is empty or when it has hit its limit.
+The limit is usually the batch size but could be other things like hitting an important message. 
+Whenever we hit our limit or when are request queue is empty, we go ahead and flush things to the downstream service by calling `ServiceProxyUtils.flushServiceProxy`. This should be mostly review. 
 
 
+As you can see, the `EmployeeService` has a lot of methods that take Generic types like `Optional`, `List` and `Map`. When we want to call a downstream service that is going to return a map, list or optional, we have helper methods to make the construction of the callback easier. 
+
+#### CompanyRestService Calling getEmployeesAsMap using CallbackBuilder.wrap
 ```java
 
 
-/**
- * To access this service
- * curl http://localhost:8080/emap
- {"rick":{"name":"Rick"}}
- */
 @RequestMapping("/")
 public class CompanyRestService {
 
@@ -127,6 +133,12 @@ public class CompanyRestService {
 
 ```
 
+In this case, we use the wrap method. This will forward errors, timeouts and the callback return to the `empMapCallback`.
+
+
+To run this, we need to start up the application.
+
+#### Starting up the REST application. 
 ```java
     public static void main(final String... args) throws Exception {
 
@@ -150,6 +162,9 @@ public class CompanyRestService {
 ```
 
 
+If we wanted to copy and mutate the map before we serialized it, we could use the withMapCallback to capture the async return, i.e., `Callback` from the `employeeService`.
+
+#### CompanyRestService using withMapCallback and delegate
 ```java
 
 @RequestMapping("/")
@@ -172,7 +187,10 @@ public class CompanyRestService {
 
 ```
 
+In this case we forward just the error handling and timeout handling to the callback that we are creating, and then we create a custom return handler using `withMapCallback`.
 
+
+#### CompanyRestService using withMapCallback and delegateWithLogging
 ```java
 
 @RequestMapping("/")
@@ -195,18 +213,13 @@ public class CompanyRestService {
 
 ```
 
-
-```java
-
-@RequestMapping("/")
-public class CompanyRestService {
-...
+If you want to handle error logging and timeout logging in the context of this services log, you can simply use the `delegateWithLogging` method. This will setup some basic logging for error handing and timeouts. 
 
 
-```
+We of course also have methods that work with List can Collections and Sets and....
 
 
-
+#### Working with list by using withListCallback
 ```java
 
 @RequestMapping("/")
@@ -229,7 +242,9 @@ public class CompanyRestService {
 
 ```
 
+The above works as you would expect. Let's mix things up a bit. We will call `findEmployeeByName` which may or many not return an employee. 
 
+#### Working with optional by using withOptionalCallback
 ```java
 
 @RequestMapping("/")
@@ -241,7 +256,8 @@ public class CompanyRestService {
                              @RequestParam("name") final String name) {
 
         final CallbackBuilder callbackBuilder = CallbackBuilder.newCallbackBuilder();
-        // Forward to error handling and timeout defined in empMapCallback, but install some additional logging for
+        // Forward to error handling and timeout defined in empMapCallback, 
+        // but install some additional logging for
         // timeout and error handling that associates the error and timeout handling with this call.
         callbackBuilder.delegateWithLogging(employeeCallback, logger, "employeeMap3");
         callbackBuilder.withOptionalCallback(Employee.class, employeeOptional -> {
@@ -257,3 +273,149 @@ public class CompanyRestService {
     }
 
 ```
+
+To work with Optional's we use `withOptionalCallback`. Here we return an error if the employee is not found and we return the `Employee` object if he is found. 
+
+
+
+####
+```java
+
+/**
+ * You need this is you want to do error handling (Exception) from a callback.
+ * Callback Builder
+ * created by rhightower on 3/23/15.
+ */
+@SuppressWarnings("UnusedReturnValue")
+public class CallbackBuilder {
+
+
+    /**
+     * Builder method to set callback handler that takes a list
+     * @param componentClass  componentClass
+     * @param callback callback
+     * @param <T> T
+     * @return this
+     */
+    public <T> CallbackBuilder withListCallback(final Class<T> componentClass,
+                                                       final Callback<List<T>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a set
+     * @param componentClass  componentClass
+     * @param callback callback
+     * @param <T> T
+     * @return this
+     */
+    public <T> CallbackBuilder withSetCallback(final Class<T> componentClass,
+                                                     final Callback<Set<T>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a collection
+     * @param componentClass  componentClass
+     * @param callback callback
+     * @param <T> T
+     * @return this
+     */
+    public <T> CallbackBuilder withCollectionCallback(final Class<T> componentClass,
+                                                            final Callback<Collection<T>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a map
+     * @param keyClass  keyClass
+     * @param valueClass  valueClass
+     * @param callback callback
+     * @param <K> key type
+     * @param <V> value type
+     * @return this
+     */
+    public <K, V> CallbackBuilder withMapCallback(final Class<K> keyClass,
+                                                        final Class<V> valueClass,
+                                                        final Callback<Map<K, V>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a boolean
+     * @param callback callback
+     * @return this
+     */
+    public CallbackBuilder withBooleanCallback(final Callback<Boolean> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+    /**
+     * Builder method to set callback handler that takes a integer
+     * @param callback callback
+     * @return this
+     */
+    public CallbackBuilder withIntCallback(final Callback<Integer> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a long
+     * @param callback callback
+     * @return this
+     */
+    public CallbackBuilder withLongCallback(final Callback<Long> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+    /**
+     * Builder method to set callback handler that takes a string
+     * @param callback callback
+     * @return this
+     */
+    public CallbackBuilder withStringCallback(final Callback<String> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+
+    /**
+     * Builder method to set callback handler that takes an optional string
+     * @param callback callback
+     * @return this
+     */
+    public CallbackBuilder withOptionalStringCallback(final Callback<Optional<String>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+
+    /**
+     * Builder method to set callback handler that takes an optional string
+     * @param callback callback
+     * @return this
+     */
+    public <T> CallbackBuilder withOptionalCallback(final Class<T> cls, final Callback<Optional<T>> callback) {
+        this.callback = callback;
+        return this;
+    }
+
+
+```
+
+
