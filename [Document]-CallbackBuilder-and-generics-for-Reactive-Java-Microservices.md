@@ -1,4 +1,20 @@
-The Callback builder has many helper methods to help you with dealing with common Java types like `Optional`, `Map`, `List`, `Collection`, `Set`, `String`, primitive types and wrappers. 
+The CallbackBuilder is used to create callbacks. Callbacks have error handlers, timeout handlers and return handlers.
+
+#### Setting up error handlers, timeout handlers and callback handlers with a callback builder.
+```java
+                callbackBuilder
+                .setCallback(ResultSet.class, resultSet -> 
+                                             statusCallback.accept(resultSet!=null))
+                .setOnTimeout(() -> statusCallback.accept(false))
+                .setOnError(error -> statusCallback.onError(error))
+                .build(ResultSet.class);
+
+        this.addEventStorageRecordAsync(callbackBuilder.build(), storageRec);
+
+```
+
+
+The `CallbackBuilder` has many helper methods to help you with dealing with common Java types like `Optional`, `Map`, `List`, `Collection`, `Set`, `String`, primitive types and wrappers. 
 
 
 This allows you to quickly build callbacks without navigating the complexity of Generics. Let's cover a small example.
@@ -417,5 +433,7 @@ public class CallbackBuilder {
 
 
 ```
+
+Read more about [callback builders](https://github.com/advantageous/qbit/wiki/%5BDoc%5D-Calling-Cassandra-async-from-QBit-using-Reactor-and-CallBackBuilder,-and-Callbacks) and how to handle errors, timeouts and downstream calls.
 
 
