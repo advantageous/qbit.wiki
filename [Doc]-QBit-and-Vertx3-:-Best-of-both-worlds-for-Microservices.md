@@ -872,3 +872,55 @@ https://github.com/MammatusTech/qbit-microservices-examples/blob/master/todo/src
 TODO explain the above and/or create a vertx / qbit tutorial at 
 https://github.com/MammatusTech/qbit-microservices-examples/.
 
+
+#### Service up static resources (*.js, *.html, *.css) from Vertx.
+
+```java
+// Use a Verticle from Vertx land.
+// The Verticle is configured with StaticHandler to handle file serving requests. 
+// For REST calls, we use QBIT.
+
+
+// final Vertx vertx = Vertx.vertx();
+// vertx.deployVerticle( Instance of Class<? extends AbstractVerticle>)
+
+
+// In the Start method of the class inherited by AbstractVerticle
+
+/* Vertx HTTP Server. */
+		final io.vertx.core.http.HttpServer vertxHttpServer =
+				this.getVertx().createHttpServer();
+
+		/* Route  call to a vertx handler’s static 
+                   handler for examples : 
+                     http://www.programcreek.com/java-api-examples/index.php?api=io.vertx.ext.web.handler.StaticHandler 
+                */
+		final Router router = createStaticResourcesRouter();
+
+		/* Route everything under /v1 to QBit http server. */
+		final Route qbitRoute = router.route().path("/v1/*");
+
+		/*
+		 * Use the VertxHttpServerBuilder which is a special builder for Vertx/Qbit integration.
+		 */
+		VertxHttpServerBuilder vertxHttpServerBuilder =  VertxHttpServerBuilder.vertxHttpServerBuilder();
+		...
+                //Configure your QBit REST services	
+		/*
+		 * Create and start new service endpointServer.
+		 */
+		managedServiceBuilder.getEndpointServerBuilder()
+		.setHttpServer(httpServer)
+		.build()
+		.startServer();
+
+
+		/*
+		 * Associate the router as a request handler for the vertxHttpServer.
+		 */
+		vertxHttpServer.requestHandler(router::accept).listen(
+				managedServiceBuilder.getPort());
+
+	}
+
+```
