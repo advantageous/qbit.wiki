@@ -873,7 +873,7 @@ TODO explain the above and/or create a vertx / qbit tutorial at
 https://github.com/MammatusTech/qbit-microservices-examples/.
 
 
-#### Service up static resources (*.js, *.html, *.css) from Vertx.
+#### Serving up static resources (*.js, *.html, *.css) from Vertx.
 
 ```java
 // Use a Verticle from Vertx land.
