@@ -1,6 +1,7 @@
 [QBit Java Micorservices lib tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki)
 
-#qbit - The Microservice Lib for Java - JSON, REST, WebSocket, Speed! [![Build Status](https://travis-ci.org/advantageous/qbit.svg)](https://travis-ci.org/advantageous/qbit) [![Join the chat at https://gitter.im/advantageous/qbit](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/advantageous/qbit?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+#qbit - The Microservice Lib for Java - JSON, REST, WebSocket, Speed! 
+[![Build Status](https://travis-ci.org/advantageous/qbit.svg)](https://travis-ci.org/advantageous/qbit) [![Join the chat at https://gitter.im/advantageous/qbit](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/advantageous/qbit?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 ## Quick overview of QBit
 
@@ -24,19 +25,19 @@ Core Features
 ============
 
 * Write REST based async microservices
-* Write Websocket based async microservices
+* Write ***WebSocket*** based async microservices (fast async RPC over WebSocket)
 * Actor Service Queues using micro-batching for high-speed message passing
 * Strongly async typed event bus which can be distributed
+* Async low overhead metrics gathering which can be queried and distributed (for doing fast lane analytics)
 * Complex async call coordination (with the Reactor) for reactive programming
-* Built-in support for health checks (and integration with tools like Consul)
-* Built-in support for monitoring (and integration with wire protocols like StatsD)
-* Built-in support for Service Discovery (with integration with health system, DNS SRV records and Consul)
+* Built-in support for ***health checks*** (and integration with tools like Consul)
+* Built-in support for ***monitoring*** (and integration with wire protocols like StatsD)
+* Built-in support for ***Service Discovery*** (with integration with health system, DNS SRV records and Consul)
 * Integration with persistent queues
 * [12 factor app port bindings](http://12factor.net/), health checks, KPI gathering, Logging MDC
 * API Gateway support for client generation and consumption via [Swagger](http://swagger.io/).
-
-
-
+* Our services can generate Swagger files (like idl for JSON/REST).
+* Remote client proxies for WebSocket (your interface is your IDL)
 
 
 Status
@@ -109,24 +110,20 @@ Inspiration
 ====
 
 A big inspiration for Boon/QBit was Vertx, Akka, Go Channels, Active Objects, Apartment Model Threading, Actor,
-and the Mechnical Sympathy papers.
-
-"I have read the AKKA in Action Book. It was inspiring, but not the only inspiration for QBit.".
-"I have written apps where I promised a lot of performance and the techniques from QBit is how I got it."
- - Rick Hightower
+and the Mechanical Sympathy papers.
 
 QBit has ideas that are similar to many frameworks. We are all reading the same papers.
 QBit got inspiration from the LMAX disruptor papers and this blog post about
 [link transfer queue versus disruptor](http://php.sabscape.com/blog/?p=557). We had some theories about
-queues that blog post insprired us to try them out. Some of these theories are deployed at some of the
+queues that blog post inspired us to try them out. Some of these theories are deployed at some of the
 biggest middleware backends and whose name brands are known around the world. And thus QBit was born.
 
 QBit also took an lot of inspiration by the great work done
 by Tim Fox on Vertx. The first project using something that could actually be called QBit (albeit early QBit)
- was using Vertx on an web/mobile microserivce for an app that could potentially have 80 million users.
+ was using Vertx on an web/mobile microservice for an app that could potentially have 80 million users.
  It was this
 experience with Vertx and early QBit that led to QBit development and evolution. QBit is built on the
-shoulders of giants.
+shoulders of giants (Netty/Vertx).
 
 Does QBit compete with...
 ====
@@ -168,7 +165,7 @@ Code Examples
      //other methods for sendQueue, writeBatch, writeMany
 
 
-     //Recieving Threads
+     //Receiving Threads
      ReceiveQueue<Integer> receiveQueue = queue.receiveQueue();
      Integer item = receiveQueue.take();
      //other methods poll(), pollWait(), readBatch(), readBatch(count)
@@ -182,7 +179,7 @@ etc. QBit is just a library not a platform. QBit has libraries to put a service 
 You can use QBit queues directly or you can create a service. QBit services can be exposed by WebSocket,
 HTTP, HTTP pipeline, and other types of remoting. A service in QBit is a Java class whose methods are
  executed behind service queues. QBit implements apartment model threading and is similar to the
- Actor model or a better description would be Active Objects. QBit does not use a disruptor.
+ Actor model or a better description would be Active Objects. QBit does not use a disruptor (but could).
  It uses regular Java Queues. QBit can do north of 100 million ping pong calls per second which is
   an amazing speed (seen as high as 200M). QBit also supports calling services via REST, and WebSocket.
    QBit is microservices in the pure Web sense: JSON, HTTP, WebSocket, etc. QBit uses micro batching to
@@ -405,6 +402,7 @@ Since QBit focuses on JSON, we do not need all of the complexity of JAX-RS or ev
 the Spring MVC annotations. Also we can literally use the actual Spring annotations. QBit and Boon
 use a non-type safe mechanism for annotations which means they are not tied to a particular lib.
 You can define your own. We hate vendor tie-in even if it is an open source vendor.
+(We also support @POST, @GET which is similar to JAX-RS).
 
 Now just start it up.
 
