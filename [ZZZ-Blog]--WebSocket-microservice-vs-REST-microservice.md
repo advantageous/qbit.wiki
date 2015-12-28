@@ -65,18 +65,6 @@ wrk.headers["Content-Type"] = "application/json"
 
 Throughput
 
-#### 10 connections 90 TPS
-```java
-$ wrk -c10 -d10s -strade.lua http://localhost:8080/trade
-Running 10s test @ http://localhost:8080/trade
-  2 threads and 10 connections
-  Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency   108.88ms   36.87ms 205.01ms   67.33%
-    Req/Sec    46.40     19.18    90.00     67.39%
-  909 requests in 10.03s, 65.69KB read
-Requests/sec:     90.60
-Transfer/sec:      6.55KB
-```
 
 #### 100 connections 70K TPS
 ```
@@ -94,7 +82,7 @@ Transfer/sec:      4.87MB
 We can tweak the server a bit and reduce the flush rate or reduce the batch size to get higher throughput with lower connections. We can also tweak the OS so we can have more ephemeral ports available and then use a lot more connections. With those tweaks experience tells me that we can get close to 90K TPS or so on a MacBook Pro. Also we could test from two machines with one of those machines being a Linux server and we can get even more throughput. This test has the disadvantage of all being run on the same machine, but it will be the same disadvantage that the WebSocket version will have so it is somewhat fair. We could also employ HTTP pipelining to increase the throughput, but this trick is great for benchmarks but rarely works in production environments with real clients. On an average server, we can get close to 150K TPS to 200K TPS from experience (I will show this later perhaps).
 
 
-Ok let's see how WebSocket version does on the same machine with the same server. QBit Microservice lib supports REST and WebSocket. 
+Ok let's see how WebSocket version does on the same machine with the same server. QBit ***Microservice*** lib supports REST and WebSocket. 
 
 In order to use WebSocket, we need to create an async interface so we can build a client proxy.
 
