@@ -1,1 +1,1 @@
-[660 Report back HttpClient connection issues](https://github.com/advantageous/qbit/issues/660)
+* [660 Report back HttpClient connection issues](https://github.com/advantageous/qbit/issues/660)
