@@ -5,6 +5,8 @@ The current release notes for the current build can be found under [releases](ht
 
 We added ability to convert to Reakt promises and Reakt Callbacks.
 
+QBit 2 will use Reakt for reactor, callbacks and promises by default, but until then we need a way to start using promises on new projects as it is a simpler API than QBit CallbackBuilder (which will be gone in QBit 2). 
+
 #### Using Promise for success
 ```java
 
