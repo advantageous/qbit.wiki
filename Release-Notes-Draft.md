@@ -1,7 +1,7 @@
 The current release notes for the current build can be found under [releases](https://github.com/advantageous/qbit/releases) and there are 27 public releases in the maven repo.
 
-## Added support for Reakt 
-* [Issue](https://github.com/advantageous/qbit/issues/663)
+## Added support for Reakt in QBit 1
+* [Issue 663](https://github.com/advantageous/qbit/issues/663)
 
 We added ability to convert to Reakt promises and Reakt Callbacks.
 
