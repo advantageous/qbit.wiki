@@ -1,3 +1,8 @@
+* [QBit Reactive Microservices](http://advantageous.github.io/qbit/)
+* [Reakt](http://advantageous.github.io/reakt)
+* [Reakt Guava Bridge](http://advantageous.github.io/reakt-guava/)
+
+## Further Reading
 [QBit Website](http://advantageous.github.io/qbit/)
 [What is Microservices Architecture?](http://www.mammatustech.com/microservices-architecture)
 
