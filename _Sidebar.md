@@ -1,4 +1,16 @@
+Tutorials
+* [QBit tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki)
+* [Microservices Intro](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservice-Lib)
+* [Microservice KPI Monitoring](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservices-Stats-KPI-Metrics-Monitoring)
+* [Microservice Batteries Included](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservices-Lib-Batteries-Included)
+* [RESTful APIs](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit-Microservices-Java-Lib-RESTful)
+* [Resourceful REST](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit-Resourceful-RESTful-Microservices)
+* [Microservices Reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices)
+* [Working with JSON maps and lists](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit,-Microservices-REST-lib,-working-with-Map-String,-Object--for-types)
 
+__
+
+Docs
 
 Getting Started
 * [First REST Microservice](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-------------QBit-microservice-example)
@@ -27,18 +39,14 @@ Basics
 * [Reactor callback coordination](https://github.com/advantageous/qbit/wiki/%5BZ-Dev-Notes%5D-Reactive-programming-for-QBit-Java-microservices-library)
 * [Early Service Examples](https://github.com/advantageous/qbit/wiki/QBit-Boon-New-Wave-of-JSON---HTTP-and-Websocket)
 
-
 Concepts
 * [Microservices Monitoring](https://github.com/advantageous/qbit/wiki/%5BZ-Blog%5D-Microservices-and-Runtime-Statistics)
 * [Microservices Architecture](https://github.com/advantageous/qbit/wiki/%5BDocument%5D-What-is-Microservice-Architecture%3F)
 
-
-
 REST
 * [RESTful URIs](https://github.com/advantageous/qbit/wiki/%5BDOC%5D-Restful-URI-patterns---URLs-with-resources)
 
-
-Callbacks
+Callbacks and Reactor
 * [Working with Callbacks](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-simple-recommendation-engine-with-QBit-(CallBack-Blocking))
 * [Working with Callbacks Part 2](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-simple-recommendation-engine-with-QBit-(CallBack-nonBlocking))
 * [In-proc microservices](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Working-with-inproc-MicroServices-within-QBit.)
@@ -69,9 +77,6 @@ Integration
 * [Mesos, Docker, Heroku](https://github.com/advantageous/qbit/wiki/Making-QBit-Friendly-with-Docker,-Mesos,-and-Heroku)
 * [DNS SRV](https://github.com/advantageous/qbit/wiki/%5BZ-Design-Doc%5D-DNS-based-service-discovery-and-implementation-notes)
 
-
-
-
 QBit case studies
 * [WebSocket RPC vs. REST](https://github.com/advantageous/qbit/wiki/%5BZZZ-Blog%5D--WebSocket-microservice-vs-REST-microservice)
 
@@ -79,18 +84,11 @@ QBit 2 Roadmap
 * [QBit 2 Roadmap](https://github.com/advantageous/qbit/wiki/QBit-2.0-Roadmap)
 
 --
+Related Projects
 * [QBit Reactive Microservices](http://advantageous.github.io/qbit/)
 * [Reakt Reactive Java](http://advantageous.github.io/reakt)
 * [Reakt Guava Bridge](http://advantageous.github.io/reakt-guava/)
 * [QBit Extensions](https://github.com/advantageous/qbit-extensions)
 * [Reactive Microservices](http://www.mammatustech.com/reactive-microservices)
 
---
-* [QBit tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki)
-* [Microservices Intro](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservice-Lib)
-* [Microservice KPI Monitoring](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservices-Stats-KPI-Metrics-Monitoring)
-* [Microservice Batteries Included](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Getting-started-with-QBit-Microservices-Lib-Batteries-Included)
-* [RESTful APIs](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit-Microservices-Java-Lib-RESTful)
-* [Resourceful REST](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit-Resourceful-RESTful-Microservices)
-* [Microservices Reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices)
-* [Working with JSON maps and lists](https://github.com/MammatusTech/qbit-microservices-examples/wiki/QBit,-Microservices-REST-lib,-working-with-Map-String,-Object--for-types)
+
