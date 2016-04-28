@@ -47,6 +47,7 @@ Total number of commits: 7
 ```
 
 ```
+REAKT
 $ git fame
 Blame:         100% |ooooooooooooooooooooooooooooooooooooooooo| Time:   0:00:01
 
