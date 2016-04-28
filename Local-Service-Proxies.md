@@ -1,7 +1,7 @@
-Remote service proxies have not been written yet.
+
 Local service proxies are documented as follows.
 
-To communicate with a service in the same JVM you need a service bundle.
+To communicate with a service in the same JVM you need a service bundle or a service queue.
 
 A service bundle is a collection of services that are addressable via a URL.
 
