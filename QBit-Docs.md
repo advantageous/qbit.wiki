@@ -46,7 +46,8 @@ QBit also supports calling services via REST, and WebSocket.
 
 ```java
 
-        BasicQueue<Integer> queue = BasicQueue.create(1000);
+
+     Queue<Integer> queue =  QueueBuilder.queueBuilder().build();
 
 /* In another thread */
 

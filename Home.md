@@ -1,6 +1,6 @@
 [QBit Java Micorservices lib tutorials](https://github.com/MammatusTech/qbit-microservices-examples/wiki) | [QBit Website](http://advantageous.github.io/qbit/)
 
-#qbit - The Microservice Lib for Java - JSON, REST, WebSocket, Speed! 
+#qbit - The Microservice Lib for Java - JSON, REST, WebSocket, Speed!
 [![Build Status](https://travis-ci.org/advantageous/qbit.svg)](https://travis-ci.org/advantageous/qbit) [![Join the chat at https://gitter.im/advantageous/qbit](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/advantageous/qbit?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 ## Quick overview of QBit
@@ -43,7 +43,7 @@ Core Features
 
 Status
 =====
-Deployed at several large fortune 100 companies. 
+Deployed at several large fortune 100 companies.
 QBit now works with Vertx (standalone or embedded).
 You can also use QBit no non-QBit projects, it is just a lib.
 
@@ -152,7 +152,7 @@ Code Examples
 
 ```java
 
-     BasicQueue<Integer> queue =  BasicQueue.create(Integer.class, 1000);
+     Queue<Integer> queue =  QueueBuilder.queueBuilder().build();
 
     //Sending threads
 
@@ -242,7 +242,7 @@ Built in support for service discovery. This includes integration with Consul.
 
 
 **StatService**
-Built in support for stats. The **StatService** can be integrated with **StatsD** (Graphite, Grafana, DataDog, etc.) to publish passive stats. Or you can query the stats engine and react to the stats (counts, timings and levels). The **StatsService** is a reactive stats system that can be clustered. The StatService is reactive in that your services can publish to it and query it and react based on the results. You can implement things like rate limiting and react to an increased rate of something. The ServiceDiscovery system integrates with the HealthSystem and Consul to roll up each of your internal services that make up you micro service and publish the composite availably of your micro service to a single HTTP endpoint or a dead mans switch in Consul (TTL). 
+Built in support for stats. The **StatService** can be integrated with **StatsD** (Graphite, Grafana, DataDog, etc.) to publish passive stats. Or you can query the stats engine and react to the stats (counts, timings and levels). The **StatsService** is a reactive stats system that can be clustered. The StatService is reactive in that your services can publish to it and query it and react based on the results. You can implement things like rate limiting and react to an increased rate of something. The ServiceDiscovery system integrates with the HealthSystem and Consul to roll up each of your internal services that make up you micro service and publish the composite availably of your micro service to a single HTTP endpoint or a dead mans switch in Consul (TTL).
 
 
 
@@ -328,7 +328,7 @@ public class TodoService {
 
 #### Sending non-JSON
 
-You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`. 
+You can POST/PUT non-JSON and you can capture the body as a `String` or as a `byte[]`.
 If the content-type is set to anything but `application/json` and your body is defined a String or byte[].
 This works automatically. (The content-type has to be set.)
 
@@ -362,7 +362,7 @@ By default QBit sends a `200` (OK) for a non-void call (a call that has a return
 
 ```
 
-`Callbacks` can be used for internal services as well. It is often the case that you use a [CallbackBuilder](https://github.com/advantageous/qbit/wiki/%5BDocument%5D-CallbackBuilder-and-generics-for-Reactive-Java-Microservices) or a QBit [Reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices) to manage service calls. 
+`Callbacks` can be used for internal services as well. It is often the case that you use a [CallbackBuilder](https://github.com/advantageous/qbit/wiki/%5BDocument%5D-CallbackBuilder-and-generics-for-Reactive-Java-Microservices) or a QBit [Reactor](https://github.com/MammatusTech/qbit-microservices-examples/wiki/Reactor-tutorial--%7C-reactively-handling-async-calls-with-QBit-Reactive-Microservices) to manage service calls.
 
 #### Working with non JSON responses
 
@@ -497,7 +497,7 @@ Create websocket service client that is ServiceDiscovery aware.
 ```
 
 Currently the `clientBuilder` will load all service endpoints that are registered under the service name,
-and randomly pick one. 
+and randomly pick one.
 
 ServiceDiscovery includes Consul based, watching JSON files on disk, and DNS. It is easy to write your own service discovery as well and plug it into QBit.
 
