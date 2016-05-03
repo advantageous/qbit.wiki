@@ -305,5 +305,5 @@ The `serviceQueue` has four `start` methods.
 * startAll (which calls startServiceQueue and startCallBackHandler)
 * startCallBackHandler used to run the serviceQueue standalone
 
-A `serviceQueue` that is getting used by a service bundle should never call `startCallBackHandler` or `startAll`.
+A `serviceQueue` that is getting used in a `serviceBundle` should never call `startCallBackHandler` or `startAll` before it registers. 
 
