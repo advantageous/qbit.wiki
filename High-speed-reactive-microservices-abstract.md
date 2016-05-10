@@ -53,7 +53,7 @@ More will be covered in the talk
 
 * Service Sharding / Service Routing and discovery
 * Fault tolerance / replication
-* Service Store - definiton and usage
+* Service Store - definition and usage
 * Active Objects / Service Actors or Event Bus loops
 * Service discovery and health checks
 
