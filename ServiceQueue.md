@@ -6,10 +6,8 @@ A `serviceQueue` is a set of three queues, namely requests (methodCalls), respon
 * `serviceBundle` groups `serviceQueue`s under different addresses, shares a response queue, allows for service pools, serviceSharding, etc.
 * `serviceServer` exposes a `serviceBundle` to ***REST*** and ***WebSocket RPC***.
 
-QBit allows you to adapt POJOs to become *Service Actors*. A *Service Actor* is a form of an [active object](http://link.goeshere.com). Method calls to a *Service Actor* are delivered asynchronously, and handled on one thread which can handle tens of millions or more method calls per second. Let's demonstrate by creating a simple POJO and turning it into a *Service Actor*.
+QBit allows you to adapt POJOs to become *Service Actors*. A *Service Actor* is a form of an [active object](https://en.wikipedia.org/wiki/Active_object). Method calls to a *Service Actor* are delivered asynchronously, and handled on one thread which can handle tens of millions or more method calls per second. Let's demonstrate by creating a simple POJO and turning it into a *Service Actor*.
 
-`ServiceQueue` is an interface (`io.advantageous.qbit.service.ServiceQueue`). The `ServiceQueue` is created with a `ServiceBuilder` (`io.advantageous.qbit.service.ServiceBuilder`).
-You create a *Service Actor* by associating a POJO with a `serviceQueue`. You make this association between the `serviceQueue` and your service POJO with the `ServiceBuilder.
 
 #### Associating POJO with serviceQueue to make a service actor
 ```java
@@ -27,6 +25,10 @@ ServiceQueue serviceQueue;
 ```
 
 The above code registers the POJO `TodoManagerImpl` with a `serviceQueue` by using the method `serviceBuilder.setServiceObject`. The `serviceQueue` is started by the `buildAndStartAll` method of `ServiceBuilder`.
+
+
+`ServiceQueue` is an interface (`io.advantageous.qbit.service.ServiceQueue`). The `ServiceQueue` is created with a `ServiceBuilder` (`io.advantageous.qbit.service.ServiceBuilder`).
+You create a *Service Actor* by associating a POJO with a `serviceQueue`. You make this association between the `serviceQueue` and your service POJO with the `ServiceBuilder.
 
 Once started the `serviceQueue` can handle method calls on behalf of the `TodoManagerImpl` and recieve events and deliver them to `TodoManagerImpl`. `TodoManagerImpl` can sit behind the `serviceQueue`. If you only access `TodoManagerImpl` POJO service from a `serviceQueue` then it will only ever be accessed by one thread. `TodoManagerImpl` can handle tens of millions of calls per second, and all of those calls will be thread safe. Here is a simple example of a POJO that we will expose as a *Service Actor*.
 
@@ -90,11 +92,11 @@ public interface ServiceQueue extends ... {
 
 These methods are not typically accessed. They are for integration and internal usage but they can help you understand *QBit microservices* a bit better.
 
-You can access the POJO that the `serviceQueue` is wrapping with `service()`. You can send method calls directly to the `serviceQueue` by using the `requests()` method to get a `sendQueue` (`SendQueue<MethodCall<Object>>`). You can send events directly to the `serviceQueue` by using the `events()` method to get a `sendQueue`. Note that the `sendQueue` you recieve will not be thread safe (they implement microbatching), so each thread will need to get its own copy of an event or methodCall (request) `sendQueue`. A `sendQueue` is the client's view of the queue. 
+You can access the POJO that the `serviceQueue` is wrapping with `service()`. You can send method calls directly to the `serviceQueue` by using the `requests()` method to get a `sendQueue` (`SendQueue<MethodCall<Object>>`). You can send events directly to the `serviceQueue` by using the `events()` method to get a `sendQueue`. Note that the `sendQueue` you receive will not be thread safe (they implement [micro-batching](http://tutorials.jenkov.com/java-performance/micro-batching.html)), so each thread will need to get its own copy of an event or `methodCall` (request) `sendQueue`. A `sendQueue` is the client's view of the queue. 
 
-The `events` and `methodCalls` queues are handled by the same thread so that all events and *methodCall*s go to the POJO (e.g., `TodoManagerImpl`) on the same thread. 
+On the receiver side (service side) `events` and `methodCalls` queues are handled by the same thread so that all events and *methodCall*s go to the POJO (e.g., `TodoManagerImpl`) on the same thread. This is what makes that POJO a **Service Actor** (active object). 
 
-Typically to make calls to a *Service Actor*, you use a *service client proxy*, which is just an interface. The *service client proxy* can return `Promise`s or take a `Callback` as the first or last argument of the method. A `promise` is a deferred result that you can handle asynchornously. The `Promise` interface is similar to [ES6 promises](http://link.to.reakt).
+Typically to make calls to a *Service Actor*, you use a *service client proxy*, which is just an interface. The *service client proxy* can return `Promise`s or take a `Callback` as the first or last argument of the method. A `promise` is a deferred result that you can handle asynchronously. The `Promise` interface is similar to [ES6 promises](http://advantageous.github.io/reakt/).
 
 #### Service Client Proxy interface
 ```java
@@ -132,7 +134,7 @@ public class Todo {
 
 ```
 
-To create an use a *service client proxy* you use the `serviceQueue` to create.
+To create an use a *service client proxy* you use the `serviceQueue`.
 
 #### Creating and using a *service client proxy*
 ```java
@@ -181,7 +183,7 @@ To create an use a *service client proxy* you use the `serviceQueue` to create.
 
 Note *Blocking Promises* are great for testing and integration but not something you typically use in your reactive microserivce (sot of defeats the whole purpose). 
 
-Here is a simple unit test showing what we have done and talked about so far.
+Here is a simple unit test showing what we have done and talked about so far, after this let's show a non-blocking example and some call coordination.
 
 
 #### Unit test to show it is working
@@ -284,11 +286,11 @@ public class TodoManagerImplTest {
 }
 ```
 
-You can find this source code at this [github repo](http://link.to.source.code).
+You can find this source code at this [github repo](https://github.com/MammatusTech/qbit-microservices-examples/tree/master/serviceQueue).
 
-Here is a build file for the example. 
+Here is a build file for the example so you can see the dependencies. 
 
-#### Build file
+#### Build file build.gradle
 ```java
 group 'qbit-ex'
 version '1.0-SNAPSHOT'
@@ -320,7 +322,7 @@ dependencies {
 ```
 
 ## Executing a bunch of methods at once
-We can exectue a bunch of methods at once and use `Promises.all` to do the next item when they all succeed or `Promises.any` to something when any of them succeed. 
+We can execute a bunch of methods at once and use [`Promises.all`](https://github.com/advantageous/reakt/wiki/Promises.all) to do the next item when they all succeed or [`Promises.any`](https://github.com/advantageous/reakt/wiki/Promises.any) to something when any of them succeed. 
 
 #### Executing many methods on a service proxy at once
 ```java
@@ -363,19 +365,20 @@ We can exectue a bunch of methods at once and use `Promises.all` to do the next 
 ```
 
 ## Thread model
-The `serviceQueue` can be started and stopped. There are several options to start a `serviceQueue`. You can start it with two threads, one thread for response handling and another thread for request/event handling (`startAll()`). You can start the `serviceQueue` with just the request/event handling thread (`start()`). You can also start it with one thread managing request/event and responses. Caution must be exercised with the last way since if a callback or promise blocks then your `serviceQueue` will be blocked. Typically you use `startAll` or you use a `serviceBundle` where one response queue is shared with many `serviceQueue`s. The `serviceQueue` was meant to be composeable so you can access the queues and provide your own thread model if needed or desired. 
+The `serviceQueue` can be started and stopped. There are several options to start a `serviceQueue`. You can start it with two threads, one thread for response handling and another thread for request/event handling (`startAll()`). You can start the `serviceQueue` with just the request/event handling thread (`start()`). You can also start it with one thread managing request/event and responses. Caution must be exercised with the last way since if a callback or promise blocks then your `serviceQueue` will be blocked. Typically you use `startAll` or you use a `serviceBundle` where one response queue is shared with many `serviceQueue`s. The `serviceQueue` was meant to be composable so you can access the queues and provide your own thread model if needed or desired. 
 
 ## Exception Handling
-Typically you handle a exception from a *Service Actor* by calling `callback.reject(exception)` to pass the exception downstream to the client or you *catch* it and handle it in whatever way makes sense. If you do not catch an exception then the thread for your *Service Actor* will terminate. However, QBit will log the exception that you did not handle and restart a new thread to manage your *Service Actor*. (Make sure this is true. It is either this or it just catches and continues.)
+Typically you handle a exception from a *Service Actor* by calling `callback.reject(exception)` to pass the exception downstream to the client or you *catch* it and handle it in whatever way makes sense. If you do not catch an exception then the thread for your *Service Actor* will terminate. However, QBit will log the exception that you did not handle and restart a new thread to manage your *Service Actor*. 
 
 ## Handling calls to other *Service Actor*
-In the QBit microservice lib it is common to call other async services, remote *Service Actors*, REST services, and async NoSQL database drivers. If you *Service Actor* is stateful (which is common with [high-speed services](http://provide.some.link)), then you will want to do use a `Reactor`. There is the `Reactor` that comes with QBit which is EOL, and then there is the `Reactor` that comes [Reakt](http://link.toreactor.docs). The `serviceQueue` allows events/method calls to all come to the *Service Actor* on one thread. The `reactor` is a way to also allow method call callbacks to happen on the same thread, and since the callbacks happen on the same thread as the *Service Actor* access to the *Service Actors* data (fields, collaborating objects, etc.) are also thread safe. You only need to use a `Reactor` if you want to handle callback on the same thread as the *Service Actor*, which is not always needed. You can also use the `Reactor` to handle streaming data on the same thread as the *Service Actor*.  The `Reactor` can also be used for scheduling async tasks or just scheduling a task to be run on the *Service Actor* as soon as possible. 
+In the QBit microservice lib it is common to call other async services, remote *Service Actors*, REST services, and async NoSQL database drivers. If you *Service Actor* is stateful (which is common with [high-speed services](http://www.mammatustech.com/high-speed-microservices)), then you will want to do use a `Reactor`. There is the `Reactor` that comes with QBit which is EOL (since we are replacing it with the one we wrote for [Reakt](http://advantageous.github.io/reakt/)), and then there is the `Reactor` that comes [Reakt](http://advantageous.github.io/reakt/). The `serviceQueue` allows events/method calls to all come to the *Service Actor* on one thread. The `reactor` is a way to also allow method call callbacks to happen on the same thread, and since the callbacks happen on the same thread as the *Service Actor* access to the *Service Actors* data (fields, collaborating objects, etc.) are also thread safe. You only need to use a `Reactor` if you want to handle callback on the same thread as the *Service Actor*, which is not always needed. You can also use the `Reactor` to handle streaming data on the same thread as the *Service Actor*.  The `Reactor` can also be used for scheduling async tasks or just scheduling a task to be run on the *Service Actor* as soon as possible. 
 
 ## Getting notified when you start, stop, etc.
 You can get notified of different *Service Actor* lifecycle events like started, stopped, when the micro batch limit was met, when the request queue is empty, and more. These lifecycle events allow you to do thing in batches and thus effectively pass data from one service to another (both remote and local). The `reactor` for example has a `process` method that is usually called when the request queue has reached a limit or is empty. There are two ways to do this. You can use a `QueueCallbackHandler` with a ServiceBuilder (or ServiceBundle) or you can use the annotation `@QueueCallback`.
 
 ## Admin package
 The Admin package adds Consul discovery, and StatsD support to QBit microservices, and provides a simplified builder for creating a set of managed services which you can easily expose via *REST* or *WebSocket RPC*. 
+
 > It is quite easy to build bridges into the QBit world and we have done so via Kafka, Vert.x event bus and even JMS. QBit was meant to be composeable so you can pick your messaging platform and plug QBit into it. 
 
 Two main packages of note in the QBit admin packages are the `ManagedServiceBuilder` and the `ServiceManagementBundle`. The `ManagedServiceBuilder` gives you access to building a group of services and then easily wiring them to the same health monitor, discovery system and metrics/stats system. Whilst the `ServiceManagementBundle` allows services to interact with common QBit services like stats, health and discovery.
