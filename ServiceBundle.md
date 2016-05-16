@@ -212,11 +212,10 @@ Let's create a `serviceBundle` and add the `auditor` and `todoManager` services 
 
         // Start the service bundle.
         serviceBundle.start();
-
 ```
 
     
-     Above we create the `serviceBundleBuilder` which can be used to the response and request queue size, types, batch size, and more. Then we create the `serviceBundle`. Next we add the `auditor` *microservice actor* to the `serviceBundle` under the address specified by `auditorAddress`. Next we create a *service client proxy* for the `auditor` *microservice actor* that we can pass to the `TodoManagerImpl`. We then add the `TodoManagerImpl` to form the *microservice actor* for the `TodoManager` Service. Next we create a `client` of the `TodoManager` Service to test with. Then we start the `serviceBundle`.
+Above we create the `serviceBundleBuilder` which can be used to the response and request queue size, types, batch size, and more. Then we create the `serviceBundle`. Next we add the `auditor` *microservice actor* to the `serviceBundle` under the address specified by `auditorAddress`. Next we create a *service client proxy* for the `auditor` *microservice actor* that we can pass to the `TodoManagerImpl`. We then add the `TodoManagerImpl` to form the *microservice actor* for the `TodoManager` Service. Next we create a `client` of the `TodoManager` Service to test with. Then we start the `serviceBundle`.
      
      To use the `todoManager` service proxy client aka `client`, the code is much like it was before with the `serviceQueue` example except now we will flush (since by default the queue batch size is greater than 1). 
      
