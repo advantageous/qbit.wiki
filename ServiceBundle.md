@@ -2,7 +2,7 @@
 
 > [There are some details about serviceBundles](https://github.com/advantageous/qbit/wiki/%5BZ-Design%5D-Existing-design-of-method-dispatch-(circa-2016)-May-3rd), and they are covered in the [QBit microservices overview as well](https://github.com/advantageous/qbit/wiki).
 
-The `serviceBundle` is a collection of services sitting behind [`serviceQueue`s](https://github.com/advantageous/qbit/wiki/ServiceQueue). You use a `serviceBundle` when you want to share a `response queue` and a response queue thread. The `serviceBundle` can also share the same thread for the `request queue` but that is not the default.  The `ServiceEndpointServer` which is used to expose *service actors* as remote *microservices* via *REST* and *WebSocket* uses the `serviceBundle`.
+The `serviceBundle` is a collection of services sitting behind [`serviceQueue`'s](https://github.com/advantageous/qbit/wiki/ServiceQueue). You use a `serviceBundle` when you want to share a `response queue` and a response queue thread. The `serviceBundle` can also share the same thread for the `request queue` but that is not the default.  The `ServiceEndpointServer` which is used to expose *service actors* as remote *microservices* via *REST* and *WebSocket* uses the `serviceBundle`.
 
 The `serviceBundle` is also used to add other forms of services, like service pools, and sharded services. 
 
