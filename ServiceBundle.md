@@ -6,7 +6,7 @@ The `serviceBundle` is a collection of services sitting behind [`serviceQueue`'s
 
 The `serviceBundle` is also used to add other forms of services, like service pools, and sharded services. 
 
-Let's walk through an example. We will use the `Todo` example that we used for [`serviceQueue`s](https://github.com/advantageous/qbit/wiki/ServiceQueue). Since we are covering `ServiceBundle`, we will add another service called `Auditor` and its implementation called `AuditorImpl`. We will change the `TodoManagerImpl` to use the `Auditor`.
+Let's walk through an example. We will use the `Todo` example that we used for [`serviceQueue`'s](https://github.com/advantageous/qbit/wiki/ServiceQueue). Since we are covering `ServiceBundle`, we will add another service called `Auditor` and its implementation called `AuditorImpl`. We will change the `TodoManagerImpl` to use the `Auditor`.
 
 Let's review our *Todo example*. The *Todo example*, has a `TodoManagerClient` interface.
 
