@@ -18,6 +18,7 @@ Getting Started
 * [REST Microservice Part 2](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-Microservices-using-QBit)
 * [ServiceQueue](https://github.com/advantageous/qbit/wiki/ServiceQueue)
 * [ServiceBundle](https://github.com/advantageous/qbit/wiki/ServiceBundle)
+* [ServiceEndpointServer](https://github.com/advantageous/qbit/wiki/ServiceEndpointServer#creating-a-serviceendpointserver)
 * [REST with URI Params](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Using-QBit-microservice-lib's-REST-support-with-URI-Params)
 * [Simple Single Page App](https://github.com/advantageous/qbit/wiki/%5BDetailed-Tutorial%5D-Building-a-single-page;-Todo-List-Application-with-QBit)
 
