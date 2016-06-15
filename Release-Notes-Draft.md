@@ -1,4 +1,4 @@
-## QBit Microservices Lib 1.8.0.RELEASE
+## QBit Microservices Lib 1.10.0.RELEASE
 
 * [709](https://github.com/advantageous/qbit/issues/709) Fixed Reakt WebSocket client proxy
 * [735](https://github.com/advantageous/qbit/issues/735) ManagedServiceBuilder.addEndpointServiceWithServiceManagmentBundle was not passing the endpoint object (BUG)
