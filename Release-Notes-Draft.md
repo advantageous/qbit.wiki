@@ -1,4 +1,10 @@
+
+
 ## QBit Microservices Lib 1.10.0.RELEASE
+There have been a lot of improvements to WebSocket RPC. 
+We also improved marshaling and now support Java 8 `LocalDateTime` for WebSocket RPC and JSON/REST.
+We continue to improve our [Reakt](http://advantageous.github.io/reakt/) support. Now both clients proxies and services can return invokable promises. This gives a nice fluent interface for reactive microservices. 
+
 
 * [709](https://github.com/advantageous/qbit/issues/709) Fixed Reakt WebSocket client proxy
 * [735](https://github.com/advantageous/qbit/issues/735) ManagedServiceBuilder.addEndpointServiceWithServiceManagmentBundle was not passing the endpoint object (BUG)
