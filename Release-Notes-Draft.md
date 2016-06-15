@@ -10,6 +10,6 @@
 * [723](https://github.com/advantageous/qbit/issues/723) Fail fast if connection can't be open Client (WebSocket RPC proxy client) (BUG)
 * [722](https://github.com/advantageous/qbit/issues/722) jdk 只能支持1.8？可否改造一下支持1.7？No we will not support 1.7. 1.7 is EOL.
 * [721](https://github.com/advantageous/qbit/issues/721) Not handling Boolean Value correctly (BUG)
-* [720](https://github.com/advantageous/qbit/issues/720) [721](https://github.com/advantageous/qbit/issues/719) [718](https://github.com/advantageous/qbit/issues/718) ServiceManagementBundleBuilder enhancements and usage enhancements to support ServiceManagementBundleBuilder
-* [711](https://github.com/advantageous/qbit/issues/711) [712](https://github.com/advantageous/qbit/issues/712) Fixed issues with scalars and callbacks around proxies and websocket proxies
+* [720](https://github.com/advantageous/qbit/issues/720),[721](https://github.com/advantageous/qbit/issues/719),[718](https://github.com/advantageous/qbit/issues/718) ServiceManagementBundleBuilder enhancements and usage enhancements to support ServiceManagementBundle
+* [711](https://github.com/advantageous/qbit/issues/711),[712](https://github.com/advantageous/qbit/issues/712) Fixed issues with scalars and callbacks around proxies and WebSocket proxies
 
