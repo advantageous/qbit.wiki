@@ -53,7 +53,7 @@ healthRoute.handler(event -> healthService.ok(aBoolean -> event.response().end(a
 It is actually fairly simple. 
 Three lines of code. 
 
-To map in Orchard metrics you would do this:
+To map in built-in metrics you would do this:
 
 #### statsRoute, globalStats, statsCollection
 ```java
