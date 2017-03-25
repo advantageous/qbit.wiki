@@ -1,4 +1,4 @@
-##Overview
+## Overview
 Boon is not only a JSON parsing project. It is more than that, but JSON parsing is intrinsic to what Boon is all about. Boon is probably the fastest way to serialize and parse JSON in Java so far for your project. This parser was forked/merged into Groovy 2.3. The Boon and Groovy 2.3 JSON parsers are a lot faster than mainstream JSON parsers. Boon JSON is FAST! In addition it has a very easy to use, convention-based API. some of the things you can do with Boon:
 
 
@@ -14,13 +14,13 @@ Boon is not only a JSON parsing project. It is more than that, but JSON parsing 
 
 
 
-##Building Boon
+## Building Boon
 This wiki will walk you through the process of building this very powerful java tool `Boon`
 
-##what you will Build
+## what you will Build
 You will build Boon on your machine using [maven. ] (http://maven.apache.org/)
 
-##How to complete this guide
+## How to complete this guide
 In order to complete this guide successfully you will need the following installed on your machine:
 
 - Maven; if you need help installing it, visit [Installing Maven. ](http://maven.apache.org/download.cgi#Installation)
@@ -41,7 +41,7 @@ mvn clean install
 ```
 This will take a minute especially if you are using maven for the first time.
 
-####pom.xml Linsting
+#### pom.xml Listing
 The pom.xml file is the core of a project's configuration in Maven. It is a single configuration file that contains the majority of information required to build a project in just the way you want.
 
 
@@ -342,7 +342,7 @@ The pom.xml file is the core of a project's configuration in Maven. It is a sing
 
 Congrats now you have `Boon` installed on your machine.
 
-##Why use Boon?
+## Why use Boon?
 Easily read in files into lines or a giant string with one method call.
 Works with files, URLs, class-path, etc. Boon IO support will surprise you how easy it is.
 Boon has Slice notation for dealing with Strings, Lists, primitive arrays, Tree Maps, etc.
@@ -351,7 +351,7 @@ Java then Boon might give you some relief from API bloat.
 Boon lets Java be Java, but adds the missing productive APIs from Python, Ruby, and Groovy.
 
 
-##Related Articles
+## Related Articles
 * [Boon Home](https://github.com/RichardHightower/boon/wiki)
 * [Java Boon Byte Buffer Builder](https://github.com/RichardHightower/boon/wiki/Boon's-Byte-Buffer-Builder)
 * [Java Boon Slice Notation](https://github.com/RichardHightower/boon/wiki/Boon-Slice-Notation)
