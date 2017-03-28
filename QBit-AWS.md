@@ -15,6 +15,7 @@
 * When deploying from gradle configure IAM role for microservices for ECS B5 4
 * When deploying from gradle configure IAM role for microservices for EC2 B5 4
 
+
 ## Databases
 
 ### Aurora 
@@ -58,3 +59,17 @@
 * Generate clients that can be called from Lambda/node A
 * Generate clients that can be called from Lambda/Java B
 * Generate clients that can be called from Lambda/Go B
+
+## Deployment
+### ECS
+* Groovy script that deploys QBit as ECSs docker container
+### EC2
+* Groovy script that deploys QBit as EC2 instances
+
+
+## Discovery
+### ECS
+* Discovery based on ECS TBD A1
+### EC2
+* Discovery based on EC2 tags A1 (lokate / discovery uses EC2 APIs)
+
