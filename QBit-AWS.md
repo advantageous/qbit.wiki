@@ -55,5 +55,6 @@
 
 
 ## Lambda integration
-* Generate clients that can be called from Lambda/node
-
+* Generate clients that can be called from Lambda/node A
+* Generate clients that can be called from Lambda/Java B
+* Generate clients that can be called from Lambda/Go B
