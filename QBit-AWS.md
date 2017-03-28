@@ -54,5 +54,6 @@
 * SSL support for docker image creation B1
 
 
-
+## Lambda integration
+* Generate clients that can be called from Lambda/node
 
