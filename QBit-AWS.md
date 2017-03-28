@@ -33,6 +33,8 @@
 * QBit Method calls over SQS AWS queue (like JMS Queue)
 * Groovy to do IAM config for SQS
 * Adapter to QBit Queue
+* Integration with QBit event system ?
+
 
 ### SNS
 * Integration with QBit event system 
